@@ -1,0 +1,16 @@
+{
+  "name": "Termite.cicd · Code Fauna",
+  "short_name": "Termite.cicd",
+  "start_url": "/termite-cicd/",
+  "scope": "/termite-cicd/",
+  "display": "standalone",
+  "background_color": "#2b1a13",
+  "theme_color": "#2b1a13",
+  "icons": [
+    {
+      "src": "img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

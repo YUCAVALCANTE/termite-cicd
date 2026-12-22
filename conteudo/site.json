@@ -1,0 +1,625 @@
+{
+ "slug": "termite-cicd",
+ "nome": "Termite.cicd",
+ "base": "Termite",
+ "sufixo": ".cicd",
+ "slogan": "Build. Test. Deploy. Repeat.",
+ "num": 40,
+ "linha": "Code Fauna Core",
+ "versao_css": 1,
+ "esquema": "dark",
+ "cores": {
+  "fundo": "#2b1a13"
+ },
+ "fontes": {
+  "google": "family=Saira+Stencil+One&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700"
+ },
+ "seo": {
+  "titulo": {
+   "pt": "Curso de DevOps e CI/CD grátis · Termite.cicd",
+   "en": "Free DevOps and CI/CD course · Termite.cicd"
+  },
+  "desc": {
+   "pt": "Curso grátis de DevOps e CI/CD, jogando: 14 mundos de cultura DevOps, build, testes, GitHub Actions, GitLab CI, Jenkins, Docker, Kubernetes, Argo CD, Terraform, Prometheus, SRE e DevSecOps. Em breve, em português e inglês.",
+   "en": "Free DevOps and CI/CD course, played as a game: 14 worlds of DevOps culture, builds, tests, GitHub Actions, GitLab CI, Jenkins, Docker, Kubernetes, Argo CD, Terraform, Prometheus, SRE and DevSecOps. Coming soon, in Portuguese and English."
+  },
+  "ensina": [
+   "DevOps",
+   "CI/CD",
+   "GitHub Actions",
+   "GitLab CI",
+   "Jenkins",
+   "Docker",
+   "Kubernetes",
+   "Argo CD",
+   "GitOps",
+   "Terraform",
+   "Prometheus",
+   "Grafana",
+   "SRE",
+   "DevSecOps"
+  ]
+ },
+ "hero": {
+  "kicker": {
+   "pt": "DevOps e CI/CD",
+   "en": "DevOps and CI/CD"
+  },
+  "lead": {
+   "pt": "Dentro de um cupinzeiro do Cerrado funciona uma fábrica de software, mas toda entrega ainda é feita à mão. Com o cupim Termite, você constrói, câmara por câmara, a esteira que leva cada mudança até as pessoas e sabe voltar atrás quando algo falha.",
+   "en": "Inside a termite mound in the Brazilian Cerrado there is a software factory, but every delivery is still done by hand. With Termite, you build, chamber by chamber, the pipeline that carries each change to people and knows how to roll back when something fails."
+  }
+ },
+ "sobre": {
+  "texto": {
+   "pt": "Termite.cicd ensina o ciclo completo de entrega de software: planejar em partes pequenas, montar, testar, empacotar, publicar, observar e recuperar. O mesmo serviço atravessa os 14 mundos e melhora a cada um.",
+   "en": "Termite.cicd teaches the full software delivery cycle: plan in small batches, build, test, package, deploy, observe and recover. The same service runs through all 14 worlds and gets better in each one."
+  },
+  "publico": {
+   "pt": "Quem já escreve ou publica pequenos programas, estudantes de computação e profissionais de desenvolvimento, testes, dados ou infraestrutura. Um teste curto indica o Weaver.hub ou o Raven.sh se faltar base, sem travar nada.",
+   "en": "People who already write or publish small programs, computing students and professionals in development, testing, data or infrastructure. A short check points to Weaver.hub or Raven.sh if you need the basics, and nothing gets locked."
+  },
+  "lugar": {
+   "pt": "Code Fauna Core. Aprofunda o que o Raven.sh apresenta e junta a trilha de engenharia de software num projeto só. Combina com Gecko.test, Falcon.cloud e Mantis.sec.",
+   "en": "Code Fauna Core. Goes deeper into what Raven.sh introduces and brings the software engineering track together in a single project. Pairs with Gecko.test, Falcon.cloud and Mantis.sec."
+  }
+ },
+ "jornada": {
+  "titulo": {
+   "pt": "Quatro atos, do fundo do ninho ao céu aberto",
+   "en": "Four acts, from the bottom of the nest to the open sky"
+  },
+  "texto": {
+   "pt": "O mapa é o próprio cupinzeiro. Você começa na câmara mais funda e sobe: cada mundo concluído acende uma luz e liga mais um trecho da esteira.",
+   "en": "The map is the mound itself. You start in the deepest chamber and climb: each finished world turns on a light and connects one more stretch of the pipeline."
+  }
+ },
+ "atos": [
+  {
+   "nome": {
+    "pt": "Fundação",
+    "en": "Foundation"
+   },
+   "desc": {
+    "pt": "Entender o trabalho antes de automatizar.",
+    "en": "Understand the work before automating it."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Esteira",
+    "en": "Pipeline"
+   },
+   "desc": {
+    "pt": "Montar, testar, integrar e empacotar.",
+    "en": "Build, test, integrate and package."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Superfície",
+    "en": "Surface"
+   },
+   "desc": {
+    "pt": "Publicar e observar.",
+    "en": "Deploy and observe."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Resiliência",
+    "en": "Resilience"
+   },
+   "desc": {
+    "pt": "Recuperar, proteger e integrar tudo.",
+    "en": "Recover, protect and bring it all together."
+   }
+  }
+ ],
+ "mundos": [
+  {
+   "n": 1,
+   "nome": "Culture",
+   "ato": 1,
+   "icone": "pessoas",
+   "comp": {
+    "pt": "Cultura DevOps, fluxo, feedback e medidas de entrega",
+    "en": "DevOps culture, flow, feedback and delivery metrics"
+   },
+   "missao": {
+    "pt": "Mapear o caminho de uma mudança e descobrir onde ela fica parada.",
+    "en": "Map the path of a change and find where it sits waiting."
+   },
+   "sabe": {
+    "pt": "Apontar um gargalo com dados, sem culpar pessoas, e ler velocidade e estabilidade juntas.",
+    "en": "Point to a bottleneck with data, without blaming people, and read speed and stability together."
+   }
+  },
+  {
+   "n": 2,
+   "nome": "Plan",
+   "ato": 1,
+   "icone": "calendario",
+   "comp": {
+    "pt": "Backlog, lotes pequenos, dependências e definição de pronto",
+    "en": "Backlog, small batches, dependencies and definition of done"
+   },
+   "missao": {
+    "pt": "Dividir uma entrega enorme em partes que possam sair separadas.",
+    "en": "Split a huge delivery into parts that can ship separately."
+   },
+   "sabe": {
+    "pt": "Planejar partes com valor, critério de aceite e ordem justificada.",
+    "en": "Plan parts with value, acceptance criteria and a justified order."
+   }
+  },
+  {
+   "n": 3,
+   "nome": "Code",
+   "ato": 1,
+   "icone": "bifurca",
+   "comp": {
+    "pt": "Estratégias de branch, integração frequente e versionamento semântico",
+    "en": "Branching strategies, frequent integration and semantic versioning"
+   },
+   "missao": {
+    "pt": "Escolher como três equipes integram o trabalho sem acumular divergência.",
+    "en": "Choose how three teams integrate their work without drifting apart."
+   },
+   "sabe": {
+    "pt": "Defender uma estratégia e ligar cada versão à mudança que a originou.",
+    "en": "Defend a strategy and trace each version back to the change behind it."
+   }
+  },
+  {
+   "n": 4,
+   "nome": "Build",
+   "ato": 2,
+   "icone": "engrenagem",
+   "comp": {
+    "pt": "Compilação, dependências travadas, cache e build reproduzível",
+    "en": "Compilation, locked dependencies, caching and reproducible builds"
+   },
+   "missao": {
+    "pt": "Descobrir por que a mesma versão sai diferente em duas câmaras.",
+    "en": "Find out why the same version comes out different in two chambers."
+   },
+   "sabe": {
+    "pt": "Garantir que a mesma entrada gere sempre o mesmo artefato.",
+    "en": "Make sure the same input always produces the same artifact."
+   }
+  },
+  {
+   "n": 5,
+   "nome": "Test",
+   "ato": 2,
+   "icone": "lista",
+   "comp": {
+    "pt": "Ordem dos testes, critérios de qualidade, cobertura e testes instáveis",
+    "en": "Test order, quality gates, coverage and flaky tests"
+   },
+   "missao": {
+    "pt": "Organizar as verificações para falhar cedo e barrar um defeito real.",
+    "en": "Arrange the checks to fail early and stop a real defect."
+   },
+   "sabe": {
+    "pt": "Barrar o defeito, liberar a mudança boa e tratar teste instável em vez de ignorar.",
+    "en": "Stop the defect, let the good change through and fix flaky tests instead of ignoring them."
+   }
+  },
+  {
+   "n": 6,
+   "nome": "Integrate",
+   "ato": 2,
+   "icone": "ida-volta",
+   "comp": {
+    "pt": "GitHub Actions, GitLab CI e Jenkins: gatilhos, jobs e executores",
+    "en": "GitHub Actions, GitLab CI and Jenkins: triggers, jobs and runners"
+   },
+   "missao": {
+    "pt": "Montar uma esteira e reconhecer a mesma lógica nas três ferramentas.",
+    "en": "Build a pipeline and recognise the same logic in all three tools."
+   },
+   "sabe": {
+    "pt": "Separar o conceito, que é comum, da sintaxe de cada ferramenta.",
+    "en": "Separate the shared concept from each tool's syntax."
+   }
+  },
+  {
+   "n": 7,
+   "nome": "Package",
+   "ato": 2,
+   "icone": "pacote",
+   "comp": {
+    "pt": "Docker, camadas, imagens, registries, tags e digests",
+    "en": "Docker, layers, images, registries, tags and digests"
+   },
+   "missao": {
+    "pt": "Reduzir a imagem do serviço e publicar num registry simulado.",
+    "en": "Slim down the service image and push it to a simulated registry."
+   },
+   "sabe": {
+    "pt": "Criar imagem enxuta, sem segredo dentro, e apontar para ela pelo digest.",
+    "en": "Create a lean image with no secrets inside and reference it by digest."
+   }
+  },
+  {
+   "n": 8,
+   "nome": "Release",
+   "ato": 3,
+   "icone": "megafone",
+   "comp": {
+    "pt": "Continuous Delivery, Continuous Deployment, canary e feature flags",
+    "en": "Continuous Delivery, Continuous Deployment, canary and feature flags"
+   },
+   "missao": {
+    "pt": "Liberar uma mudança arriscada só para parte dos moradores.",
+    "en": "Release a risky change to only some of the residents."
+   },
+   "sabe": {
+    "pt": "Diferenciar entrega de implantação contínua e definir quando parar.",
+    "en": "Tell continuous delivery from continuous deployment and define when to stop."
+   }
+  },
+  {
+   "n": 9,
+   "nome": "Deploy",
+   "ato": 3,
+   "icone": "foguete",
+   "comp": {
+    "pt": "Kubernetes, GitOps e Argo CD",
+    "en": "Kubernetes, GitOps and Argo CD"
+   },
+   "missao": {
+    "pt": "Publicar pelo repositório de configuração e corrigir um ambiente que divergiu.",
+    "en": "Deploy from the configuration repository and fix an environment that drifted."
+   },
+   "sabe": {
+    "pt": "Comparar o estado desejado com o real e não confundir sincronizado com saudável.",
+    "en": "Compare desired and actual state, and not mistake synced for healthy."
+   }
+  },
+  {
+   "n": 10,
+   "nome": "Infrastructure",
+   "ato": 3,
+   "icone": "camadas",
+   "comp": {
+    "pt": "Terraform, plano, estado, módulos e divergência",
+    "en": "Terraform, plans, state, modules and drift"
+   },
+   "missao": {
+    "pt": "Revisar um plano que, sem ninguém notar, apagaria um banco fictício.",
+    "en": "Review a plan that would quietly delete a fictional database."
+   },
+   "sabe": {
+    "pt": "Ler o plano antes de aplicar e proteger o estado da infraestrutura.",
+    "en": "Read the plan before applying it and protect the infrastructure state."
+   }
+  },
+  {
+   "n": 11,
+   "nome": "Observe",
+   "ato": 3,
+   "icone": "pulso",
+   "comp": {
+    "pt": "Prometheus, Grafana, métricas, logs, traces e alertas",
+    "en": "Prometheus, Grafana, metrics, logs, traces and alerts"
+   },
+   "missao": {
+    "pt": "Descobrir por que os avisos atrasam, se todas as máquinas parecem bem.",
+    "en": "Find out why the alerts arrive late when every machine looks fine."
+   },
+   "sabe": {
+    "pt": "Combinar sinais para achar a causa e alertar pelo que o usuário sente.",
+    "en": "Combine signals to find the cause and alert on what users feel."
+   }
+  },
+  {
+   "n": 12,
+   "nome": "Recover",
+   "ato": 4,
+   "icone": "ferramenta",
+   "comp": {
+    "pt": "SRE, objetivos de serviço, incidentes e rollback",
+    "en": "SRE, service objectives, incidents and rollback"
+   },
+   "missao": {
+    "pt": "Conduzir a visita do tamanduá: estabilizar primeiro, investigar depois.",
+    "en": "Handle the anteater's visit: stabilise first, investigate later."
+   },
+   "sabe": {
+    "pt": "Recuperar o serviço, registrar a linha do tempo e aprender sem culpados.",
+    "en": "Restore the service, record the timeline and learn without blame."
+   }
+  },
+  {
+   "n": 13,
+   "nome": "Shield",
+   "ato": 4,
+   "icone": "escudo-ok",
+   "comp": {
+    "pt": "DevSecOps: segredos, dependências, SBOM, assinatura e proveniência",
+    "en": "DevSecOps: secrets, dependencies, SBOM, signing and provenance"
+   },
+   "missao": {
+    "pt": "Achar por onde uma dependência fictícia adulterada entrou na esteira.",
+    "en": "Find where a tampered fictional dependency got into the pipeline."
+   },
+   "sabe": {
+    "pt": "Conferir a origem, dar só a permissão necessária e revogar segredo exposto.",
+    "en": "Verify origin, grant only the permissions needed and revoke exposed secrets."
+   }
+  },
+  {
+   "n": 14,
+   "nome": "Factory",
+   "ato": 4,
+   "icone": "raio",
+   "comp": {
+    "pt": "Projeto final de CI/CD de ponta a ponta",
+    "en": "End-to-end CI/CD final project"
+   },
+   "missao": {
+    "pt": "Levar uma mudança do pedido à produção simulada e recuperar uma falha inédita.",
+    "en": "Take a change from request to simulated production and recover from an unseen failure."
+   },
+   "sabe": {
+    "pt": "Entregar esteira, evidências, retorno testado e decisões documentadas.",
+    "en": "Deliver a pipeline, evidence, a tested rollback and documented decisions."
+   }
+  }
+ ],
+ "ciclo": [
+  {
+   "nome": {
+    "pt": "Inspecionar",
+    "en": "Inspect"
+   },
+   "desc": {
+    "pt": "Ler o pedido e ver o estado da esteira e do serviço.",
+    "en": "Read the request and check the pipeline and the service."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Prever",
+    "en": "Predict"
+   },
+   "desc": {
+    "pt": "Dizer onde a mudança pode parar ou causar dano.",
+    "en": "Say where the change could stall or cause harm."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Montar",
+    "en": "Assemble"
+   },
+   "desc": {
+    "pt": "Alterar a esteira em um passo pequeno.",
+    "en": "Change the pipeline in one small step."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Executar",
+    "en": "Run"
+   },
+   "desc": {
+    "pt": "Ler o registro e corrigir a causa, não o sintoma.",
+    "en": "Read the log and fix the cause, not the symptom."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Confirmar",
+    "en": "Confirm"
+   },
+   "desc": {
+    "pt": "Ver o efeito no serviço e repetir com outra mudança.",
+    "en": "See the effect on the service and repeat with another change."
+   }
+  }
+ ],
+ "missao_demo": {
+  "titulo": {
+   "pt": "A versão que passou em tudo",
+   "en": "The version that passed everything"
+  },
+  "cena": {
+   "pt": "A versão 2.4 passou em todos os testes, mas a publicação não termina: as cópias novas nunca ficam prontas. As antigas continuam atendendo. O que mudou entre o teste e a publicação?",
+   "en": "Version 2.4 passed every test, but the rollout never finishes: the new copies never become ready. The old ones keep serving. What changed between testing and deployment?"
+  },
+  "acao": {
+   "pt": "Você compara a imagem testada com a publicada e vê que são diferentes, apesar da mesma tag. Volta ao estado anterior, trava a dependência, monta a imagem uma única vez e leva o mesmo artefato por todos os ambientes.",
+   "en": "You compare the tested image with the deployed one and see they differ, despite the same tag. You go back to the previous state, lock the dependency, build the image once and carry the same artifact through every environment."
+  },
+  "criterio": {
+   "pt": "A imagem testada é idêntica à publicada, o serviço está saudável e o relatório separa impacto, causa e prevenção. Repetir até funcionar não vale.",
+   "en": "The tested image is identical to the deployed one, the service is healthy and the report separates impact, cause and prevention. Retrying until it works doesn't count."
+  },
+  "transferencia": {
+   "pt": "E se a imagem for a mesma nos dois ambientes e a publicação falhar mesmo assim? Onde você procura agora?",
+   "en": "What if the image is the same in both environments and the rollout still fails? Where do you look now?"
+  }
+ },
+ "personagens_titulo": {
+  "pt": "Quem trabalha com você na colônia",
+  "en": "Who works with you in the colony"
+ },
+ "personagens": [
+  {
+   "nome": "Termite",
+   "arte": "p-termite",
+   "cor": "#f6bd48",
+   "papel": {
+    "pt": "Guia · cupim alado, a aleluia da revoada",
+    "en": "Guide · winged termite, from the first-rain flight"
+   },
+   "desc": {
+    "pt": "Um dos poucos da colônia que enxergam: na primeira chuva, é quem voa para fora. Mostra o caminho, mas deixa a decisão com você.",
+    "en": "One of the few in the colony that can see: when the first rains come, it is the one that flies out. Shows you the way but leaves the decision to you."
+   }
+  },
+  {
+   "nome": "Muralha",
+   "arte": "p-soldado",
+   "cor": "#ff9d7a",
+   "papel": {
+    "pt": "Soldado · mesma espécie, guarda dos portões",
+    "en": "Soldier · same species, keeper of the gates"
+   },
+   "desc": {
+    "pt": "De óculos de proteção, cuida da qualidade e da segurança. Barra o que não está pronto e sempre explica por quê.",
+    "en": "In safety goggles, looks after quality gates and security. Stops whatever isn't ready and always explains why."
+   }
+  },
+  {
+   "nome": "Lume",
+   "arte": "p-aprendiz",
+   "cor": "#b9f25a",
+   "papel": {
+    "pt": "Aprendiz · larva do vaga-lume tec-tec",
+    "en": "Apprentice · click beetle larva"
+   },
+   "desc": {
+    "pt": "Vive na parede do cupinzeiro e brilha em verde à noite. Tem palpites pela metade, e são eles que abrem as missões.",
+    "en": "Lives in the mound wall and glows green at night. Its half-finished guesses are what start the missions."
+   }
+  },
+  {
+   "nome": "Mestre Batuque",
+   "arte": "p-mentor",
+   "cor": "#f0c65a",
+   "papel": {
+    "pt": "Mentor · pica-pau-do-campo",
+    "en": "Mentor · campo flicker, a woodpecker"
+   },
+   "desc": {
+    "pt": "Bate na parede para achar o ponto fraco antes que ele ceda. A pergunta preferida: como você sabe?",
+    "en": "Taps the wall to find the weak spot before it gives way. Favourite question: how do you know?"
+   }
+  }
+ ],
+ "projeto": {
+  "titulo": {
+   "pt": "A fábrica completa",
+   "en": "The complete factory"
+  },
+  "texto": {
+   "pt": "Receber um serviço entregue à mão e construir a fábrica dele: plano, esteira, imagem, ambiente descrito em código, publicação gradual, painel, alerta e plano de retorno. No meio do caminho, uma falha sem aviso. Dá para trazer um projeto feito em outro jogo da coleção, como o Silk.web ou o Coral.py, ou usar o serviço pronto.",
+   "en": "Take a service that is delivered by hand and build its factory: plan, pipeline, image, environment described as code, gradual rollout, dashboard, alert and rollback plan. Along the way, a failure strikes without warning. You can bring a project from another game in the collection, such as Silk.web or Coral.py, or use the ready-made service."
+  }
+ },
+ "rubrica": [
+  {
+   "nome": {
+    "pt": "Esteira",
+    "en": "Pipeline"
+   },
+   "peso": 30,
+   "ev": {
+    "pt": "Build e artefato reproduzível.",
+    "en": "Build and reproducible artifact."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Publicação",
+    "en": "Deployment"
+   },
+   "peso": 25,
+   "ev": {
+    "pt": "Infraestrutura e retorno à versão anterior.",
+    "en": "Infrastructure and rollback."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Operação",
+    "en": "Operations"
+   },
+   "peso": 25,
+   "ev": {
+    "pt": "Observação, incidente e aprendizagem.",
+    "en": "Observability, incident and learning."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Segurança",
+    "en": "Security"
+   },
+   "peso": 20,
+   "ev": {
+    "pt": "Cadeia de software e documentação.",
+    "en": "Software supply chain and documentation."
+   }
+  }
+ ],
+ "rubrica_nota": {
+  "pt": "Para o certificado: missões essenciais dos 14 mundos e projeto final com pelo menos 75% na rubrica, sem falha crítica. É um certificado de conclusão de curso livre.",
+  "en": "For the certificate: the essential missions of all 14 worlds and the final project with at least 75% on the rubric, with no critical failure. It's a free-course completion certificate."
+ },
+ "mvp": {
+  "texto": {
+   "pt": "O primeiro recorte traz os mundos 1 a 6, da cultura DevOps à primeira esteira completa, com bancada de montagem, editor de configuração e registro de execução.",
+   "en": "The first slice brings worlds 1 to 6, from DevOps culture to the first complete pipeline, with an assembly bench, a configuration editor and a run log."
+  },
+  "mundos": [
+   "Culture",
+   "Plan",
+   "Code",
+   "Build",
+   "Test",
+   "Integrate"
+  ]
+ },
+ "principios_titulo": {
+  "pt": "Esteira verde não é tudo",
+  "en": "A green pipeline isn't everything"
+ },
+ "principios": [
+  {
+   "t": {
+    "pt": "Nada real em risco",
+    "en": "Nothing real at risk"
+   },
+   "d": {
+    "pt": "Tudo acontece numa simulação: sem conta em nuvem, cartão, senha verdadeira ou servidor de verdade.",
+    "en": "Everything happens in a simulation: no cloud account, card, real password or real server."
+   }
+  },
+  {
+   "t": {
+    "pt": "Conceito antes da ferramenta",
+    "en": "Concept before tool"
+   },
+   "d": {
+    "pt": "As ferramentas mudam. Você aprende a lógica e reconhece a mesma ideia em três delas.",
+    "en": "Tools change. You learn the logic and recognise the same idea in three of them."
+   }
+  },
+  {
+   "t": {
+    "pt": "Errar faz parte",
+    "en": "Mistakes are part of it"
+   },
+   "d": {
+    "pt": "Sem vidas, sem cronômetro, sem bloqueio permanente. A dica começa com uma pergunta e você tenta de novo.",
+    "en": "No lives, no timer, no permanent lockout. Hints start with a question and you try again."
+   }
+  },
+  {
+   "t": {
+    "pt": "Fábrica para todo mundo",
+    "en": "A factory for everyone"
+   },
+   "d": {
+    "pt": "A esteira também em lista de texto, estados com palavra e ícone além da cor, e tudo pelo teclado.",
+    "en": "The pipeline is also a text list, states use words and icons as well as colour, and everything works by keyboard."
+   }
+  }
+ ]
+}
