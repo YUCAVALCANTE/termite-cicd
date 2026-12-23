@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Alertas que funcionam: indicadores de serviço no Prometheus · Termite.cicd</title>
+<meta name="description" content="Crie alertas ligados ao que o usuário sente: escolha o indicador de serviço (SLI), o limite e a duração, e reduza alarmes falsos.">
+<link rel="canonical" href="https://yucavalcante.com/termite-cicd/aulas/alertas-sli-prometheus-grafana/">
+<meta name="theme-color" content="#2b1a13">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Alertas que funcionam: indicadores de serviço no Prometheus">
+<meta property="og:description" content="Crie alertas ligados ao que o usuário sente: escolha o indicador de serviço (SLI), o limite e a duração, e reduza alarmes falsos.">
+<meta property="og:url" content="https://yucavalcante.com/termite-cicd/aulas/alertas-sli-prometheus-grafana/">
+<meta property="og:image" content="https://yucavalcante.com/termite-cicd/img/capa.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/fontes.css">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Alertas que funcionam: indicadores de serviço no Prometheus",
+  "description": "Crie alertas ligados ao que o usuário sente: escolha o indicador de serviço (SLI), o limite e a duração, e reduza alarmes falsos.",
+  "url": "https://yucavalcante.com/termite-cicd/aulas/alertas-sli-prometheus-grafana/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Indicador de serviço (SLI)",
+   "Duração do alerta",
+   "Prometheus e Grafana"
+  ],
+  "image": "https://yucavalcante.com/termite-cicd/img/capa.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de DevOps e CI/CD grátis · Termite.cicd",
+   "url": "https://yucavalcante.com/termite-cicd/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Termite.cicd",
+    "item": "https://yucavalcante.com/termite-cicd/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Alertas que funcionam",
+    "item": "https://yucavalcante.com/termite-cicd/aulas/alertas-sli-prometheus-grafana/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/favicon.svg" alt="" width="32" height="32"><span>Termite<em>.cicd</em></span></a>
+    <a class="b-jogar" href="../../#/missao/alerta-que-importa">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <img class="maquina" src="../../img/maquinas/11.webp" alt="" width="220" height="198">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Termite.cicd</a> › <a href="../../ementa/#jornada">Mundo 11 · <span lang="en">Observe</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 11 · Métricas, logs, traces e alertas</p>
+    <h1>Alertas que funcionam: indicadores de serviço no Prometheus</h1>
+    <p class="lead">Crie alertas ligados ao que o usuário sente: escolha o indicador de serviço (SLI), o limite e a duração, e reduza alarmes falsos.</p>
+    <p><a class="cta" href="../../#/missao/alerta-que-importa">Praticar esta aula jogando: “O alerta que importa”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Alerta serve para chamar alguém que precisa <strong>agir agora</strong>. Se ninguém precisa fazer nada, é informação para o painel, não alarme.</p>
+      <p>O melhor ponto de partida é um <strong>indicador de serviço</strong>: a parte dos pedidos que correu bem do ponto de vista de quem usa.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Indicador de serviço (SLI)</dt><dd><p>Uma medida do que a pessoa sente, quase sempre “bons ÷ total”.</p><p class="ex"><span>No dia a dia:</span> De cada cem ônibus, quantos passaram no horário.</p><p class="ex"><span>Na fábrica:</span> Avisos entregues em até 30 segundos ÷ avisos enviados.</p></dd></div>
+        <div class="termo"><dt>Duração do alerta</dt><dd><p>Por quanto tempo o problema precisa continuar antes de chamar alguém.</p><p class="ex"><span>No dia a dia:</span> Um espirro não é gripe; três dias de febre, talvez.</p><p class="ex"><span>Na fábrica:</span> No Prometheus, é o campo <code>for: 5m</code>.</p></dd></div>
+        <div class="termo"><dt>Prometheus e Grafana</dt><dd><p>Prometheus coleta métricas e avalia regras de alerta. Grafana desenha painéis com elas.</p><p class="ex"><span>No dia a dia:</span> O termômetro que anota sozinho e o quadro na parede do hospital.</p><p class="ex"><span>Na fábrica:</span> A regra mora num arquivo, revisada como código.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Dois alarmes para o mesmo problema:</p>
+      <ol>
+        <li>“Processador acima de 80%”: tocou 30 vezes durante cópias de segurança, com os moradores bem atendidos.</li>
+        <li>“Menos de 95% dos avisos em 30 s, por 5 minutos”: tocou 1 vez, quando a fila travou.</li>
+      </ol>
+      <p class="conclusao">O segundo olha a dor, e não um palpite de causa. Por isso, quando ele toca, vale a pena levantar.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Alarme bom fala do que a pessoa sente, espera o soluço passar e diz o que fazer.</p>
+      <ul>
+        <li>Indicador de serviço = bons ÷ total, visto por quem usa.</li>
+        <li>Alerte pela dor de quem usa, com duração e com roteiro.</li>
+        <li>Acorde alguém só quando há prejuízo agora ou logo, e algo a fazer.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de mexer na bancada você faz uma previsão e diz o quanto tem certeza. Depois monta a esteira, lê registros ou regula a publicação, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/missao/alerta-que-importa">Jogar “O alerta que importa”</a> <a class="cta fantasma" href="../../">Abrir a fábrica</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: The alert that matters</summary>
+      <div>
+        <p>The alarm rang 41 times last week. None of them was about the late alerts. Lume started sleeping with a pillow over the bell.</p>
+        <p>An alert is there to call someone who needs to <strong>act now</strong>. If nobody has to do anything, it is information for the panel, not an alarm.</p>
+        <p>The best starting point is a <strong>service level indicator</strong>: the share of requests that went well from the user&#x27;s point of view.</p>
+        <p class="regra">A good alarm speaks of what people feel, lets a hiccup pass and says what to do.</p>
+        <p><a href="../../?lang=en#/missao/alerta-que-importa">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Termite.cicd</h2>
+      <ol>
+        <li><a href="../o-que-e-devops-fluxo-de-valor/">Mundo 01 · O que é DevOps</a></li>
+        <li><a href="../metricas-dora/">Mundo 01 · Métricas DORA explicadas</a></li>
+        <li><a href="../lotes-pequenos-fatiar-historias/">Mundo 02 · Lotes pequenos</a></li>
+        <li><a href="../limite-wip-kanban-lei-de-little/">Mundo 02 · Limite de WIP</a></li>
+        <li><a href="../trunk-based-development-branches-curtas/">Mundo 03 · Branches curtas e integração frequente</a></li>
+        <li><a href="../versionamento-semantico-semver/">Mundo 03 · Versionamento semântico (SemVer)</a></li>
+        <li><a href="../build-reproduzivel-dependencias-travadas/">Mundo 04 · Build reproduzível</a></li>
+        <li><a href="../cache-no-ci-e-artefatos/">Mundo 04 · Cache no CI</a></li>
+        <li><a href="../ordem-dos-testes-ci-piramide/">Mundo 05 · Ordem dos testes no CI</a></li>
+        <li><a href="../testes-instaveis-flaky-tests/">Mundo 05 · Testes instáveis (flaky)</a></li>
+        <li><a href="../integracao-continua-pipeline/">Mundo 06 · O que é integração contínua (CI) e como montar um pipeline</a></li>
+        <li><a href="../github-actions-gitlab-ci-jenkins/">Mundo 06 · GitHub Actions, GitLab CI e Jenkins</a></li>
+        <li><a href="../docker-imagem-menor-multi-stage/">Mundo 07 · Docker</a></li>
+        <li><a href="../docker-tag-digest-registry/">Mundo 07 · Tag ou digest? Como identificar uma imagem no registry</a></li>
+        <li><a href="../continuous-delivery-vs-continuous-deployment/">Mundo 08 · Entrega contínua ou implantação contínua? A diferença na prática</a></li>
+        <li><a href="../canary-blue-green-feature-flag/">Mundo 08 · Canary, blue-green e feature flag</a></li>
+        <li><a href="../kubernetes-deployment-service-probes/">Mundo 09 · Kubernetes</a></li>
+        <li><a href="../gitops-argo-cd-synced-healthy/">Mundo 09 · GitOps e Argo CD</a></li>
+        <li><a href="../terraform-plan-como-ler/">Mundo 10 · Terraform plan</a></li>
+        <li><a href="../terraform-state-drift-modulos/">Mundo 10 · Terraform state</a></li>
+        <li><a href="../observabilidade-metricas-logs-traces/">Mundo 11 · Observabilidade</a></li>
+        <li aria-current="page"><span>Mundo 11 · Alertas que funcionam</span></li>
+        <li><a href="../resposta-a-incidentes-rollback/">Mundo 12 · Resposta a incidentes</a></li>
+        <li><a href="../slo-orcamento-de-erro-postmortem/">Mundo 12 · SLO, orçamento de erro e post-mortem sem culpa</a></li>
+        <li><a href="../cadeia-de-suprimentos-sbom-digest/">Mundo 13 · Segurança da cadeia de software</a></li>
+        <li><a href="../menor-privilegio-oidc-assinatura-slsa/">Mundo 13 · Menor privilégio, OIDC, assinatura e proveniência (SLSA)</a></li>
+      </ol>
+      <p><a href="../../ementa/">Ver a ementa completa (14 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Termite.cicd faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A fábrica e o serviço Revoada são fictícios, e as ferramentas aparecem em simulações simplificadas.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

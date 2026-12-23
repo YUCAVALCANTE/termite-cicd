@@ -1,11 +1,25 @@
-# Acessibilidade · site da ementa do Termite.cicd
+# Acessibilidade do Termite.cicd
 
-Meta: WCAG 2.2 nível AA.
+Meta: WCAG 2.2 nível AA em todas as páginas (jogo, aulas, ementa e 404).
 
-- Teste automático (`testes/acessibilidade.mjs`, roda no CI): axe-core com as regras WCAG 2.0, 2.1 e 2.2 A/AA e boas práticas, em português e inglês, no computador (1280 px), no celular (390 px) e em 320 px, com e sem animação, e com todos os mundos da ementa abertos. Também confere rolagem lateral e alvos de toque de pelo menos 24 px.
-- Todo o conteúdo está no HTML antes do JavaScript; o script só troca o idioma, anima o painel e filtra a ementa.
-- Botão de pausar animações no topo (fica guardado no navegador) e respeito a "reduzir movimento" do sistema.
-- Ementa em `<details>`/`<summary>`: abre com teclado e leitor de tela sem script.
-- O mascote tem descrição em texto; a arte decorativa fica escondida dos leitores de tela.
-- Nenhuma informação depende só de cor: status e alertas têm texto.
-- Testes com pessoas e tecnologias assistivas ainda são necessários antes de declarar conformidade total.
+## O que é conferido a cada mudança
+
+`testes/acessibilidade.mjs` roda no CI com o axe-core (regras WCAG 2.0, 2.1 e 2.2 A/AA e boas práticas), no computador (1280 px), no celular (390 px) e em 320 px, em português e inglês. Ele passa por todas as telas, por todas as etapas das 26 missões, pelo projeto final, pelo certificado, pelas aulas e pela ementa, e também mede rolagem lateral, tamanho dos alvos de toque e foco.
+
+## Como o jogo funciona sem mouse, sem som e sem ver a tela
+
+- **Teclado:** tudo é botão, link, caixa de seleção ou opção de rádio nativos. Nada depende de arrastar: ordenar tem botões de subir e descer, e a esteira é montada com chaves e caixas.
+- **Leitor de tela:** cada bancada tem o resultado em texto. O diagrama da esteira é decorativo, porque a lista de peças, esperas e estados já diz tudo. Acertos, erros e metas são anunciados.
+- **Cor:** certo, errado, falta e sobra vêm sempre com ícone e palavra. Os medidores dizem o valor e o combinado por escrito.
+- **Movimento:** o jogo respeita "reduzir movimento" do sistema e tem o próprio ajuste. Nada pisca mais de três vezes por segundo.
+- **Som:** desligável e nunca a única pista.
+- **Leitura:** ajustes de texto maior e alto contraste; corpo a partir de 16 px; linguagem simples, com cada termo explicado antes do uso.
+- **Tempo:** nenhuma etapa tem limite de tempo.
+- **Toque:** botões principais com 44 px ou mais; a matriz de permissões se reorganiza no celular para caber sem rolagem lateral.
+
+## Limites conhecidos
+
+- Os testes automáticos não substituem pessoas. Ainda faltam testes com usuários de leitores de tela e em celular de verdade.
+- O nome dos mundos fica em inglês, marcado com `lang="en"`, como no GDD.
+
+Encontrou uma barreira? Abra uma issue contando o que aconteceu, o navegador e a tecnologia que você usa.

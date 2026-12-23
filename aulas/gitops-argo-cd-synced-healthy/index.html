@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>GitOps e Argo CD: por que Synced não é o mesmo que Healthy · Termite.cicd</title>
+<meta name="description" content="Entenda GitOps com Argo CD: estado desejado no Git, divergência, sincronização e saúde, corrigindo um ambiente que saiu do repositório.">
+<link rel="canonical" href="https://yucavalcante.com/termite-cicd/aulas/gitops-argo-cd-synced-healthy/">
+<meta name="theme-color" content="#2b1a13">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="GitOps e Argo CD: por que Synced não é o mesmo que Healthy">
+<meta property="og:description" content="Entenda GitOps com Argo CD: estado desejado no Git, divergência, sincronização e saúde, corrigindo um ambiente que saiu do repositório.">
+<meta property="og:url" content="https://yucavalcante.com/termite-cicd/aulas/gitops-argo-cd-synced-healthy/">
+<meta property="og:image" content="https://yucavalcante.com/termite-cicd/img/capa.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/fontes.css">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "GitOps e Argo CD: por que Synced não é o mesmo que Healthy",
+  "description": "Entenda GitOps com Argo CD: estado desejado no Git, divergência, sincronização e saúde, corrigindo um ambiente que saiu do repositório.",
+  "url": "https://yucavalcante.com/termite-cicd/aulas/gitops-argo-cd-synced-healthy/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Estado desejado",
+   "Divergência (drift)",
+   "Synced e Healthy"
+  ],
+  "image": "https://yucavalcante.com/termite-cicd/img/capa.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de DevOps e CI/CD grátis · Termite.cicd",
+   "url": "https://yucavalcante.com/termite-cicd/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Termite.cicd",
+    "item": "https://yucavalcante.com/termite-cicd/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "GitOps e Argo CD",
+    "item": "https://yucavalcante.com/termite-cicd/aulas/gitops-argo-cd-synced-healthy/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/favicon.svg" alt="" width="32" height="32"><span>Termite<em>.cicd</em></span></a>
+    <a class="b-jogar" href="../../#/missao/sincronizado-nao-e-saudavel">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <img class="maquina" src="../../img/maquinas/09.webp" alt="" width="220" height="198">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Termite.cicd</a> › <a href="../../ementa/#jornada">Mundo 09 · <span lang="en">Deploy</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 09 · Kubernetes, probes e GitOps</p>
+    <h1>GitOps e Argo CD: por que Synced não é o mesmo que Healthy</h1>
+    <p class="lead">Entenda GitOps com Argo CD: estado desejado no Git, divergência, sincronização e saúde, corrigindo um ambiente que saiu do repositório.</p>
+    <p><a class="cta" href="../../#/missao/sincronizado-nao-e-saudavel">Praticar esta aula jogando: “Igual ao desenho, e ainda quebrado”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>No <strong>GitOps</strong>, o desenho de como o ambiente deve ser fica num repositório Git. Um robô compara o desenho com o que está rodando e arruma a diferença.</p>
+      <p>São duas perguntas separadas. <strong>Sincronizado</strong>: está igual ao desenho? <strong>Saudável</strong>: está funcionando? Um desenho errado, copiado com perfeição, continua errado.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Estado desejado</dt><dd><p>O que está escrito no repositório de configuração: versão, cópias, limites.</p><p class="ex"><span>No dia a dia:</span> A planta da casa.</p><p class="ex"><span>Na fábrica:</span> “3 cópias, imagem <code>9f3c…</code>, memória 256 MB.”</p></dd></div>
+        <div class="termo"><dt>Divergência (drift)</dt><dd><p>Quando o ambiente fica diferente do que está escrito.</p><p class="ex"><span>No dia a dia:</span> Alguém pôs uma porta que não está na planta.</p><p class="ex"><span>Na fábrica:</span> Mudaram para 5 cópias direto no ambiente, sem registrar.</p></dd></div>
+        <div class="termo"><dt>Synced e Healthy</dt><dd><p>Os dois selos do Argo CD: igual ao repositório e funcionando bem.</p><p class="ex"><span>No dia a dia:</span> A receita foi seguida à risca; o bolo ficou bom?</p><p class="ex"><span>Na fábrica:</span> Synced com Degraded: o desenho foi aplicado, e o serviço não está bem.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Três momentos do mesmo serviço:</p>
+      <ol>
+        <li>Repositório pede 3 cópias, há 3 e todas atendem: <strong>sincronizado e saudável</strong>.</li>
+        <li>Alguém muda para 1 direto no ambiente: <strong>fora de sincronia</strong>, mesmo que ainda atenda.</li>
+        <li>O repositório passa a pedir uma imagem com defeito, e o robô obedece: <strong>sincronizado e com defeito</strong>.</li>
+      </ol>
+      <p class="conclusao">No terceiro caso, sincronizar de novo não muda nada. O conserto é no desenho.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Sincronizado diz que o desenho foi copiado. Saudável diz que funciona. Nenhum dos dois substitui o que o morador vê.</p>
+      <ul>
+        <li>Synced compara com o desenho. Healthy olha o funcionamento. Leia os dois.</li>
+        <li>Mudou no ambiente e era bom? Registre no repositório. Não era? Deixe o robô desfazer.</li>
+        <li>No GitOps, voltar é reverter no Git e confirmar a saúde.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de mexer na bancada você faz uma previsão e diz o quanto tem certeza. Depois monta a esteira, lê registros ou regula a publicação, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/missao/sincronizado-nao-e-saudavel">Jogar “Igual ao desenho, e ainda quebrado”</a> <a class="cta fantasma" href="../../">Abrir a fábrica</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Matches the drawing, still broken</summary>
+      <div>
+        <p>The Argo CD panel shows a green badge: in sync. Even so, no alerts are going out. Lume was about to celebrate.</p>
+        <p>In <strong>GitOps</strong>, the drawing of how the environment should look lives in a Git repository. A robot compares the drawing with what is running and fixes the difference.</p>
+        <p>These are two separate questions. <strong>In sync</strong>: does it match the drawing? <strong>Healthy</strong>: does it work? A wrong drawing, copied perfectly, is still wrong.</p>
+        <p class="regra">In sync says the drawing was copied. Healthy says it works. Neither replaces what residents see.</p>
+        <p><a href="../../?lang=en#/missao/sincronizado-nao-e-saudavel">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Termite.cicd</h2>
+      <ol>
+        <li><a href="../o-que-e-devops-fluxo-de-valor/">Mundo 01 · O que é DevOps</a></li>
+        <li><a href="../metricas-dora/">Mundo 01 · Métricas DORA explicadas</a></li>
+        <li><a href="../lotes-pequenos-fatiar-historias/">Mundo 02 · Lotes pequenos</a></li>
+        <li><a href="../limite-wip-kanban-lei-de-little/">Mundo 02 · Limite de WIP</a></li>
+        <li><a href="../trunk-based-development-branches-curtas/">Mundo 03 · Branches curtas e integração frequente</a></li>
+        <li><a href="../versionamento-semantico-semver/">Mundo 03 · Versionamento semântico (SemVer)</a></li>
+        <li><a href="../build-reproduzivel-dependencias-travadas/">Mundo 04 · Build reproduzível</a></li>
+        <li><a href="../cache-no-ci-e-artefatos/">Mundo 04 · Cache no CI</a></li>
+        <li><a href="../ordem-dos-testes-ci-piramide/">Mundo 05 · Ordem dos testes no CI</a></li>
+        <li><a href="../testes-instaveis-flaky-tests/">Mundo 05 · Testes instáveis (flaky)</a></li>
+        <li><a href="../integracao-continua-pipeline/">Mundo 06 · O que é integração contínua (CI) e como montar um pipeline</a></li>
+        <li><a href="../github-actions-gitlab-ci-jenkins/">Mundo 06 · GitHub Actions, GitLab CI e Jenkins</a></li>
+        <li><a href="../docker-imagem-menor-multi-stage/">Mundo 07 · Docker</a></li>
+        <li><a href="../docker-tag-digest-registry/">Mundo 07 · Tag ou digest? Como identificar uma imagem no registry</a></li>
+        <li><a href="../continuous-delivery-vs-continuous-deployment/">Mundo 08 · Entrega contínua ou implantação contínua? A diferença na prática</a></li>
+        <li><a href="../canary-blue-green-feature-flag/">Mundo 08 · Canary, blue-green e feature flag</a></li>
+        <li><a href="../kubernetes-deployment-service-probes/">Mundo 09 · Kubernetes</a></li>
+        <li aria-current="page"><span>Mundo 09 · GitOps e Argo CD</span></li>
+        <li><a href="../terraform-plan-como-ler/">Mundo 10 · Terraform plan</a></li>
+        <li><a href="../terraform-state-drift-modulos/">Mundo 10 · Terraform state</a></li>
+        <li><a href="../observabilidade-metricas-logs-traces/">Mundo 11 · Observabilidade</a></li>
+        <li><a href="../alertas-sli-prometheus-grafana/">Mundo 11 · Alertas que funcionam</a></li>
+        <li><a href="../resposta-a-incidentes-rollback/">Mundo 12 · Resposta a incidentes</a></li>
+        <li><a href="../slo-orcamento-de-erro-postmortem/">Mundo 12 · SLO, orçamento de erro e post-mortem sem culpa</a></li>
+        <li><a href="../cadeia-de-suprimentos-sbom-digest/">Mundo 13 · Segurança da cadeia de software</a></li>
+        <li><a href="../menor-privilegio-oidc-assinatura-slsa/">Mundo 13 · Menor privilégio, OIDC, assinatura e proveniência (SLSA)</a></li>
+      </ol>
+      <p><a href="../../ementa/">Ver a ementa completa (14 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Termite.cicd faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A fábrica e o serviço Revoada são fictícios, e as ferramentas aparecem em simulações simplificadas.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

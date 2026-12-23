@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Segurança da cadeia de software: dependências, SHA e SBOM · Termite.cicd</title>
+<meta name="description" content="Veja como um componente adulterado entra na esteira, por que fixar versões por SHA e digest, e como a SBOM acelera a resposta.">
+<link rel="canonical" href="https://yucavalcante.com/termite-cicd/aulas/cadeia-de-suprimentos-sbom-digest/">
+<meta name="theme-color" content="#2b1a13">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Segurança da cadeia de software: dependências, SHA e SBOM">
+<meta property="og:description" content="Veja como um componente adulterado entra na esteira, por que fixar versões por SHA e digest, e como a SBOM acelera a resposta.">
+<meta property="og:url" content="https://yucavalcante.com/termite-cicd/aulas/cadeia-de-suprimentos-sbom-digest/">
+<meta property="og:image" content="https://yucavalcante.com/termite-cicd/img/capa.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/fontes.css">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Segurança da cadeia de software: dependências, SHA e SBOM",
+  "description": "Veja como um componente adulterado entra na esteira, por que fixar versões por SHA e digest, e como a SBOM acelera a resposta.",
+  "url": "https://yucavalcante.com/termite-cicd/aulas/cadeia-de-suprimentos-sbom-digest/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Dependência",
+   "Fixar por SHA",
+   "SBOM"
+  ],
+  "image": "https://yucavalcante.com/termite-cicd/img/capa.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de DevOps e CI/CD grátis · Termite.cicd",
+   "url": "https://yucavalcante.com/termite-cicd/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Termite.cicd",
+    "item": "https://yucavalcante.com/termite-cicd/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Segurança da cadeia de software",
+    "item": "https://yucavalcante.com/termite-cicd/aulas/cadeia-de-suprimentos-sbom-digest/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/favicon.svg" alt="" width="32" height="32"><span>Termite<em>.cicd</em></span></a>
+    <a class="b-jogar" href="../../#/missao/o-lacre-trocado">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <img class="maquina" src="../../img/maquinas/13.webp" alt="" width="220" height="198">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Termite.cicd</a> › <a href="../../ementa/#jornada">Mundo 13 · <span lang="en">Shield</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 13 · Segredos, dependências, assinatura e proveniência</p>
+    <h1>Segurança da cadeia de software: dependências, SHA e SBOM</h1>
+    <p class="lead">Veja como um componente adulterado entra na esteira, por que fixar versões por SHA e digest, e como a SBOM acelera a resposta.</p>
+    <p><a class="cta" href="../../#/missao/o-lacre-trocado">Praticar esta aula jogando: “O lacre trocado”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>A esteira usa peças feitas por outros: bibliotecas, imagens base, ações prontas. Quem altera uma dessas peças entra na sua fábrica sem tocar no seu código.</p>
+      <p>As defesas são simples: <strong>fixar</strong> a peça pela impressão digital, <strong>listar</strong> o que cada pacote leva e <strong>trocar chaves</strong> assim que houver suspeita.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Dependência</dt><dd><p>Uma peça de software feita por outra pessoa e usada dentro da sua.</p><p class="ex"><span>No dia a dia:</span> O fermento comprado que vai no seu pão.</p><p class="ex"><span>Na fábrica:</span> A ação <code>publicar-imagem</code>, usada em todas as publicações.</p></dd></div>
+        <div class="termo"><dt>Fixar por SHA</dt><dd><p>Pedir a versão exata pela impressão digital do conteúdo, e não pelo nome.</p><p class="ex"><span>No dia a dia:</span> Conferir a digital, e não só o crachá.</p><p class="ex"><span>Na fábrica:</span> <code>uses: loja/publicar@</code> seguido dos 40 caracteres do commit, no lugar de <code>@v2</code>.</p></dd></div>
+        <div class="termo"><dt>SBOM</dt><dd><p>A lista de tudo o que um pacote leva por dentro, com versões.</p><p class="ex"><span>No dia a dia:</span> A lista de ingredientes no rótulo.</p><p class="ex"><span>Na fábrica:</span> “Revoada 4.2: servidor-web 2.1, fila 1.8, relogio 0.9…”</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>A padaria descobre que um lote de fermento veio contaminado:</p>
+      <ol>
+        <li>Sem lista de ingredientes: jogar fora todos os pães, ou torcer.</li>
+        <li>Com a lista: “lote 88 foi só no pão de terça”. Recolhe-se o de terça.</li>
+        <li>Daqui em diante: aceitar só o lote conferido, pelo número gravado, não pela marca.</li>
+      </ol>
+      <p class="conclusao">A lista não impede a contaminação. Ela diz, em minutos, onde olhar.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Nome não prova conteúdo. Fixe pela digital, guarde a lista de peças e trate chave suspeita como chave perdida.</p>
+      <ul>
+        <li>Mesma versão com outra digital é sinal de troca. Pare e investigue.</li>
+        <li>Parar, revogar, localizar, refazer, religar.</li>
+        <li>Segredo não mora no código. Se apareceu lá, revogue.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de mexer na bancada você faz uma previsão e diz o quanto tem certeza. Depois monta a esteira, lê registros ou regula a publicação, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/missao/o-lacre-trocado">Jogar “O lacre trocado”</a> <a class="cta fantasma" href="../../">Abrir a fábrica</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: The swapped seal</summary>
+      <div>
+        <p>The component changed its contents and kept the same name. It came in through the front door, label and all. Muralha pushed up his goggles and asked for the parts list.</p>
+        <p>The line uses parts made by others: libraries, base images, ready-made actions. Whoever alters one of those parts gets into your factory without touching your code.</p>
+        <p>The defences are simple: <strong>pin</strong> the part by its fingerprint, <strong>list</strong> what each package carries and <strong>replace keys</strong> as soon as there is suspicion.</p>
+        <p class="regra">A name does not prove contents. Pin by fingerprint, keep the parts list and treat a suspect key as a lost key.</p>
+        <p><a href="../../?lang=en#/missao/o-lacre-trocado">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Termite.cicd</h2>
+      <ol>
+        <li><a href="../o-que-e-devops-fluxo-de-valor/">Mundo 01 · O que é DevOps</a></li>
+        <li><a href="../metricas-dora/">Mundo 01 · Métricas DORA explicadas</a></li>
+        <li><a href="../lotes-pequenos-fatiar-historias/">Mundo 02 · Lotes pequenos</a></li>
+        <li><a href="../limite-wip-kanban-lei-de-little/">Mundo 02 · Limite de WIP</a></li>
+        <li><a href="../trunk-based-development-branches-curtas/">Mundo 03 · Branches curtas e integração frequente</a></li>
+        <li><a href="../versionamento-semantico-semver/">Mundo 03 · Versionamento semântico (SemVer)</a></li>
+        <li><a href="../build-reproduzivel-dependencias-travadas/">Mundo 04 · Build reproduzível</a></li>
+        <li><a href="../cache-no-ci-e-artefatos/">Mundo 04 · Cache no CI</a></li>
+        <li><a href="../ordem-dos-testes-ci-piramide/">Mundo 05 · Ordem dos testes no CI</a></li>
+        <li><a href="../testes-instaveis-flaky-tests/">Mundo 05 · Testes instáveis (flaky)</a></li>
+        <li><a href="../integracao-continua-pipeline/">Mundo 06 · O que é integração contínua (CI) e como montar um pipeline</a></li>
+        <li><a href="../github-actions-gitlab-ci-jenkins/">Mundo 06 · GitHub Actions, GitLab CI e Jenkins</a></li>
+        <li><a href="../docker-imagem-menor-multi-stage/">Mundo 07 · Docker</a></li>
+        <li><a href="../docker-tag-digest-registry/">Mundo 07 · Tag ou digest? Como identificar uma imagem no registry</a></li>
+        <li><a href="../continuous-delivery-vs-continuous-deployment/">Mundo 08 · Entrega contínua ou implantação contínua? A diferença na prática</a></li>
+        <li><a href="../canary-blue-green-feature-flag/">Mundo 08 · Canary, blue-green e feature flag</a></li>
+        <li><a href="../kubernetes-deployment-service-probes/">Mundo 09 · Kubernetes</a></li>
+        <li><a href="../gitops-argo-cd-synced-healthy/">Mundo 09 · GitOps e Argo CD</a></li>
+        <li><a href="../terraform-plan-como-ler/">Mundo 10 · Terraform plan</a></li>
+        <li><a href="../terraform-state-drift-modulos/">Mundo 10 · Terraform state</a></li>
+        <li><a href="../observabilidade-metricas-logs-traces/">Mundo 11 · Observabilidade</a></li>
+        <li><a href="../alertas-sli-prometheus-grafana/">Mundo 11 · Alertas que funcionam</a></li>
+        <li><a href="../resposta-a-incidentes-rollback/">Mundo 12 · Resposta a incidentes</a></li>
+        <li><a href="../slo-orcamento-de-erro-postmortem/">Mundo 12 · SLO, orçamento de erro e post-mortem sem culpa</a></li>
+        <li aria-current="page"><span>Mundo 13 · Segurança da cadeia de software</span></li>
+        <li><a href="../menor-privilegio-oidc-assinatura-slsa/">Mundo 13 · Menor privilégio, OIDC, assinatura e proveniência (SLSA)</a></li>
+      </ol>
+      <p><a href="../../ementa/">Ver a ementa completa (14 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Termite.cicd faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A fábrica e o serviço Revoada são fictícios, e as ferramentas aparecem em simulações simplificadas.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

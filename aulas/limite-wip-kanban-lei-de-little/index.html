@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Limite de WIP: por que fazer menos coisas ao mesmo tempo · Termite.cicd</title>
+<meta name="description" content="Entenda o limite de trabalho em andamento (WIP) com a Lei de Little e uma definição de pronto clara, em exercícios simples e gratuitos.">
+<link rel="canonical" href="https://yucavalcante.com/termite-cicd/aulas/limite-wip-kanban-lei-de-little/">
+<meta name="theme-color" content="#2b1a13">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Limite de WIP: por que fazer menos coisas ao mesmo tempo">
+<meta property="og:description" content="Entenda o limite de trabalho em andamento (WIP) com a Lei de Little e uma definição de pronto clara, em exercícios simples e gratuitos.">
+<meta property="og:url" content="https://yucavalcante.com/termite-cicd/aulas/limite-wip-kanban-lei-de-little/">
+<meta property="og:image" content="https://yucavalcante.com/termite-cicd/img/capa.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/fontes.css">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Limite de WIP: por que fazer menos coisas ao mesmo tempo",
+  "description": "Entenda o limite de trabalho em andamento (WIP) com a Lei de Little e uma definição de pronto clara, em exercícios simples e gratuitos.",
+  "url": "https://yucavalcante.com/termite-cicd/aulas/limite-wip-kanban-lei-de-little/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Trabalho em andamento (WIP)",
+   "Lei de Little",
+   "Definição de pronto"
+  ],
+  "image": "https://yucavalcante.com/termite-cicd/img/capa.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de DevOps e CI/CD grátis · Termite.cicd",
+   "url": "https://yucavalcante.com/termite-cicd/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Termite.cicd",
+    "item": "https://yucavalcante.com/termite-cicd/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Limite de WIP",
+    "item": "https://yucavalcante.com/termite-cicd/aulas/limite-wip-kanban-lei-de-little/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/favicon.svg" alt="" width="32" height="32"><span>Termite<em>.cicd</em></span></a>
+    <a class="b-jogar" href="../../#/missao/limite-de-trabalho">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <img class="maquina" src="../../img/maquinas/02.webp" alt="" width="220" height="198">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Termite.cicd</a> › <a href="../../ementa/#jornada">Mundo 02 · <span lang="en">Plan</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 02 · Lotes pequenos, dependências e limite de trabalho</p>
+    <h1>Limite de WIP: por que fazer menos coisas ao mesmo tempo</h1>
+    <p class="lead">Entenda o limite de trabalho em andamento (WIP) com a Lei de Little e uma definição de pronto clara, em exercícios simples e gratuitos.</p>
+    <p><a class="cta" href="../../#/missao/limite-de-trabalho">Praticar esta aula jogando: “Menos coisas ao mesmo tempo”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Começar é fácil e dá sensação de avanço. Só que tarefa pela metade não ajuda ninguém e ainda ocupa espaço na mesa.</p>
+      <p>Um <strong>limite de trabalho em andamento</strong> diz quantas coisas podem estar abertas ao mesmo tempo. Bateu no limite, o próximo passo é terminar algo, não começar.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Trabalho em andamento (WIP)</dt><dd><p>Tudo o que foi começado e ainda não chegou a quem pediu.</p><p class="ex"><span>No dia a dia:</span> As panelas no fogo ao mesmo tempo.</p><p class="ex"><span>Na fábrica:</span> Doze tarefas abertas no quadro são WIP 12.</p></dd></div>
+        <div class="termo"><dt>Lei de Little</dt><dd><p>Tempo médio de cada tarefa = tarefas abertas ÷ tarefas terminadas por dia.</p><p class="ex"><span>No dia a dia:</span> Fila de 20 pessoas, 4 atendidas por minuto: 5 minutos de fila.</p><p class="ex"><span>Na fábrica:</span> 12 tarefas abertas e 2 prontas por dia: cada uma leva 6 dias.</p></dd></div>
+        <div class="termo"><dt>Definição de pronto</dt><dd><p>A lista combinada do que precisa ser verdade para uma tarefa contar como terminada.</p><p class="ex"><span>No dia a dia:</span> Louça pronta é lavada, seca e guardada.</p><p class="ex"><span>Na fábrica:</span> Escrita, revisada, testada e nas mãos dos moradores.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>O balcão da cantina, medido por uma semana:</p>
+      <ol>
+        <li>Há em média <strong>15 pedidos</strong> abertos.</li>
+        <li>Saem <strong>5 pedidos</strong> por hora.</li>
+        <li>Tempo médio: 15 ÷ 5 = <strong>3 horas</strong> por lanche.</li>
+      </ol>
+      <p class="conclusao">Se a cantina aceitar só 5 pedidos por vez e continuar no mesmo ritmo, cada lanche sai em 1 hora.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Menos tarefas abertas, menos espera. E pronto é quando chegou a quem pediu.</p>
+      <ul>
+        <li>Tempo médio = tarefas abertas ÷ tarefas terminadas por dia.</li>
+        <li>Limite cheio é sinal de ajudar a terminar, não de furar a fila.</li>
+        <li>Pronto quer dizer nas mãos de quem pediu. O resto é trabalho em andamento.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de mexer na bancada você faz uma previsão e diz o quanto tem certeza. Depois monta a esteira, lê registros ou regula a publicação, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/missao/limite-de-trabalho">Jogar “Menos coisas ao mesmo tempo”</a> <a class="cta fantasma" href="../../">Abrir a fábrica</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Fewer things at once</summary>
+      <div>
+        <p>Lume&#x27;s board has twelve tasks started and none finished. She hops from one to the next all day and glows dimmer and dimmer.</p>
+        <p>Starting is easy and feels like progress. But a half-done task helps nobody and still takes up room on the table.</p>
+        <p>A <strong>work-in-progress limit</strong> says how many things can be open at once. When you hit the limit, the next step is to finish something, not to start.</p>
+        <p class="regra">Fewer open tasks, less waiting. And done is when it reached whoever asked.</p>
+        <p><a href="../../?lang=en#/missao/limite-de-trabalho">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Termite.cicd</h2>
+      <ol>
+        <li><a href="../o-que-e-devops-fluxo-de-valor/">Mundo 01 · O que é DevOps</a></li>
+        <li><a href="../metricas-dora/">Mundo 01 · Métricas DORA explicadas</a></li>
+        <li><a href="../lotes-pequenos-fatiar-historias/">Mundo 02 · Lotes pequenos</a></li>
+        <li aria-current="page"><span>Mundo 02 · Limite de WIP</span></li>
+        <li><a href="../trunk-based-development-branches-curtas/">Mundo 03 · Branches curtas e integração frequente</a></li>
+        <li><a href="../versionamento-semantico-semver/">Mundo 03 · Versionamento semântico (SemVer)</a></li>
+        <li><a href="../build-reproduzivel-dependencias-travadas/">Mundo 04 · Build reproduzível</a></li>
+        <li><a href="../cache-no-ci-e-artefatos/">Mundo 04 · Cache no CI</a></li>
+        <li><a href="../ordem-dos-testes-ci-piramide/">Mundo 05 · Ordem dos testes no CI</a></li>
+        <li><a href="../testes-instaveis-flaky-tests/">Mundo 05 · Testes instáveis (flaky)</a></li>
+        <li><a href="../integracao-continua-pipeline/">Mundo 06 · O que é integração contínua (CI) e como montar um pipeline</a></li>
+        <li><a href="../github-actions-gitlab-ci-jenkins/">Mundo 06 · GitHub Actions, GitLab CI e Jenkins</a></li>
+        <li><a href="../docker-imagem-menor-multi-stage/">Mundo 07 · Docker</a></li>
+        <li><a href="../docker-tag-digest-registry/">Mundo 07 · Tag ou digest? Como identificar uma imagem no registry</a></li>
+        <li><a href="../continuous-delivery-vs-continuous-deployment/">Mundo 08 · Entrega contínua ou implantação contínua? A diferença na prática</a></li>
+        <li><a href="../canary-blue-green-feature-flag/">Mundo 08 · Canary, blue-green e feature flag</a></li>
+        <li><a href="../kubernetes-deployment-service-probes/">Mundo 09 · Kubernetes</a></li>
+        <li><a href="../gitops-argo-cd-synced-healthy/">Mundo 09 · GitOps e Argo CD</a></li>
+        <li><a href="../terraform-plan-como-ler/">Mundo 10 · Terraform plan</a></li>
+        <li><a href="../terraform-state-drift-modulos/">Mundo 10 · Terraform state</a></li>
+        <li><a href="../observabilidade-metricas-logs-traces/">Mundo 11 · Observabilidade</a></li>
+        <li><a href="../alertas-sli-prometheus-grafana/">Mundo 11 · Alertas que funcionam</a></li>
+        <li><a href="../resposta-a-incidentes-rollback/">Mundo 12 · Resposta a incidentes</a></li>
+        <li><a href="../slo-orcamento-de-erro-postmortem/">Mundo 12 · SLO, orçamento de erro e post-mortem sem culpa</a></li>
+        <li><a href="../cadeia-de-suprimentos-sbom-digest/">Mundo 13 · Segurança da cadeia de software</a></li>
+        <li><a href="../menor-privilegio-oidc-assinatura-slsa/">Mundo 13 · Menor privilégio, OIDC, assinatura e proveniência (SLSA)</a></li>
+      </ol>
+      <p><a href="../../ementa/">Ver a ementa completa (14 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Termite.cicd faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A fábrica e o serviço Revoada são fictícios, e as ferramentas aparecem em simulações simplificadas.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

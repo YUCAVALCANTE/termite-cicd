@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Ordem dos testes no CI: falhar cedo com a pirâmide de testes · Termite.cicd</title>
+<meta name="description" content="Organize testes rápidos e lentos na esteira para descobrir defeitos em minutos, barrar o que é ruim e liberar o que é bom. Prática gratuita.">
+<link rel="canonical" href="https://yucavalcante.com/termite-cicd/aulas/ordem-dos-testes-ci-piramide/">
+<meta name="theme-color" content="#2b1a13">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Ordem dos testes no CI: falhar cedo com a pirâmide de testes">
+<meta property="og:description" content="Organize testes rápidos e lentos na esteira para descobrir defeitos em minutos, barrar o que é ruim e liberar o que é bom. Prática gratuita.">
+<meta property="og:url" content="https://yucavalcante.com/termite-cicd/aulas/ordem-dos-testes-ci-piramide/">
+<meta property="og:image" content="https://yucavalcante.com/termite-cicd/img/capa.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/fontes.css">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Ordem dos testes no CI: falhar cedo com a pirâmide de testes",
+  "description": "Organize testes rápidos e lentos na esteira para descobrir defeitos em minutos, barrar o que é ruim e liberar o que é bom. Prática gratuita.",
+  "url": "https://yucavalcante.com/termite-cicd/aulas/ordem-dos-testes-ci-piramide/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Teste de unidade",
+   "Teste de ponta a ponta",
+   "Critério de qualidade (gate)"
+  ],
+  "image": "https://yucavalcante.com/termite-cicd/img/capa.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de DevOps e CI/CD grátis · Termite.cicd",
+   "url": "https://yucavalcante.com/termite-cicd/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Termite.cicd",
+    "item": "https://yucavalcante.com/termite-cicd/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Ordem dos testes no CI",
+    "item": "https://yucavalcante.com/termite-cicd/aulas/ordem-dos-testes-ci-piramide/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/favicon.svg" alt="" width="32" height="32"><span>Termite<em>.cicd</em></span></a>
+    <a class="b-jogar" href="../../#/missao/falhar-cedo">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <img class="maquina" src="../../img/maquinas/05.webp" alt="" width="220" height="198">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Termite.cicd</a> › <a href="../../ementa/#jornada">Mundo 05 · <span lang="en">Test</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 05 · Ordem dos testes, critérios e testes instáveis</p>
+    <h1>Ordem dos testes no CI: falhar cedo com a pirâmide de testes</h1>
+    <p class="lead">Organize testes rápidos e lentos na esteira para descobrir defeitos em minutos, barrar o que é ruim e liberar o que é bom. Prática gratuita.</p>
+    <p><a class="cta" href="../../#/missao/falhar-cedo">Praticar esta aula jogando: “Falhar cedo, falhar barato”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Os testes já existem. A pergunta aqui é outra: <strong>quando</strong> cada um roda e <strong>o que</strong> impede a mudança de seguir.</p>
+      <p>A regra da porta é simples: o que é rápido e pega muito defeito vem primeiro. O que é lento só gasta tempo com quem já passou pelo começo.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Teste de unidade</dt><dd><p>Confere uma peça pequena sozinha. É rápido, e há muitos.</p><p class="ex"><span>No dia a dia:</span> Provar o sal de uma colher de molho.</p><p class="ex"><span>Na fábrica:</span> “Dois dias depois de 28 de fevereiro cai em março?”</p></dd></div>
+        <div class="termo"><dt>Teste de ponta a ponta</dt><dd><p>Usa o serviço inteiro como um morador usaria. É lento, e há poucos.</p><p class="ex"><span>No dia a dia:</span> Servir o jantar completo para um convidado.</p><p class="ex"><span>Na fábrica:</span> Cadastrar, esperar a chuva e ouvir o sino tocar uma vez.</p></dd></div>
+        <div class="termo"><dt>Critério de qualidade (gate)</dt><dd><p>A condição escrita que a mudança precisa cumprir para seguir adiante.</p><p class="ex"><span>No dia a dia:</span> Altura mínima para entrar no brinquedo.</p><p class="ex"><span>Na fábrica:</span> “Todos os testes passaram e alguém revisou.”</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>O mesmo erro de vírgula, em duas esteiras:</p>
+      <ol>
+        <li>Teste lento primeiro: o erro aparece no minuto <strong>17</strong>.</li>
+        <li>Conferência de forma primeiro: o erro aparece no minuto <strong>1</strong>.</li>
+      </ol>
+      <p class="conclusao">Quem escreveu ainda está com o assunto na cabeça. No minuto 17, já foi fazer outra coisa.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Primeiro o rápido, depois o caro, e a publicação espera por todos.</p>
+      <ul>
+        <li>Rápido e barato primeiro. O teste caro vem para quem já passou.</li>
+        <li>Teste só protege quando a publicação espera por ele.</li>
+        <li>Use a cobertura para achar buraco, não para provar qualidade.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de mexer na bancada você faz uma previsão e diz o quanto tem certeza. Depois monta a esteira, lê registros ou regula a publicação, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/missao/falhar-cedo">Jogar “Falhar cedo, falhar barato”</a> <a class="cta fantasma" href="../../">Abrir a fábrica</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Fail early, fail cheap</summary>
+      <div>
+        <p>A forgotten comma only showed up after a twenty-minute wait. Muralha crossed his mandibles: “I would have spotted it in one”.</p>
+        <p>The tests already exist. The question here is a different one: <strong>when</strong> each one runs and <strong>what</strong> stops the change from going on.</p>
+        <p>The rule at the gate is simple: whatever is fast and catches many defects goes first. Whatever is slow only spends time on those that got through the start.</p>
+        <p class="regra">Fast first, expensive later, and publishing waits for all of them.</p>
+        <p><a href="../../?lang=en#/missao/falhar-cedo">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Termite.cicd</h2>
+      <ol>
+        <li><a href="../o-que-e-devops-fluxo-de-valor/">Mundo 01 · O que é DevOps</a></li>
+        <li><a href="../metricas-dora/">Mundo 01 · Métricas DORA explicadas</a></li>
+        <li><a href="../lotes-pequenos-fatiar-historias/">Mundo 02 · Lotes pequenos</a></li>
+        <li><a href="../limite-wip-kanban-lei-de-little/">Mundo 02 · Limite de WIP</a></li>
+        <li><a href="../trunk-based-development-branches-curtas/">Mundo 03 · Branches curtas e integração frequente</a></li>
+        <li><a href="../versionamento-semantico-semver/">Mundo 03 · Versionamento semântico (SemVer)</a></li>
+        <li><a href="../build-reproduzivel-dependencias-travadas/">Mundo 04 · Build reproduzível</a></li>
+        <li><a href="../cache-no-ci-e-artefatos/">Mundo 04 · Cache no CI</a></li>
+        <li aria-current="page"><span>Mundo 05 · Ordem dos testes no CI</span></li>
+        <li><a href="../testes-instaveis-flaky-tests/">Mundo 05 · Testes instáveis (flaky)</a></li>
+        <li><a href="../integracao-continua-pipeline/">Mundo 06 · O que é integração contínua (CI) e como montar um pipeline</a></li>
+        <li><a href="../github-actions-gitlab-ci-jenkins/">Mundo 06 · GitHub Actions, GitLab CI e Jenkins</a></li>
+        <li><a href="../docker-imagem-menor-multi-stage/">Mundo 07 · Docker</a></li>
+        <li><a href="../docker-tag-digest-registry/">Mundo 07 · Tag ou digest? Como identificar uma imagem no registry</a></li>
+        <li><a href="../continuous-delivery-vs-continuous-deployment/">Mundo 08 · Entrega contínua ou implantação contínua? A diferença na prática</a></li>
+        <li><a href="../canary-blue-green-feature-flag/">Mundo 08 · Canary, blue-green e feature flag</a></li>
+        <li><a href="../kubernetes-deployment-service-probes/">Mundo 09 · Kubernetes</a></li>
+        <li><a href="../gitops-argo-cd-synced-healthy/">Mundo 09 · GitOps e Argo CD</a></li>
+        <li><a href="../terraform-plan-como-ler/">Mundo 10 · Terraform plan</a></li>
+        <li><a href="../terraform-state-drift-modulos/">Mundo 10 · Terraform state</a></li>
+        <li><a href="../observabilidade-metricas-logs-traces/">Mundo 11 · Observabilidade</a></li>
+        <li><a href="../alertas-sli-prometheus-grafana/">Mundo 11 · Alertas que funcionam</a></li>
+        <li><a href="../resposta-a-incidentes-rollback/">Mundo 12 · Resposta a incidentes</a></li>
+        <li><a href="../slo-orcamento-de-erro-postmortem/">Mundo 12 · SLO, orçamento de erro e post-mortem sem culpa</a></li>
+        <li><a href="../cadeia-de-suprimentos-sbom-digest/">Mundo 13 · Segurança da cadeia de software</a></li>
+        <li><a href="../menor-privilegio-oidc-assinatura-slsa/">Mundo 13 · Menor privilégio, OIDC, assinatura e proveniência (SLSA)</a></li>
+      </ol>
+      <p><a href="../../ementa/">Ver a ementa completa (14 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Termite.cicd faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A fábrica e o serviço Revoada são fictícios, e as ferramentas aparecem em simulações simplificadas.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

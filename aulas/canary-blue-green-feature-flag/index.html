@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Canary, blue-green e feature flag: como liberar com menos risco · Termite.cicd</title>
+<meta name="description" content="Compare canary, blue-green e feature flags, calcule quantas pessoas um defeito atinge e defina o critério de parada antes de publicar.">
+<link rel="canonical" href="https://yucavalcante.com/termite-cicd/aulas/canary-blue-green-feature-flag/">
+<meta name="theme-color" content="#2b1a13">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Canary, blue-green e feature flag: como liberar com menos risco">
+<meta property="og:description" content="Compare canary, blue-green e feature flags, calcule quantas pessoas um defeito atinge e defina o critério de parada antes de publicar.">
+<meta property="og:url" content="https://yucavalcante.com/termite-cicd/aulas/canary-blue-green-feature-flag/">
+<meta property="og:image" content="https://yucavalcante.com/termite-cicd/img/capa.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/fontes.css">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Canary, blue-green e feature flag: como liberar com menos risco",
+  "description": "Compare canary, blue-green e feature flags, calcule quantas pessoas um defeito atinge e defina o critério de parada antes de publicar.",
+  "url": "https://yucavalcante.com/termite-cicd/aulas/canary-blue-green-feature-flag/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Canary",
+   "Blue-green",
+   "Critério de parada"
+  ],
+  "image": "https://yucavalcante.com/termite-cicd/img/capa.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de DevOps e CI/CD grátis · Termite.cicd",
+   "url": "https://yucavalcante.com/termite-cicd/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Termite.cicd",
+    "item": "https://yucavalcante.com/termite-cicd/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Canary, blue-green e feature flag",
+    "item": "https://yucavalcante.com/termite-cicd/aulas/canary-blue-green-feature-flag/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/favicon.svg" alt="" width="32" height="32"><span>Termite<em>.cicd</em></span></a>
+    <a class="b-jogar" href="../../#/missao/abrir-aos-poucos">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <img class="maquina" src="../../img/maquinas/08.webp" alt="" width="220" height="198">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Termite.cicd</a> › <a href="../../ementa/#jornada">Mundo 08 · <span lang="en">Release</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 08 · Entrega, implantação e liberação gradual</p>
+    <h1>Canary, blue-green e feature flag: como liberar com menos risco</h1>
+    <p class="lead">Compare canary, blue-green e feature flags, calcule quantas pessoas um defeito atinge e defina o critério de parada antes de publicar.</p>
+    <p><a class="cta" href="../../#/missao/abrir-aos-poucos">Praticar esta aula jogando: “Abrir a comporta aos poucos”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Publicar não precisa ser tudo ou nada. Dá para mostrar a versão nova a poucas pessoas, observar e só então abrir mais.</p>
+      <p>O segredo é combinar <strong>antes</strong> o que faz parar. Depois que o problema começa, todo mundo quer “esperar só mais um pouco”.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Canary</dt><dd><p>Liberar para uma parte pequena das pessoas e aumentar aos poucos, se tudo estiver bem.</p><p class="ex"><span>No dia a dia:</span> Provar uma colher antes de servir a panela.</p><p class="ex"><span>Na fábrica:</span> 5% dos moradores recebem o cálculo novo por uma hora.</p></dd></div>
+        <div class="termo"><dt>Blue-green</dt><dd><p>Manter dois ambientes inteiros e trocar o tráfego de um para o outro de uma vez.</p><p class="ex"><span>No dia a dia:</span> Dois palcos: a cortina abre no segundo, e o primeiro fica montado.</p><p class="ex"><span>Na fábrica:</span> Se a verde falhar, a chave volta para a azul em segundos.</p></dd></div>
+        <div class="termo"><dt>Critério de parada</dt><dd><p>O número combinado antes que manda voltar, sem discussão na hora.</p><p class="ex"><span>No dia a dia:</span> “Se a febre passar de 38, vamos ao médico.”</p><p class="ex"><span>Na fábrica:</span> Mais de 2% de avisos errados em 10 minutos: volta.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Um defeito que afeta 1 em cada 10 usos, em dois jeitos de publicar:</p>
+      <ol>
+        <li><strong>Tudo de uma vez</strong>: 2.000 moradores, cerca de <strong>200</strong> atingidos.</li>
+        <li><strong>Canary de 5%</strong>: 100 moradores, cerca de <strong>10</strong> atingidos antes de voltar.</li>
+      </ol>
+      <p class="conclusao">O defeito é o mesmo. O que o canary muda é o tamanho do estrago e a rapidez da descoberta.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Libere para poucos, observe o que as pessoas sentem e obedeça ao limite combinado.</p>
+      <ul>
+        <li>A parte liberada define o tamanho máximo do estrago.</li>
+        <li>Comece pequeno, observe o que a pessoa sente e combine a parada antes.</li>
+        <li>Canary mede, blue-green troca, chave liga na hora certa.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de mexer na bancada você faz uma previsão e diz o quanto tem certeza. Depois monta a esteira, lê registros ou regula a publicação, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/missao/abrir-aos-poucos">Jogar “Abrir a comporta aos poucos”</a> <a class="cta fantasma" href="../../">Abrir a fábrica</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Opening the gate little by little</summary>
+      <div>
+        <p>The new rain calculation does better in tests, but nobody knows how it handles a real storm. There are 2,000 residents. Muralha held the lever halfway.</p>
+        <p>Publishing does not have to be all or nothing. You can show the new version to a few people, watch, and only then open further.</p>
+        <p>The key is to agree <strong>beforehand</strong> on what makes you stop. Once trouble starts, everyone wants to “wait just a little longer”.</p>
+        <p class="regra">Release to a few, watch what people feel and obey the limit you agreed.</p>
+        <p><a href="../../?lang=en#/missao/abrir-aos-poucos">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Termite.cicd</h2>
+      <ol>
+        <li><a href="../o-que-e-devops-fluxo-de-valor/">Mundo 01 · O que é DevOps</a></li>
+        <li><a href="../metricas-dora/">Mundo 01 · Métricas DORA explicadas</a></li>
+        <li><a href="../lotes-pequenos-fatiar-historias/">Mundo 02 · Lotes pequenos</a></li>
+        <li><a href="../limite-wip-kanban-lei-de-little/">Mundo 02 · Limite de WIP</a></li>
+        <li><a href="../trunk-based-development-branches-curtas/">Mundo 03 · Branches curtas e integração frequente</a></li>
+        <li><a href="../versionamento-semantico-semver/">Mundo 03 · Versionamento semântico (SemVer)</a></li>
+        <li><a href="../build-reproduzivel-dependencias-travadas/">Mundo 04 · Build reproduzível</a></li>
+        <li><a href="../cache-no-ci-e-artefatos/">Mundo 04 · Cache no CI</a></li>
+        <li><a href="../ordem-dos-testes-ci-piramide/">Mundo 05 · Ordem dos testes no CI</a></li>
+        <li><a href="../testes-instaveis-flaky-tests/">Mundo 05 · Testes instáveis (flaky)</a></li>
+        <li><a href="../integracao-continua-pipeline/">Mundo 06 · O que é integração contínua (CI) e como montar um pipeline</a></li>
+        <li><a href="../github-actions-gitlab-ci-jenkins/">Mundo 06 · GitHub Actions, GitLab CI e Jenkins</a></li>
+        <li><a href="../docker-imagem-menor-multi-stage/">Mundo 07 · Docker</a></li>
+        <li><a href="../docker-tag-digest-registry/">Mundo 07 · Tag ou digest? Como identificar uma imagem no registry</a></li>
+        <li><a href="../continuous-delivery-vs-continuous-deployment/">Mundo 08 · Entrega contínua ou implantação contínua? A diferença na prática</a></li>
+        <li aria-current="page"><span>Mundo 08 · Canary, blue-green e feature flag</span></li>
+        <li><a href="../kubernetes-deployment-service-probes/">Mundo 09 · Kubernetes</a></li>
+        <li><a href="../gitops-argo-cd-synced-healthy/">Mundo 09 · GitOps e Argo CD</a></li>
+        <li><a href="../terraform-plan-como-ler/">Mundo 10 · Terraform plan</a></li>
+        <li><a href="../terraform-state-drift-modulos/">Mundo 10 · Terraform state</a></li>
+        <li><a href="../observabilidade-metricas-logs-traces/">Mundo 11 · Observabilidade</a></li>
+        <li><a href="../alertas-sli-prometheus-grafana/">Mundo 11 · Alertas que funcionam</a></li>
+        <li><a href="../resposta-a-incidentes-rollback/">Mundo 12 · Resposta a incidentes</a></li>
+        <li><a href="../slo-orcamento-de-erro-postmortem/">Mundo 12 · SLO, orçamento de erro e post-mortem sem culpa</a></li>
+        <li><a href="../cadeia-de-suprimentos-sbom-digest/">Mundo 13 · Segurança da cadeia de software</a></li>
+        <li><a href="../menor-privilegio-oidc-assinatura-slsa/">Mundo 13 · Menor privilégio, OIDC, assinatura e proveniência (SLSA)</a></li>
+      </ol>
+      <p><a href="../../ementa/">Ver a ementa completa (14 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Termite.cicd faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A fábrica e o serviço Revoada são fictícios, e as ferramentas aparecem em simulações simplificadas.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

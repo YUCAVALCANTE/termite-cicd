@@ -1,0 +1,54 @@
+name: Testes
+
+# Roda a cada pull request e a cada envio para a main: confere se missões, aulas, início e ementa estão em dia com o
+# conteúdo, a sintaxe, as regras puras e o simulador da esteira; depois abre o jogo no Chromium, joga tudo de ponta a
+# ponta, testa a conta com o Supabase simulado e faz a auditoria de acessibilidade (axe, WCAG 2.2 AA) em 3 larguras.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  conteudo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - name: Missões, aulas, início e ementa gerados a partir do conteúdo
+        run: |
+          python3 ferramentas/gerar_missoes.py --conferir
+          python3 ferramentas/gerar_aulas.py --conferir
+          python3 ferramentas/gerar_pagina.py --conferir
+          python3 ementa/scripts/gerar.py --conferir
+      - name: Sintaxe do JavaScript e dos JSON
+        run: |
+          for f in js/jogo/*.js ementa/js/*.js testes/*.mjs; do cp "$f" /tmp/x.mjs; node --check /tmp/x.mjs || { echo "erro em $f"; exit 1; }; done
+          for f in manifest.webmanifest docs/github/*.json; do python3 -m json.tool "$f" > /dev/null; done
+      - name: Regras do jogo e simulador da esteira (funções puras)
+        run: |
+          node testes/regras.test.mjs
+          node testes/esteira.test.mjs
+      - name: Arquivos comuns da Code Fauna (certificado de verdade, contador vazio)
+        # O jogo carrega /code-fauna/js/ do hub, que em produção está no mesmo endereço. O certificado e o QR code vêm
+        # do próprio hub, para testar o que as pessoas usam; o contador fica vazio, para o teste não contar visita.
+        run: |
+          mkdir -p code-fauna/js/vendor
+          for f in certificado.js vendor/qrcode.js; do curl -fsS --retry 3 -o "code-fauna/js/$f" "https://raw.githubusercontent.com/YUCAVALCANTE/code-fauna/main/js/$f"; done
+          printf '// vazio nos testes\n' > code-fauna/js/medicao.js
+      - name: Instalar Playwright e axe-core e servir o site
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.66.0 axe-core@4
+          npx playwright install --with-deps chromium
+          python3 -m http.server 8765 >/dev/null 2>&1 &
+          for i in $(seq 1 20); do curl -fs http://localhost:8765/ >/dev/null && break; sleep 0.5; done
+      - name: Jogo de ponta a ponta
+        run: node testes/jogo.mjs http://localhost:8765/
+      - name: Conta opcional (Supabase simulado)
+        run: node testes/conta.mjs http://localhost:8765/
+      - name: Acessibilidade
+        run: node testes/acessibilidade.mjs http://localhost:8765/

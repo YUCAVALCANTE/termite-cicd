@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Terraform plan: como ler o plano e evitar apagar um banco · Termite.cicd</title>
+<meta name="description" content="Aprenda a ler um terraform plan, reconhecer criar, alterar, destruir e recriar, e proteger recursos importantes antes do apply. Grátis.">
+<link rel="canonical" href="https://yucavalcante.com/termite-cicd/aulas/terraform-plan-como-ler/">
+<meta name="theme-color" content="#2b1a13">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Terraform plan: como ler o plano e evitar apagar um banco">
+<meta property="og:description" content="Aprenda a ler um terraform plan, reconhecer criar, alterar, destruir e recriar, e proteger recursos importantes antes do apply. Grátis.">
+<meta property="og:url" content="https://yucavalcante.com/termite-cicd/aulas/terraform-plan-como-ler/">
+<meta property="og:image" content="https://yucavalcante.com/termite-cicd/img/capa.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/fontes.css">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Terraform plan: como ler o plano e evitar apagar um banco",
+  "description": "Aprenda a ler um terraform plan, reconhecer criar, alterar, destruir e recriar, e proteger recursos importantes antes do apply. Grátis.",
+  "url": "https://yucavalcante.com/termite-cicd/aulas/terraform-plan-como-ler/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Declarativo",
+   "Plano e aplicação",
+   "Recriar"
+  ],
+  "image": "https://yucavalcante.com/termite-cicd/img/capa.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de DevOps e CI/CD grátis · Termite.cicd",
+   "url": "https://yucavalcante.com/termite-cicd/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Termite.cicd",
+    "item": "https://yucavalcante.com/termite-cicd/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Terraform plan",
+    "item": "https://yucavalcante.com/termite-cicd/aulas/terraform-plan-como-ler/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/favicon.svg" alt="" width="32" height="32"><span>Termite<em>.cicd</em></span></a>
+    <a class="b-jogar" href="../../#/missao/ler-antes-de-cavar">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <img class="maquina" src="../../img/maquinas/10.webp" alt="" width="220" height="198">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Termite.cicd</a> › <a href="../../ementa/#jornada">Mundo 10 · <span lang="en">Infrastructure</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 10 · Terraform: plano, estado e divergência</p>
+    <h1>Terraform plan: como ler o plano e evitar apagar um banco</h1>
+    <p class="lead">Aprenda a ler um terraform plan, reconhecer criar, alterar, destruir e recriar, e proteger recursos importantes antes do apply. Grátis.</p>
+    <p><a class="cta" href="../../#/missao/ler-antes-de-cavar">Praticar esta aula jogando: “Ler antes de cavar”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Em <strong>infraestrutura como código</strong>, servidores, redes e bancos são descritos em arquivos. Uma ferramenta como o <strong>Terraform</strong> compara a descrição com o que existe e propõe um plano.</p>
+      <p>O plano mostra o que será criado, alterado ou destruído, <strong>antes</strong> de acontecer. Ele só protege quem lê.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Declarativo</dt><dd><p>Você descreve como quer que fique, não os passos para chegar lá.</p><p class="ex"><span>No dia a dia:</span> “Quero a sala com dois sofás”, em vez de “ande, pegue, empurre”.</p><p class="ex"><span>Na fábrica:</span> “Existe um banco chamado avisos, com 20 GB.”</p></dd></div>
+        <div class="termo"><dt>Plano e aplicação</dt><dd><p><code>plan</code> mostra a diferença; <code>apply</code> faz a mudança de verdade.</p><p class="ex"><span>No dia a dia:</span> O orçamento da obra e a obra.</p><p class="ex"><span>Na fábrica:</span> O plano é revisado no pull request, e só então aplicado.</p></dd></div>
+        <div class="termo"><dt>Recriar</dt><dd><p>Destruir e criar outro no lugar. Aparece como <code>-/+</code> no plano.</p><p class="ex"><span>No dia a dia:</span> Derrubar a casa para mudar o número da porta.</p><p class="ex"><span>Na fábrica:</span> Um banco recriado volta vazio.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Três símbolos de um plano pequeno:</p>
+      <ol>
+        <li><code>+</code> cria: um servidor de testes. Nada do que existe é tocado.</li>
+        <li><code>~</code> altera no lugar: a memória do servidor sobe de 1 para 2 GB.</li>
+        <li><code>-</code> destrói e <code>-/+</code> recria: aqui se para e se pergunta <strong>o que se perde</strong>.</li>
+      </ol>
+      <p class="conclusao">A última linha resume: “1 para criar, 1 para alterar, 0 para destruir”. Se o último número não for zero, leia tudo de novo.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Plano primeiro, e nele, primeiro o que é destruído. Só se aplica o plano que alguém leu.</p>
+      <ul>
+        <li>Leia primeiro o que o plano destrói. Depois, o resto.</li>
+        <li>Plano com zero destruições, trava no que tem dados e aplicação só do plano revisado.</li>
+        <li>O plano precisa contar a mesma história que o pedido.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de mexer na bancada você faz uma previsão e diz o quanto tem certeza. Depois monta a esteira, lê registros ou regula a publicação, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/missao/ler-antes-de-cavar">Jogar “Ler antes de cavar”</a> <a class="cta fantasma" href="../../">Abrir a fábrica</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Read before digging</summary>
+      <div>
+        <p>The request was to create a test environment. The plan has fourteen green lines and one red one. Master Batuque&#x27;s beak stopped right on the red one.</p>
+        <p>With <strong>infrastructure as code</strong>, servers, networks and databases are described in files. A tool such as <strong>Terraform</strong> compares the description with what exists and proposes a plan.</p>
+        <p>The plan shows what will be created, changed or destroyed, <strong>before</strong> it happens. It only protects those who read it.</p>
+        <p class="regra">Plan first, and within it, first what gets destroyed. Only apply the plan someone has read.</p>
+        <p><a href="../../?lang=en#/missao/ler-antes-de-cavar">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Termite.cicd</h2>
+      <ol>
+        <li><a href="../o-que-e-devops-fluxo-de-valor/">Mundo 01 · O que é DevOps</a></li>
+        <li><a href="../metricas-dora/">Mundo 01 · Métricas DORA explicadas</a></li>
+        <li><a href="../lotes-pequenos-fatiar-historias/">Mundo 02 · Lotes pequenos</a></li>
+        <li><a href="../limite-wip-kanban-lei-de-little/">Mundo 02 · Limite de WIP</a></li>
+        <li><a href="../trunk-based-development-branches-curtas/">Mundo 03 · Branches curtas e integração frequente</a></li>
+        <li><a href="../versionamento-semantico-semver/">Mundo 03 · Versionamento semântico (SemVer)</a></li>
+        <li><a href="../build-reproduzivel-dependencias-travadas/">Mundo 04 · Build reproduzível</a></li>
+        <li><a href="../cache-no-ci-e-artefatos/">Mundo 04 · Cache no CI</a></li>
+        <li><a href="../ordem-dos-testes-ci-piramide/">Mundo 05 · Ordem dos testes no CI</a></li>
+        <li><a href="../testes-instaveis-flaky-tests/">Mundo 05 · Testes instáveis (flaky)</a></li>
+        <li><a href="../integracao-continua-pipeline/">Mundo 06 · O que é integração contínua (CI) e como montar um pipeline</a></li>
+        <li><a href="../github-actions-gitlab-ci-jenkins/">Mundo 06 · GitHub Actions, GitLab CI e Jenkins</a></li>
+        <li><a href="../docker-imagem-menor-multi-stage/">Mundo 07 · Docker</a></li>
+        <li><a href="../docker-tag-digest-registry/">Mundo 07 · Tag ou digest? Como identificar uma imagem no registry</a></li>
+        <li><a href="../continuous-delivery-vs-continuous-deployment/">Mundo 08 · Entrega contínua ou implantação contínua? A diferença na prática</a></li>
+        <li><a href="../canary-blue-green-feature-flag/">Mundo 08 · Canary, blue-green e feature flag</a></li>
+        <li><a href="../kubernetes-deployment-service-probes/">Mundo 09 · Kubernetes</a></li>
+        <li><a href="../gitops-argo-cd-synced-healthy/">Mundo 09 · GitOps e Argo CD</a></li>
+        <li aria-current="page"><span>Mundo 10 · Terraform plan</span></li>
+        <li><a href="../terraform-state-drift-modulos/">Mundo 10 · Terraform state</a></li>
+        <li><a href="../observabilidade-metricas-logs-traces/">Mundo 11 · Observabilidade</a></li>
+        <li><a href="../alertas-sli-prometheus-grafana/">Mundo 11 · Alertas que funcionam</a></li>
+        <li><a href="../resposta-a-incidentes-rollback/">Mundo 12 · Resposta a incidentes</a></li>
+        <li><a href="../slo-orcamento-de-erro-postmortem/">Mundo 12 · SLO, orçamento de erro e post-mortem sem culpa</a></li>
+        <li><a href="../cadeia-de-suprimentos-sbom-digest/">Mundo 13 · Segurança da cadeia de software</a></li>
+        <li><a href="../menor-privilegio-oidc-assinatura-slsa/">Mundo 13 · Menor privilégio, OIDC, assinatura e proveniência (SLSA)</a></li>
+      </ol>
+      <p><a href="../../ementa/">Ver a ementa completa (14 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Termite.cicd faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A fábrica e o serviço Revoada são fictícios, e as ferramentas aparecem em simulações simplificadas.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

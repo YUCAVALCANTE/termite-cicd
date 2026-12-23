@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Lotes pequenos: como dividir uma entrega grande de software · Termite.cicd</title>
+<meta name="description" content="Aprenda a fatiar uma entrega enorme em partes que podem ser publicadas sozinhas, cada uma com valor, critério de aceite e ordem justificada.">
+<link rel="canonical" href="https://yucavalcante.com/termite-cicd/aulas/lotes-pequenos-fatiar-historias/">
+<meta name="theme-color" content="#2b1a13">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Lotes pequenos: como dividir uma entrega grande de software">
+<meta property="og:description" content="Aprenda a fatiar uma entrega enorme em partes que podem ser publicadas sozinhas, cada uma com valor, critério de aceite e ordem justificada.">
+<meta property="og:url" content="https://yucavalcante.com/termite-cicd/aulas/lotes-pequenos-fatiar-historias/">
+<meta property="og:image" content="https://yucavalcante.com/termite-cicd/img/capa.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/fontes.css">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Lotes pequenos: como dividir uma entrega grande de software",
+  "description": "Aprenda a fatiar uma entrega enorme em partes que podem ser publicadas sozinhas, cada uma com valor, critério de aceite e ordem justificada.",
+  "url": "https://yucavalcante.com/termite-cicd/aulas/lotes-pequenos-fatiar-historias/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Lote",
+   "Fatia com valor",
+   "Critério de aceite"
+  ],
+  "image": "https://yucavalcante.com/termite-cicd/img/capa.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de DevOps e CI/CD grátis · Termite.cicd",
+   "url": "https://yucavalcante.com/termite-cicd/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Termite.cicd",
+    "item": "https://yucavalcante.com/termite-cicd/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Lotes pequenos",
+    "item": "https://yucavalcante.com/termite-cicd/aulas/lotes-pequenos-fatiar-historias/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/favicon.svg" alt="" width="32" height="32"><span>Termite<em>.cicd</em></span></a>
+    <a class="b-jogar" href="../../#/missao/fatiar-a-entrega">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <img class="maquina" src="../../img/maquinas/02.webp" alt="" width="220" height="198">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Termite.cicd</a> › <a href="../../ementa/#jornada">Mundo 02 · <span lang="en">Plan</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 02 · Lotes pequenos, dependências e limite de trabalho</p>
+    <h1>Lotes pequenos: como dividir uma entrega grande de software</h1>
+    <p class="lead">Aprenda a fatiar uma entrega enorme em partes que podem ser publicadas sozinhas, cada uma com valor, critério de aceite e ordem justificada.</p>
+    <p><a class="cta" href="../../#/missao/fatiar-a-entrega">Praticar esta aula jogando: “Fatiar a entrega gigante”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Uma entrega enorme junta risco: se algo quebra, pode ter sido qualquer uma de duzentas mudanças.</p>
+      <p>Um <strong>lote pequeno</strong> chega antes, é fácil de conferir e ensina alguma coisa. O segredo é cortar de um jeito que cada fatia já sirva para alguém.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Lote</dt><dd><p>A quantidade de mudanças que vai para a produção de uma vez.</p><p class="ex"><span>No dia a dia:</span> Levar as compras em duas sacolas em vez de uma torre de caixas.</p><p class="ex"><span>Na fábrica:</span> “Avisos por bairro” sozinho é um lote. O Revoada 3 inteiro são duzentas mudanças juntas.</p></dd></div>
+        <div class="termo"><dt>Fatia com valor</dt><dd><p>Uma parte pequena que atravessa o serviço inteiro e já ajuda alguém.</p><p class="ex"><span>No dia a dia:</span> Uma fatia de bolo tem massa, recheio e cobertura.</p><p class="ex"><span>Na fábrica:</span> “Receber o aviso do meu bairro” é fatia. “Criar as tabelas do banco” é só a massa.</p></dd></div>
+        <div class="termo"><dt>Critério de aceite</dt><dd><p>A frase que diz, sem discussão, quando aquela parte está certa.</p><p class="ex"><span>No dia a dia:</span> “O bolo está pronto quando o palito sai limpo.”</p><p class="ex"><span>Na fábrica:</span> “Quem mora no Norte recebe só avisos do Norte, em até 1 minuto.”</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>O pedido “novo cadastro de moradores” foi cortado de dois jeitos.</p>
+      <ol>
+        <li><strong>Por camada</strong>: primeiro o banco, depois a regra, depois a tela. Só no fim alguém usa.</li>
+        <li><strong>Por fatia</strong>: cadastrar só com o nome; depois, escolher o bairro; depois, trocar o som.</li>
+      </ol>
+      <p class="conclusao">No segundo corte, o morador usa o cadastro já na primeira semana, e a colônia descobre cedo o que faltou.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Uma fatia boa atravessa o serviço inteiro, serve para alguém e tem um critério que qualquer pessoa confere.</p>
+      <ul>
+        <li>Corte por aquilo que alguém consegue fazer, não por camada técnica.</li>
+        <li>Ordene por dependência e, dentro dela, pelo que faz mais falta agora.</li>
+        <li>Critério de aceite bom pode ser conferido por alguém que não estava na conversa.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de mexer na bancada você faz uma previsão e diz o quanto tem certeza. Depois monta a esteira, lê registros ou regula a publicação, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/missao/fatiar-a-entrega">Jogar “Fatiar a entrega gigante”</a> <a class="cta fantasma" href="../../">Abrir a fábrica</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Slicing the giant delivery</summary>
+      <div>
+        <p>Lume promised the whole “Revoada 3” for rain day: alerts by neighbourhood, a map, history and a new sound. Two months of work so far, and no resident has seen a thing.</p>
+        <p>A huge delivery piles up risk: if something breaks, it could be any one of two hundred changes.</p>
+        <p>A <strong>small batch</strong> arrives sooner, is easy to check and teaches you something. The trick is to cut so that every slice is already useful to someone.</p>
+        <p class="regra">A good slice goes all the way through the service, helps someone and has a criterion anyone can check.</p>
+        <p><a href="../../?lang=en#/missao/fatiar-a-entrega">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Termite.cicd</h2>
+      <ol>
+        <li><a href="../o-que-e-devops-fluxo-de-valor/">Mundo 01 · O que é DevOps</a></li>
+        <li><a href="../metricas-dora/">Mundo 01 · Métricas DORA explicadas</a></li>
+        <li aria-current="page"><span>Mundo 02 · Lotes pequenos</span></li>
+        <li><a href="../limite-wip-kanban-lei-de-little/">Mundo 02 · Limite de WIP</a></li>
+        <li><a href="../trunk-based-development-branches-curtas/">Mundo 03 · Branches curtas e integração frequente</a></li>
+        <li><a href="../versionamento-semantico-semver/">Mundo 03 · Versionamento semântico (SemVer)</a></li>
+        <li><a href="../build-reproduzivel-dependencias-travadas/">Mundo 04 · Build reproduzível</a></li>
+        <li><a href="../cache-no-ci-e-artefatos/">Mundo 04 · Cache no CI</a></li>
+        <li><a href="../ordem-dos-testes-ci-piramide/">Mundo 05 · Ordem dos testes no CI</a></li>
+        <li><a href="../testes-instaveis-flaky-tests/">Mundo 05 · Testes instáveis (flaky)</a></li>
+        <li><a href="../integracao-continua-pipeline/">Mundo 06 · O que é integração contínua (CI) e como montar um pipeline</a></li>
+        <li><a href="../github-actions-gitlab-ci-jenkins/">Mundo 06 · GitHub Actions, GitLab CI e Jenkins</a></li>
+        <li><a href="../docker-imagem-menor-multi-stage/">Mundo 07 · Docker</a></li>
+        <li><a href="../docker-tag-digest-registry/">Mundo 07 · Tag ou digest? Como identificar uma imagem no registry</a></li>
+        <li><a href="../continuous-delivery-vs-continuous-deployment/">Mundo 08 · Entrega contínua ou implantação contínua? A diferença na prática</a></li>
+        <li><a href="../canary-blue-green-feature-flag/">Mundo 08 · Canary, blue-green e feature flag</a></li>
+        <li><a href="../kubernetes-deployment-service-probes/">Mundo 09 · Kubernetes</a></li>
+        <li><a href="../gitops-argo-cd-synced-healthy/">Mundo 09 · GitOps e Argo CD</a></li>
+        <li><a href="../terraform-plan-como-ler/">Mundo 10 · Terraform plan</a></li>
+        <li><a href="../terraform-state-drift-modulos/">Mundo 10 · Terraform state</a></li>
+        <li><a href="../observabilidade-metricas-logs-traces/">Mundo 11 · Observabilidade</a></li>
+        <li><a href="../alertas-sli-prometheus-grafana/">Mundo 11 · Alertas que funcionam</a></li>
+        <li><a href="../resposta-a-incidentes-rollback/">Mundo 12 · Resposta a incidentes</a></li>
+        <li><a href="../slo-orcamento-de-erro-postmortem/">Mundo 12 · SLO, orçamento de erro e post-mortem sem culpa</a></li>
+        <li><a href="../cadeia-de-suprimentos-sbom-digest/">Mundo 13 · Segurança da cadeia de software</a></li>
+        <li><a href="../menor-privilegio-oidc-assinatura-slsa/">Mundo 13 · Menor privilégio, OIDC, assinatura e proveniência (SLSA)</a></li>
+      </ol>
+      <p><a href="../../ementa/">Ver a ementa completa (14 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Termite.cicd faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A fábrica e o serviço Revoada são fictícios, e as ferramentas aparecem em simulações simplificadas.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

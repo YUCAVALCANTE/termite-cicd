@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>O que é DevOps: fluxo, espera e gargalo na prática · Termite.cicd</title>
+<meta name="description" content="Entenda DevOps mapeando o caminho de uma mudança: tempo de trabalho, tempo de espera, eficiência do fluxo e gargalo, com exercícios grátis.">
+<link rel="canonical" href="https://yucavalcante.com/termite-cicd/aulas/o-que-e-devops-fluxo-de-valor/">
+<meta name="theme-color" content="#2b1a13">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="O que é DevOps: fluxo, espera e gargalo na prática">
+<meta property="og:description" content="Entenda DevOps mapeando o caminho de uma mudança: tempo de trabalho, tempo de espera, eficiência do fluxo e gargalo, com exercícios grátis.">
+<meta property="og:url" content="https://yucavalcante.com/termite-cicd/aulas/o-que-e-devops-fluxo-de-valor/">
+<meta property="og:image" content="https://yucavalcante.com/termite-cicd/img/capa.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/fontes.css">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "O que é DevOps: fluxo, espera e gargalo na prática",
+  "description": "Entenda DevOps mapeando o caminho de uma mudança: tempo de trabalho, tempo de espera, eficiência do fluxo e gargalo, com exercícios grátis.",
+  "url": "https://yucavalcante.com/termite-cicd/aulas/o-que-e-devops-fluxo-de-valor/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Fluxo",
+   "Tempo de espera",
+   "Gargalo"
+  ],
+  "image": "https://yucavalcante.com/termite-cicd/img/capa.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de DevOps e CI/CD grátis · Termite.cicd",
+   "url": "https://yucavalcante.com/termite-cicd/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Termite.cicd",
+    "item": "https://yucavalcante.com/termite-cicd/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "O que é DevOps",
+    "item": "https://yucavalcante.com/termite-cicd/aulas/o-que-e-devops-fluxo-de-valor/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/favicon.svg" alt="" width="32" height="32"><span>Termite<em>.cicd</em></span></a>
+    <a class="b-jogar" href="../../#/missao/onde-a-mudanca-espera">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <img class="maquina" src="../../img/maquinas/01.webp" alt="" width="220" height="198">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Termite.cicd</a> › <a href="../../ementa/#jornada">Mundo 01 · <span lang="en">Culture</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 01 · Fluxo, espera e medidas de entrega</p>
+    <h1>O que é DevOps: fluxo, espera e gargalo na prática</h1>
+    <p class="lead">Entenda DevOps mapeando o caminho de uma mudança: tempo de trabalho, tempo de espera, eficiência do fluxo e gargalo, com exercícios grátis.</p>
+    <p><a class="cta" href="../../#/missao/onde-a-mudanca-espera">Praticar esta aula jogando: “Onde a mudança espera”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p><strong>DevOps</strong> é um jeito de trabalhar em que quem constrói e quem mantém o serviço cuidam juntos do caminho inteiro da mudança, do pedido até o uso.</p>
+      <p>O primeiro passo é enxergar esse caminho. Quase sempre a mudança passa mais tempo parada numa fila do que nas mãos de alguém.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Fluxo</dt><dd><p>O caminho da mudança, do pedido até chegar a quem usa.</p><p class="ex"><span>No dia a dia:</span> O trajeto de uma carta, da caixa de correio até a sua mão.</p><p class="ex"><span>Na fábrica:</span> Pedido, código, revisão, testes, aprovação e publicação.</p></dd></div>
+        <div class="termo"><dt>Tempo de espera</dt><dd><p>O tempo em que a mudança está parada, sem ninguém mexer nela.</p><p class="ex"><span>No dia a dia:</span> A consulta dura 15 minutos; a sala de espera, uma hora.</p><p class="ex"><span>Na fábrica:</span> Três dias parada até alguém revisar contam como espera.</p></dd></div>
+        <div class="termo"><dt>Gargalo</dt><dd><p>O ponto que segura o fluxo inteiro. Melhorar qualquer outro lugar quase não muda o total.</p><p class="ex"><span>No dia a dia:</span> Uma pista fechada na estrada: correr antes dela só faz chegar mais cedo na fila.</p><p class="ex"><span>Na fábrica:</span> Se tudo espera por uma aprovação semanal, digitar mais rápido não adianta.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>O pedido de um lanche na cantina da colônia:</p>
+      <ol>
+        <li>Fazer o pedido leva <strong>2 minutos</strong>.</li>
+        <li>O papel espera <strong>15 minutos</strong> no balcão.</li>
+        <li>Preparar leva <strong>3 minutos</strong>.</li>
+      </ol>
+      <p class="conclusao">São 20 minutos no total e só 5 de trabalho: 5 ÷ 20 = 25%. Essa conta se chama <strong>eficiência do fluxo</strong>. Uma chapa mais quente não resolveria; levar o papel logo, sim.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Antes de acelerar as mãos, encurte a fila. Trabalho ÷ total mostra quanto do caminho é espera.</p>
+      <ul>
+        <li>Meça o caminho inteiro. Quem pediu a mudança sente a espera também.</li>
+        <li>Ataque a maior espera primeiro, sem jogar fora a conferência.</li>
+        <li>Descreva a fila, não a pessoa. Assim o problema aparece e ninguém precisa esconder nada.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de mexer na bancada você faz uma previsão e diz o quanto tem certeza. Depois monta a esteira, lê registros ou regula a publicação, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/missao/onde-a-mudanca-espera">Jogar “Onde a mudança espera”</a> <a class="cta fantasma" href="../../">Abrir a fábrica</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Where the change waits</summary>
+      <div>
+        <p>Changing one sentence in the rain alert took eleven days. The whole colony says it worked non-stop. Master Batuque opened the map on the table.</p>
+        <p><strong>DevOps</strong> is a way of working in which the people who build and the people who run the service look after the whole path of a change together, from request to use.</p>
+        <p>The first step is to see that path. A change almost always spends more time sitting in a queue than in anyone&#x27;s hands.</p>
+        <p class="regra">Before speeding up the hands, shorten the queue. Work ÷ total shows how much of the path is waiting.</p>
+        <p><a href="../../?lang=en#/missao/onde-a-mudanca-espera">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Termite.cicd</h2>
+      <ol>
+        <li aria-current="page"><span>Mundo 01 · O que é DevOps</span></li>
+        <li><a href="../metricas-dora/">Mundo 01 · Métricas DORA explicadas</a></li>
+        <li><a href="../lotes-pequenos-fatiar-historias/">Mundo 02 · Lotes pequenos</a></li>
+        <li><a href="../limite-wip-kanban-lei-de-little/">Mundo 02 · Limite de WIP</a></li>
+        <li><a href="../trunk-based-development-branches-curtas/">Mundo 03 · Branches curtas e integração frequente</a></li>
+        <li><a href="../versionamento-semantico-semver/">Mundo 03 · Versionamento semântico (SemVer)</a></li>
+        <li><a href="../build-reproduzivel-dependencias-travadas/">Mundo 04 · Build reproduzível</a></li>
+        <li><a href="../cache-no-ci-e-artefatos/">Mundo 04 · Cache no CI</a></li>
+        <li><a href="../ordem-dos-testes-ci-piramide/">Mundo 05 · Ordem dos testes no CI</a></li>
+        <li><a href="../testes-instaveis-flaky-tests/">Mundo 05 · Testes instáveis (flaky)</a></li>
+        <li><a href="../integracao-continua-pipeline/">Mundo 06 · O que é integração contínua (CI) e como montar um pipeline</a></li>
+        <li><a href="../github-actions-gitlab-ci-jenkins/">Mundo 06 · GitHub Actions, GitLab CI e Jenkins</a></li>
+        <li><a href="../docker-imagem-menor-multi-stage/">Mundo 07 · Docker</a></li>
+        <li><a href="../docker-tag-digest-registry/">Mundo 07 · Tag ou digest? Como identificar uma imagem no registry</a></li>
+        <li><a href="../continuous-delivery-vs-continuous-deployment/">Mundo 08 · Entrega contínua ou implantação contínua? A diferença na prática</a></li>
+        <li><a href="../canary-blue-green-feature-flag/">Mundo 08 · Canary, blue-green e feature flag</a></li>
+        <li><a href="../kubernetes-deployment-service-probes/">Mundo 09 · Kubernetes</a></li>
+        <li><a href="../gitops-argo-cd-synced-healthy/">Mundo 09 · GitOps e Argo CD</a></li>
+        <li><a href="../terraform-plan-como-ler/">Mundo 10 · Terraform plan</a></li>
+        <li><a href="../terraform-state-drift-modulos/">Mundo 10 · Terraform state</a></li>
+        <li><a href="../observabilidade-metricas-logs-traces/">Mundo 11 · Observabilidade</a></li>
+        <li><a href="../alertas-sli-prometheus-grafana/">Mundo 11 · Alertas que funcionam</a></li>
+        <li><a href="../resposta-a-incidentes-rollback/">Mundo 12 · Resposta a incidentes</a></li>
+        <li><a href="../slo-orcamento-de-erro-postmortem/">Mundo 12 · SLO, orçamento de erro e post-mortem sem culpa</a></li>
+        <li><a href="../cadeia-de-suprimentos-sbom-digest/">Mundo 13 · Segurança da cadeia de software</a></li>
+        <li><a href="../menor-privilegio-oidc-assinatura-slsa/">Mundo 13 · Menor privilégio, OIDC, assinatura e proveniência (SLSA)</a></li>
+      </ol>
+      <p><a href="../../ementa/">Ver a ementa completa (14 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Termite.cicd faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A fábrica e o serviço Revoada são fictícios, e as ferramentas aparecem em simulações simplificadas.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

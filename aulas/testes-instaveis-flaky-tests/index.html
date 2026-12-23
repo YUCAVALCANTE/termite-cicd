@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Testes instáveis (flaky): como achar a causa e tratar · Termite.cicd</title>
+<meta name="description" content="Aprenda a reconhecer testes instáveis, medir a taxa de falha, isolar sem esquecer e corrigir a causa, em vez de rodar de novo até passar.">
+<link rel="canonical" href="https://yucavalcante.com/termite-cicd/aulas/testes-instaveis-flaky-tests/">
+<meta name="theme-color" content="#2b1a13">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Testes instáveis (flaky): como achar a causa e tratar">
+<meta property="og:description" content="Aprenda a reconhecer testes instáveis, medir a taxa de falha, isolar sem esquecer e corrigir a causa, em vez de rodar de novo até passar.">
+<meta property="og:url" content="https://yucavalcante.com/termite-cicd/aulas/testes-instaveis-flaky-tests/">
+<meta property="og:image" content="https://yucavalcante.com/termite-cicd/img/capa.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/fontes.css">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Testes instáveis (flaky): como achar a causa e tratar",
+  "description": "Aprenda a reconhecer testes instáveis, medir a taxa de falha, isolar sem esquecer e corrigir a causa, em vez de rodar de novo até passar.",
+  "url": "https://yucavalcante.com/termite-cicd/aulas/testes-instaveis-flaky-tests/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Teste instável (flaky)",
+   "Quarentena",
+   "Causa raiz"
+  ],
+  "image": "https://yucavalcante.com/termite-cicd/img/capa.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de DevOps e CI/CD grátis · Termite.cicd",
+   "url": "https://yucavalcante.com/termite-cicd/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Termite.cicd",
+    "item": "https://yucavalcante.com/termite-cicd/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Testes instáveis (flaky)",
+    "item": "https://yucavalcante.com/termite-cicd/aulas/testes-instaveis-flaky-tests/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/favicon.svg" alt="" width="32" height="32"><span>Termite<em>.cicd</em></span></a>
+    <a class="b-jogar" href="../../#/missao/teste-que-pisca">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <img class="maquina" src="../../img/maquinas/05.webp" alt="" width="220" height="198">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Termite.cicd</a> › <a href="../../ementa/#jornada">Mundo 05 · <span lang="en">Test</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 05 · Ordem dos testes, critérios e testes instáveis</p>
+    <h1>Testes instáveis (flaky): como achar a causa e tratar</h1>
+    <p class="lead">Aprenda a reconhecer testes instáveis, medir a taxa de falha, isolar sem esquecer e corrigir a causa, em vez de rodar de novo até passar.</p>
+    <p><a class="cta" href="../../#/missao/teste-que-pisca">Praticar esta aula jogando: “O teste que pisca”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Um <strong>teste instável</strong> passa e falha sem o código mudar. Ele é perigoso porque ensina todo mundo a ignorar o vermelho.</p>
+      <p>Rodar de novo ajuda a descobrir se é instável, mas não conserta nada. A causa costuma ser tempo, ordem, internet ou dados divididos entre testes.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Teste instável (flaky)</dt><dd><p>Dá resultados diferentes para o mesmo código.</p><p class="ex"><span>No dia a dia:</span> A balança que mostra um peso diferente a cada vez que você sobe.</p><p class="ex"><span>Na fábrica:</span> No commit c71e, o teste do sino passou, falhou e passou.</p></dd></div>
+        <div class="termo"><dt>Quarentena</dt><dd><p>Tirar o teste do caminho por um prazo curto, com dono e data para voltar.</p><p class="ex"><span>No dia a dia:</span> O carro na oficina com a data marcada no recibo.</p><p class="ex"><span>Na fábrica:</span> Continua rodando e sendo visto, mas não barra a mudança até sexta.</p></dd></div>
+        <div class="termo"><dt>Causa raiz</dt><dd><p>O motivo que, corrigido, faz o problema não voltar.</p><p class="ex"><span>No dia a dia:</span> Trocar o cano, em vez de secar o chão todo dia.</p><p class="ex"><span>Na fábrica:</span> O teste espera 1 segundo; às vezes o sino leva 1,2.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>O teste do sino espera 1 segundo e confere se tocou.</p>
+      <ol>
+        <li>Com a máquina livre, o sino toca em 0,4 s: <strong>passa</strong>.</li>
+        <li>Com a máquina ocupada, leva 1,2 s: <strong>falha</strong>.</li>
+        <li>Aumentar para 2 segundos só adia o problema para um dia mais cheio.</li>
+      </ol>
+      <p class="conclusao">O conserto é esperar <strong>pelo aviso de que o sino tocou</strong>, com um teto de tempo, em vez de contar segundos.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Teste que pisca ensina a ignorar o vermelho. Ache a causa, marque prazo e não perca a guarda.</p>
+      <ul>
+        <li>Mesmo commit com resultados diferentes é teste instável. Falha que se repete é defeito.</li>
+        <li>Instabilidade pequena, repetida o dia inteiro, vira costume de ignorar.</li>
+        <li>Trate a causa, marque prazo e mantenha alguma guarda enquanto isso.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de mexer na bancada você faz uma previsão e diz o quanto tem certeza. Depois monta a esteira, lê registros ou regula a publicação, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/missao/teste-que-pisca">Jogar “O teste que pisca”</a> <a class="cta fantasma" href="../../">Abrir a fábrica</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: The blinking test</summary>
+      <div>
+        <p>The bell test fails every now and then. The colony learned to press “run again” without looking. Last week, the defect was real.</p>
+        <p>A <strong>flaky test</strong> passes and fails without the code changing. It is dangerous because it teaches everyone to ignore red.</p>
+        <p>Running again helps you find out whether it is flaky, but it fixes nothing. The cause is usually timing, order, the internet or data shared between tests.</p>
+        <p class="regra">A blinking test teaches people to ignore red. Find the cause, set a deadline and keep your guard up.</p>
+        <p><a href="../../?lang=en#/missao/teste-que-pisca">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Termite.cicd</h2>
+      <ol>
+        <li><a href="../o-que-e-devops-fluxo-de-valor/">Mundo 01 · O que é DevOps</a></li>
+        <li><a href="../metricas-dora/">Mundo 01 · Métricas DORA explicadas</a></li>
+        <li><a href="../lotes-pequenos-fatiar-historias/">Mundo 02 · Lotes pequenos</a></li>
+        <li><a href="../limite-wip-kanban-lei-de-little/">Mundo 02 · Limite de WIP</a></li>
+        <li><a href="../trunk-based-development-branches-curtas/">Mundo 03 · Branches curtas e integração frequente</a></li>
+        <li><a href="../versionamento-semantico-semver/">Mundo 03 · Versionamento semântico (SemVer)</a></li>
+        <li><a href="../build-reproduzivel-dependencias-travadas/">Mundo 04 · Build reproduzível</a></li>
+        <li><a href="../cache-no-ci-e-artefatos/">Mundo 04 · Cache no CI</a></li>
+        <li><a href="../ordem-dos-testes-ci-piramide/">Mundo 05 · Ordem dos testes no CI</a></li>
+        <li aria-current="page"><span>Mundo 05 · Testes instáveis (flaky)</span></li>
+        <li><a href="../integracao-continua-pipeline/">Mundo 06 · O que é integração contínua (CI) e como montar um pipeline</a></li>
+        <li><a href="../github-actions-gitlab-ci-jenkins/">Mundo 06 · GitHub Actions, GitLab CI e Jenkins</a></li>
+        <li><a href="../docker-imagem-menor-multi-stage/">Mundo 07 · Docker</a></li>
+        <li><a href="../docker-tag-digest-registry/">Mundo 07 · Tag ou digest? Como identificar uma imagem no registry</a></li>
+        <li><a href="../continuous-delivery-vs-continuous-deployment/">Mundo 08 · Entrega contínua ou implantação contínua? A diferença na prática</a></li>
+        <li><a href="../canary-blue-green-feature-flag/">Mundo 08 · Canary, blue-green e feature flag</a></li>
+        <li><a href="../kubernetes-deployment-service-probes/">Mundo 09 · Kubernetes</a></li>
+        <li><a href="../gitops-argo-cd-synced-healthy/">Mundo 09 · GitOps e Argo CD</a></li>
+        <li><a href="../terraform-plan-como-ler/">Mundo 10 · Terraform plan</a></li>
+        <li><a href="../terraform-state-drift-modulos/">Mundo 10 · Terraform state</a></li>
+        <li><a href="../observabilidade-metricas-logs-traces/">Mundo 11 · Observabilidade</a></li>
+        <li><a href="../alertas-sli-prometheus-grafana/">Mundo 11 · Alertas que funcionam</a></li>
+        <li><a href="../resposta-a-incidentes-rollback/">Mundo 12 · Resposta a incidentes</a></li>
+        <li><a href="../slo-orcamento-de-erro-postmortem/">Mundo 12 · SLO, orçamento de erro e post-mortem sem culpa</a></li>
+        <li><a href="../cadeia-de-suprimentos-sbom-digest/">Mundo 13 · Segurança da cadeia de software</a></li>
+        <li><a href="../menor-privilegio-oidc-assinatura-slsa/">Mundo 13 · Menor privilégio, OIDC, assinatura e proveniência (SLSA)</a></li>
+      </ol>
+      <p><a href="../../ementa/">Ver a ementa completa (14 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Termite.cicd faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A fábrica e o serviço Revoada são fictícios, e as ferramentas aparecem em simulações simplificadas.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

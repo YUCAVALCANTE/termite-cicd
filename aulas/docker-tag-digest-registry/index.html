@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Tag ou digest? Como identificar uma imagem no registry · Termite.cicd</title>
+<meta name="description" content="Entenda a diferença entre tag e digest, publique a imagem uma vez no registry e promova o mesmo artefato de teste para produção.">
+<link rel="canonical" href="https://yucavalcante.com/termite-cicd/aulas/docker-tag-digest-registry/">
+<meta name="theme-color" content="#2b1a13">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Tag ou digest? Como identificar uma imagem no registry">
+<meta property="og:description" content="Entenda a diferença entre tag e digest, publique a imagem uma vez no registry e promova o mesmo artefato de teste para produção.">
+<meta property="og:url" content="https://yucavalcante.com/termite-cicd/aulas/docker-tag-digest-registry/">
+<meta property="og:image" content="https://yucavalcante.com/termite-cicd/img/capa.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/fontes.css">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Tag ou digest? Como identificar uma imagem no registry",
+  "description": "Entenda a diferença entre tag e digest, publique a imagem uma vez no registry e promova o mesmo artefato de teste para produção.",
+  "url": "https://yucavalcante.com/termite-cicd/aulas/docker-tag-digest-registry/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Registry",
+   "Tag",
+   "Promover"
+  ],
+  "image": "https://yucavalcante.com/termite-cicd/img/capa.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de DevOps e CI/CD grátis · Termite.cicd",
+   "url": "https://yucavalcante.com/termite-cicd/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Termite.cicd",
+    "item": "https://yucavalcante.com/termite-cicd/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Tag ou digest? Como identificar uma imagem no registry",
+    "item": "https://yucavalcante.com/termite-cicd/aulas/docker-tag-digest-registry/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/favicon.svg" alt="" width="32" height="32"><span>Termite<em>.cicd</em></span></a>
+    <a class="b-jogar" href="../../#/missao/nome-ou-digital">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <img class="maquina" src="../../img/maquinas/07.webp" alt="" width="220" height="198">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Termite.cicd</a> › <a href="../../ementa/#jornada">Mundo 07 · <span lang="en">Package</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 07 · Imagens, camadas, tags e digests</p>
+    <h1>Tag ou digest? Como identificar uma imagem no registry</h1>
+    <p class="lead">Entenda a diferença entre tag e digest, publique a imagem uma vez no registry e promova o mesmo artefato de teste para produção.</p>
+    <p><a class="cta" href="../../#/missao/nome-ou-digital">Praticar esta aula jogando: “O nome ou a digital”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>O <strong>registry</strong> é o depósito de imagens. Lá, cada caixote pode ser chamado pela <strong>tag</strong>, um apelido, ou pelo <strong>digest</strong>, a impressão digital do conteúdo.</p>
+      <p>Apelido pode ser colado em outro caixote amanhã. Digital não. Para ter certeza de que o testado é o publicado, use a digital.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Registry</dt><dd><p>O depósito de onde os ambientes baixam as imagens.</p><p class="ex"><span>No dia a dia:</span> O guarda-volumes da rodoviária.</p><p class="ex"><span>Na fábrica:</span> <code>deposito.exemplo/revoada</code> guarda todas as versões do serviço.</p></dd></div>
+        <div class="termo"><dt>Tag</dt><dd><p>Um nome legível que aponta para uma imagem e pode mudar de alvo.</p><p class="ex"><span>No dia a dia:</span> A placa “prato do dia”.</p><p class="ex"><span>Na fábrica:</span> <code>revoada:2.7</code> apontava para um caixote ontem e aponta para outro hoje.</p></dd></div>
+        <div class="termo"><dt>Promover</dt><dd><p>Levar o mesmo artefato, já testado, para o próximo ambiente.</p><p class="ex"><span>No dia a dia:</span> O mesmo prato provado na cozinha vai para a mesa.</p><p class="ex"><span>Na fábrica:</span> O digest <code>9f3c…</code> passa por teste, homologação e produção.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>O que aconteceu com a etiqueta 2.7 em dois dias:</p>
+      <ol>
+        <li>Segunda: a esteira monta <code>9f3c…</code>, testa e cola a tag <strong>2.7</strong>.</li>
+        <li>Terça: alguém monta de novo, sai <code>41de…</code>, e a tag <strong>2.7</strong> muda de caixote.</li>
+        <li>Produção pede “2.7” e recebe <code>41de…</code>, que ninguém testou.</li>
+      </ol>
+      <p class="conclusao">Se produção pedisse pelo digest <code>9f3c…</code>, receberia o caixote testado ou nada.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Tag é apelido, digest é digital. O caixote testado é o que sobe.</p>
+      <ul>
+        <li>Tag igual não quer dizer imagem igual. Compare o digest.</li>
+        <li>Monte uma vez, publique pelo digest e não reaproveite tag de versão.</li>
+        <li>Voltar é apontar para um artefato já testado, não fabricar outro.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de mexer na bancada você faz uma previsão e diz o quanto tem certeza. Depois monta a esteira, lê registros ou regula a publicação, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/missao/nome-ou-digital">Jogar “O nome ou a digital”</a> <a class="cta fantasma" href="../../">Abrir a fábrica</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: The name or the fingerprint</summary>
+      <div>
+        <p>In the depot there are two crates with the same label: revoada:2.7. One was tested. Muralha held his lantern up to the two fingerprints.</p>
+        <p>The <strong>registry</strong> is the image depot. There, each crate can be called by its <strong>tag</strong>, a nickname, or by its <strong>digest</strong>, the fingerprint of its contents.</p>
+        <p>A nickname can be stuck on another crate tomorrow. A fingerprint cannot. To be sure that what was tested is what gets published, use the fingerprint.</p>
+        <p class="regra">A tag is a nickname, a digest is a fingerprint. The crate that was tested is the one that goes up.</p>
+        <p><a href="../../?lang=en#/missao/nome-ou-digital">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Termite.cicd</h2>
+      <ol>
+        <li><a href="../o-que-e-devops-fluxo-de-valor/">Mundo 01 · O que é DevOps</a></li>
+        <li><a href="../metricas-dora/">Mundo 01 · Métricas DORA explicadas</a></li>
+        <li><a href="../lotes-pequenos-fatiar-historias/">Mundo 02 · Lotes pequenos</a></li>
+        <li><a href="../limite-wip-kanban-lei-de-little/">Mundo 02 · Limite de WIP</a></li>
+        <li><a href="../trunk-based-development-branches-curtas/">Mundo 03 · Branches curtas e integração frequente</a></li>
+        <li><a href="../versionamento-semantico-semver/">Mundo 03 · Versionamento semântico (SemVer)</a></li>
+        <li><a href="../build-reproduzivel-dependencias-travadas/">Mundo 04 · Build reproduzível</a></li>
+        <li><a href="../cache-no-ci-e-artefatos/">Mundo 04 · Cache no CI</a></li>
+        <li><a href="../ordem-dos-testes-ci-piramide/">Mundo 05 · Ordem dos testes no CI</a></li>
+        <li><a href="../testes-instaveis-flaky-tests/">Mundo 05 · Testes instáveis (flaky)</a></li>
+        <li><a href="../integracao-continua-pipeline/">Mundo 06 · O que é integração contínua (CI) e como montar um pipeline</a></li>
+        <li><a href="../github-actions-gitlab-ci-jenkins/">Mundo 06 · GitHub Actions, GitLab CI e Jenkins</a></li>
+        <li><a href="../docker-imagem-menor-multi-stage/">Mundo 07 · Docker</a></li>
+        <li aria-current="page"><span>Mundo 07 · Tag ou digest? Como identificar uma imagem no registry</span></li>
+        <li><a href="../continuous-delivery-vs-continuous-deployment/">Mundo 08 · Entrega contínua ou implantação contínua? A diferença na prática</a></li>
+        <li><a href="../canary-blue-green-feature-flag/">Mundo 08 · Canary, blue-green e feature flag</a></li>
+        <li><a href="../kubernetes-deployment-service-probes/">Mundo 09 · Kubernetes</a></li>
+        <li><a href="../gitops-argo-cd-synced-healthy/">Mundo 09 · GitOps e Argo CD</a></li>
+        <li><a href="../terraform-plan-como-ler/">Mundo 10 · Terraform plan</a></li>
+        <li><a href="../terraform-state-drift-modulos/">Mundo 10 · Terraform state</a></li>
+        <li><a href="../observabilidade-metricas-logs-traces/">Mundo 11 · Observabilidade</a></li>
+        <li><a href="../alertas-sli-prometheus-grafana/">Mundo 11 · Alertas que funcionam</a></li>
+        <li><a href="../resposta-a-incidentes-rollback/">Mundo 12 · Resposta a incidentes</a></li>
+        <li><a href="../slo-orcamento-de-erro-postmortem/">Mundo 12 · SLO, orçamento de erro e post-mortem sem culpa</a></li>
+        <li><a href="../cadeia-de-suprimentos-sbom-digest/">Mundo 13 · Segurança da cadeia de software</a></li>
+        <li><a href="../menor-privilegio-oidc-assinatura-slsa/">Mundo 13 · Menor privilégio, OIDC, assinatura e proveniência (SLSA)</a></li>
+      </ol>
+      <p><a href="../../ementa/">Ver a ementa completa (14 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Termite.cicd faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A fábrica e o serviço Revoada são fictícios, e as ferramentas aparecem em simulações simplificadas.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>
