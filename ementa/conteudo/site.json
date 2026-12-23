@@ -6,7 +6,7 @@
  "slogan": "Build. Test. Deploy. Repeat.",
  "num": 40,
  "linha": "Code Fauna Core",
- "versao_css": 1,
+ "versao_css": 2,
  "esquema": "dark",
  "cores": {
   "fundo": "#2b1a13"
@@ -16,12 +16,12 @@
  },
  "seo": {
   "titulo": {
-   "pt": "Curso de DevOps e CI/CD grátis · Termite.cicd",
-   "en": "Free DevOps and CI/CD course · Termite.cicd"
+   "pt": "Ementa do curso de DevOps e CI/CD grátis · Termite.cicd",
+   "en": "Syllabus of the free DevOps and CI/CD course · Termite.cicd"
   },
   "desc": {
-   "pt": "Curso grátis de DevOps e CI/CD, jogando: 14 mundos de cultura DevOps, build, testes, GitHub Actions, GitLab CI, Jenkins, Docker, Kubernetes, Argo CD, Terraform, Prometheus, SRE e DevSecOps. Em breve, em português e inglês.",
-   "en": "Free DevOps and CI/CD course, played as a game: 14 worlds of DevOps culture, builds, tests, GitHub Actions, GitLab CI, Jenkins, Docker, Kubernetes, Argo CD, Terraform, Prometheus, SRE and DevSecOps. Coming soon, in Portuguese and English."
+   "pt": "Curso grátis de DevOps e CI/CD, jogando: 14 mundos de cultura DevOps, build, testes, GitHub Actions, GitLab CI, Jenkins, Docker, Kubernetes, Argo CD, Terraform, Prometheus, SRE e DevSecOps. Em português e inglês.",
+   "en": "Free DevOps and CI/CD course, played as a game: 14 worlds of DevOps culture, builds, tests, GitHub Actions, GitLab CI, Jenkins, Docker, Kubernetes, Argo CD, Terraform, Prometheus, SRE and DevSecOps. Out now, in Portuguese and English."
   },
   "ensina": [
    "DevOps",

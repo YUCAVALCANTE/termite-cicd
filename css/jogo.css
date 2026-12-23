@@ -333,7 +333,7 @@ body.em-foco::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0
 .cl-op, .es-op { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 6px 15px 6px 11px; border-radius: 6px; cursor: pointer; background: #17100c; box-shadow: inset 0 0 0 1.5px rgba(255, 243, 223, .34); }
 .cl-op:hover, .es-op:hover { background: #2a1b13; }
 .cl-op:has(input:checked), .es-op:has(input:checked) { background: #5e430d; box-shadow: inset 0 0 0 2px var(--amar); }
-input[type="radio"], input[type="checkbox"] { accent-color: var(--amar); width: 22px; height: 22px; margin: 0; flex: none; }
+input[type="radio"], input[type="checkbox"] { accent-color: var(--amar); width: 24px; height: 24px; margin: 0; flex: none; }
 .cl-item.certo legend { color: var(--verde); }
 .cl-item.errado legend { color: var(--erro); }
 .cl-fb { margin: 7px 0 0; color: var(--erro); }
@@ -352,7 +352,7 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--amar); width: 
 .mx-tarefas { margin: 0 0 12px; padding-left: 1.2em; display: grid; gap: 5px; }
 .tab-matriz th[scope="row"] { font-weight: 500; min-width: 170px; }
 .tab-matriz thead th:not(:first-child), .mx-cel { text-align: center; }
-.mx-cel input { width: 26px; height: 26px; }
+.mx-cel input { width: 30px; height: 30px; }
 .mx-cel.falta { box-shadow: inset 0 0 0 3px var(--erro); }
 .mx-cel.sobra { box-shadow: inset 0 0 0 3px var(--amar); }
 .tag-sensivel { color: var(--amar-txt); font-size: .93rem; }
@@ -361,7 +361,7 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--amar); width: 
 .lista-alertas li.falta { border-left-color: var(--erro); }
 .tab-logs tr.certo td { background: #1b2a0e; }
 .tab-logs tr.errado td { background: #3b1409; }
-.mk-rotulo { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 40px; cursor: pointer; }
+.mk-rotulo { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; cursor: pointer; }
 .tab-logs td { padding-top: 3px; padding-bottom: 3px; vertical-align: middle; }
 .mk-lista, .mk-trechos { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 .mk-lista label, .mk-trechos label { display: flex; gap: 13px; align-items: flex-start; min-height: 48px; padding: 11px 14px; border-radius: 6px; cursor: pointer; background: #17100c; box-shadow: inset 0 0 0 1.5px rgba(255, 243, 223, .24); }
@@ -600,3 +600,5 @@ dialog hr { border: 0; border-top: 1.5px solid rgba(255, 255, 255, .2); margin: 
 .proj-fatos { border-left: 4px solid var(--amar-txt); padding: 4px 0 4px 34px; margin: 16px 0 0; }
 .proj-fatos li { margin: 8px 0; }
 .proj-espera { font-style: italic; margin: 18px 0 4px; }
+
+@media (max-width: 760px) { .mx-cel input { width: 44px; height: 44px; } }

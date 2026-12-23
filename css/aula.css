@@ -1,0 +1,49 @@
+/* Termite.cicd · páginas de aula (estáticas, para busca): a folha que sai da impressora da fábrica, presa na parede de barro. */
+:root { --barro: #2b1a13; --papel: #f3dfbd; --papel-2: #e6cb9f; --grafite: #2b1a13; --grafite-2: #5a3a26; --amar: #efb02e; --amar-txt: #f9c65c; --tinta: #f8ead2; --suave: #e6cfaf; --ferrugem: #8a3312;
+  --titulo: "Saira Stencil One", "Arial Narrow", sans-serif; --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; }
+* { box-sizing: border-box; }
+html { background: var(--barro); }
+body { margin: 0; color: var(--tinta); font: 400 1.0938rem/1.62 Barlow, system-ui, sans-serif; background: radial-gradient(120% 60vh at 50% 0, #5a2f1a, transparent 75%), var(--barro); }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid #b9f25a; outline-offset: 3px; border-radius: 3px; }
+.folha :focus-visible { outline-color: #2b1a13; }
+h1, h2 { font-family: var(--titulo); font-weight: 400; line-height: 1.12; text-wrap: balance; }
+h1 { font-size: clamp(1.9rem, 4.6vw, 3rem); margin: .25em 0 .45em; }
+h2 { font-size: 1.55rem; margin: 1.7em 0 .5em; }
+code { font: 500 .92em var(--mono); overflow-wrap: anywhere; }
+.pular { position: absolute; left: 12px; top: -70px; background: var(--amar); color: var(--barro); padding: 12px 16px; font-weight: 700; z-index: 9; }
+.pular:focus { top: 12px; }
+.topo-in { max-width: 940px; margin: 0 auto; padding: 14px 22px; display: flex; align-items: center; gap: 10px 18px; flex-wrap: wrap; }
+.voltar-cf { display: inline-flex; align-items: center; min-height: 44px; font: 500 .98rem var(--mono); color: var(--suave); text-decoration: none; }
+.marca { display: flex; align-items: center; gap: 9px; min-height: 44px; text-decoration: none; font: 400 1.4rem var(--titulo); }
+.marca em { font-style: normal; color: var(--amar-txt); }
+.b-jogar, .cta { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 20px; border-radius: 5px; background: var(--amar); color: #241109; font-weight: 700; text-decoration: none; box-shadow: inset 0 2px 0 rgba(255, 255, 255, .4), 0 4px 0 #7a4d0c; }
+.b-jogar { margin-left: auto; }
+.cta { margin: 6px 8px 8px 0; }
+.cta:hover, .b-jogar:hover { background: #ffc750; }
+.cta.fantasma { background: transparent; box-shadow: inset 0 0 0 2px var(--grafite-2); color: var(--grafite); }
+/* papel contínuo: furos de tração nas duas bordas */
+.folha { position: relative; max-width: 940px; margin: 14px auto 40px; padding: 30px clamp(44px, 8vw, 92px) 44px; color: var(--grafite);
+  background: radial-gradient(circle at 16px 15px, var(--barro) 0 5.5px, transparent 6px) 0 0 / 32px 30px repeat-y, radial-gradient(circle at 16px 15px, var(--barro) 0 5.5px, transparent 6px) 100% 0 / 32px 30px repeat-y, linear-gradient(90deg, transparent 32px, rgba(90, 58, 38, .3) 32px 33px, transparent 33px calc(100% - 33px), rgba(90, 58, 38, .3) calc(100% - 33px) calc(100% - 32px), transparent 0), var(--papel); }
+.folha .maquina { float: right; width: min(220px, 34%); height: auto; margin: 0 -10px 10px 18px; }
+.trilha { font-size: 1rem; }
+.trilha a, .outras a, .rodape a { display: inline-block; padding: 4px 0; }
+.rotulo { font: 600 .95rem/1.4 var(--mono); color: var(--ferrugem); margin: 1em 0 0; }
+.lead { font-size: 1.22rem; line-height: 1.5; }
+section { clear: none; }
+.termos { margin: 0; }
+.termo { padding: 14px 0; border-top: 2px solid rgba(90, 58, 38, .35); }
+.termo dt { font: 400 1.28rem var(--titulo); }
+.termo dd { margin: 4px 0 0; }
+.termo p { margin: 0 0 .45em; }
+.ex span { font-weight: 700; }
+ol { padding-left: 1.4em; } li { margin: .35em 0; }
+.conclusao { font-weight: 600; border-left: 5px solid var(--ferrugem); padding: 2px 0 2px 16px; }
+.regra { font-size: 1.25rem; font-weight: 600; background: #2b1a13; color: var(--tinta); padding: 16px 20px; border-radius: 4px; }
+.em-ingles { margin-top: 34px; border-top: 2px dashed var(--grafite-2); padding-top: 8px; }
+.em-ingles summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+.outras li { margin: 0; }
+.outras li[aria-current] span { font-weight: 700; display: inline-block; padding: 4px 0; }
+.rodape { max-width: 940px; margin: 0 auto 40px; padding: 0 22px; font-size: 1rem; color: var(--suave); }
+@media (max-width: 760px) { .trilha a, .outras a, .rodape a, .outras li[aria-current] span { padding: 9px 0; } .folha { padding-left: 42px; padding-right: 42px; } }
+@media (max-width: 480px) { .folha .maquina { float: none; display: block; width: 190px; margin: 0 auto 8px; } .b-jogar { margin-left: 0; } .outras ol { padding-left: 0; list-style: none; } }

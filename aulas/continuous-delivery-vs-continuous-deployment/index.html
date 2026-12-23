@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Entrega contínua ou implantação contínua? A diferença na prática · Termite.cicd</title>
+<meta name="description" content="Diferencie integração contínua, continuous delivery e continuous deployment, e aprenda quando pedir aprovação humana antes da produção.">
+<link rel="canonical" href="https://yucavalcante.com/termite-cicd/aulas/continuous-delivery-vs-continuous-deployment/">
+<meta name="theme-color" content="#2b1a13">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Entrega contínua ou implantação contínua? A diferença na prática">
+<meta property="og:description" content="Diferencie integração contínua, continuous delivery e continuous deployment, e aprenda quando pedir aprovação humana antes da produção.">
+<meta property="og:url" content="https://yucavalcante.com/termite-cicd/aulas/continuous-delivery-vs-continuous-deployment/">
+<meta property="og:image" content="https://yucavalcante.com/termite-cicd/img/capa.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/fontes.css">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Entrega contínua ou implantação contínua? A diferença na prática",
+  "description": "Diferencie integração contínua, continuous delivery e continuous deployment, e aprenda quando pedir aprovação humana antes da produção.",
+  "url": "https://yucavalcante.com/termite-cicd/aulas/continuous-delivery-vs-continuous-deployment/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Entrega contínua (delivery)",
+   "Implantação contínua (deployment)",
+   "Aprovação"
+  ],
+  "image": "https://yucavalcante.com/termite-cicd/img/capa.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de DevOps e CI/CD grátis · Termite.cicd",
+   "url": "https://yucavalcante.com/termite-cicd/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Termite.cicd",
+    "item": "https://yucavalcante.com/termite-cicd/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Entrega contínua ou implantação contínua? A diferença na prática",
+    "item": "https://yucavalcante.com/termite-cicd/aulas/continuous-delivery-vs-continuous-deployment/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/favicon.svg" alt="" width="32" height="32"><span>Termite<em>.cicd</em></span></a>
+    <a class="b-jogar" href="../../#/missao/quem-abre-a-comporta">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <img class="maquina" src="../../img/maquinas/08.webp" alt="" width="220" height="198">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Termite.cicd</a> › <a href="../../ementa/#jornada">Mundo 08 · <span lang="en">Release</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 08 · Entrega, implantação e liberação gradual</p>
+    <h1>Entrega contínua ou implantação contínua? A diferença na prática</h1>
+    <p class="lead">Diferencie integração contínua, continuous delivery e continuous deployment, e aprenda quando pedir aprovação humana antes da produção.</p>
+    <p><a class="cta" href="../../#/missao/quem-abre-a-comporta">Praticar esta aula jogando: “Quem abre a comporta”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>São três degraus. <strong>Integração contínua</strong>: toda mudança é juntada e conferida. <strong>Entrega contínua</strong>: toda mudança conferida fica pronta para publicar, e alguém decide quando. <strong>Implantação contínua</strong>: passou nas conferências, vai para a produção sozinha.</p>
+      <p>O último degrau não é “melhor”. A escolha depende do risco e de quanto a colônia confia nas próprias conferências.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Entrega contínua (delivery)</dt><dd><p>A versão está sempre pronta. Publicar é apertar um botão, sem drama.</p><p class="ex"><span>No dia a dia:</span> O bolo pronto na vitrine, esperando o cliente pedir.</p><p class="ex"><span>Na fábrica:</span> O sino novo já passou em tudo e espera o conselho abrir a comporta.</p></dd></div>
+        <div class="termo"><dt>Implantação contínua (deployment)</dt><dd><p>Sem botão: o que passa em todas as conferências vai para quem usa.</p><p class="ex"><span>No dia a dia:</span> A esteira do supermercado que anda sozinha.</p><p class="ex"><span>Na fábrica:</span> A cozinha publica cada mudança minutos depois de juntada.</p></dd></div>
+        <div class="termo"><dt>Aprovação</dt><dd><p>Uma pausa em que uma pessoa decide algo que a máquina não sabe decidir.</p><p class="ex"><span>No dia a dia:</span> A noiva diz a hora em que o bolo entra no salão.</p><p class="ex"><span>Na fábrica:</span> “Hoje tem festa no bairro Norte; o som novo entra amanhã.”</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>O mesmo dia nas duas câmaras:</p>
+      <ol>
+        <li>As duas juntam mudanças todo dia e rodam todos os testes: <strong>integração contínua</strong>.</li>
+        <li>No sino, a versão fica pronta às 10h e o conselho publica às 16h: <strong>entrega contínua</strong>.</li>
+        <li>Na cozinha, a versão das 10h está com os moradores às 10h15: <strong>implantação contínua</strong>.</li>
+      </ol>
+      <p class="conclusao">A pergunta que separa as duas é: existe uma pessoa decidindo a hora de publicar?</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Pronta sempre é entrega. Publicada sempre é implantação. Aprovação é para o que só gente sabe.</p>
+      <ul>
+        <li>Entrega contínua: pronta sempre. Implantação contínua: publicada sempre.</li>
+        <li>Conferência automática em tudo, aprovação humana só onde há decisão de verdade.</li>
+        <li>Só tire a pessoa da porta quando a esteira souber ver e voltar.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de mexer na bancada você faz uma previsão e diz o quanto tem certeza. Depois monta a esteira, lê registros ou regula a publicação, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/missao/quem-abre-a-comporta">Jogar “Quem abre a comporta”</a> <a class="cta fantasma" href="../../">Abrir a fábrica</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Who opens the floodgate</summary>
+      <div>
+        <p>The kitchen publishes on its own, twenty times a day. The bell only gets a new version when the council approves. Both say they do “CD”. Muralha asked them to explain themselves.</p>
+        <p>There are three steps. <strong>Continuous integration</strong>: every change is merged and checked. <strong>Continuous delivery</strong>: every checked change is ready to publish, and someone decides when. <strong>Continuous deployment</strong>: once the checks pass, it goes to production by itself.</p>
+        <p>The last step is not “better”. The choice depends on the risk and on how much the colony trusts its own checks.</p>
+        <p class="regra">Always ready is delivery. Always published is deployment. Approval is for what only people know.</p>
+        <p><a href="../../?lang=en#/missao/quem-abre-a-comporta">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Termite.cicd</h2>
+      <ol>
+        <li><a href="../o-que-e-devops-fluxo-de-valor/">Mundo 01 · O que é DevOps</a></li>
+        <li><a href="../metricas-dora/">Mundo 01 · Métricas DORA explicadas</a></li>
+        <li><a href="../lotes-pequenos-fatiar-historias/">Mundo 02 · Lotes pequenos</a></li>
+        <li><a href="../limite-wip-kanban-lei-de-little/">Mundo 02 · Limite de WIP</a></li>
+        <li><a href="../trunk-based-development-branches-curtas/">Mundo 03 · Branches curtas e integração frequente</a></li>
+        <li><a href="../versionamento-semantico-semver/">Mundo 03 · Versionamento semântico (SemVer)</a></li>
+        <li><a href="../build-reproduzivel-dependencias-travadas/">Mundo 04 · Build reproduzível</a></li>
+        <li><a href="../cache-no-ci-e-artefatos/">Mundo 04 · Cache no CI</a></li>
+        <li><a href="../ordem-dos-testes-ci-piramide/">Mundo 05 · Ordem dos testes no CI</a></li>
+        <li><a href="../testes-instaveis-flaky-tests/">Mundo 05 · Testes instáveis (flaky)</a></li>
+        <li><a href="../integracao-continua-pipeline/">Mundo 06 · O que é integração contínua (CI) e como montar um pipeline</a></li>
+        <li><a href="../github-actions-gitlab-ci-jenkins/">Mundo 06 · GitHub Actions, GitLab CI e Jenkins</a></li>
+        <li><a href="../docker-imagem-menor-multi-stage/">Mundo 07 · Docker</a></li>
+        <li><a href="../docker-tag-digest-registry/">Mundo 07 · Tag ou digest? Como identificar uma imagem no registry</a></li>
+        <li aria-current="page"><span>Mundo 08 · Entrega contínua ou implantação contínua? A diferença na prática</span></li>
+        <li><a href="../canary-blue-green-feature-flag/">Mundo 08 · Canary, blue-green e feature flag</a></li>
+        <li><a href="../kubernetes-deployment-service-probes/">Mundo 09 · Kubernetes</a></li>
+        <li><a href="../gitops-argo-cd-synced-healthy/">Mundo 09 · GitOps e Argo CD</a></li>
+        <li><a href="../terraform-plan-como-ler/">Mundo 10 · Terraform plan</a></li>
+        <li><a href="../terraform-state-drift-modulos/">Mundo 10 · Terraform state</a></li>
+        <li><a href="../observabilidade-metricas-logs-traces/">Mundo 11 · Observabilidade</a></li>
+        <li><a href="../alertas-sli-prometheus-grafana/">Mundo 11 · Alertas que funcionam</a></li>
+        <li><a href="../resposta-a-incidentes-rollback/">Mundo 12 · Resposta a incidentes</a></li>
+        <li><a href="../slo-orcamento-de-erro-postmortem/">Mundo 12 · SLO, orçamento de erro e post-mortem sem culpa</a></li>
+        <li><a href="../cadeia-de-suprimentos-sbom-digest/">Mundo 13 · Segurança da cadeia de software</a></li>
+        <li><a href="../menor-privilegio-oidc-assinatura-slsa/">Mundo 13 · Menor privilégio, OIDC, assinatura e proveniência (SLSA)</a></li>
+      </ol>
+      <p><a href="../../ementa/">Ver a ementa completa (14 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Termite.cicd faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A fábrica e o serviço Revoada são fictícios, e as ferramentas aparecem em simulações simplificadas.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

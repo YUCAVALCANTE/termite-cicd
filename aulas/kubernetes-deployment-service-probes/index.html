@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Kubernetes: Deployment, Service e probes explicados com prática · Termite.cicd</title>
+<meta name="description" content="Entenda pods, Deployment, Service, readiness e liveness probe e faça uma atualização gradual sem derrubar o serviço, num simulador grátis.">
+<link rel="canonical" href="https://yucavalcante.com/termite-cicd/aulas/kubernetes-deployment-service-probes/">
+<meta name="theme-color" content="#2b1a13">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Kubernetes: Deployment, Service e probes explicados com prática">
+<meta property="og:description" content="Entenda pods, Deployment, Service, readiness e liveness probe e faça uma atualização gradual sem derrubar o serviço, num simulador grátis.">
+<meta property="og:url" content="https://yucavalcante.com/termite-cicd/aulas/kubernetes-deployment-service-probes/">
+<meta property="og:image" content="https://yucavalcante.com/termite-cicd/img/capa.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/fontes.css">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Kubernetes: Deployment, Service e probes explicados com prática",
+  "description": "Entenda pods, Deployment, Service, readiness e liveness probe e faça uma atualização gradual sem derrubar o serviço, num simulador grátis.",
+  "url": "https://yucavalcante.com/termite-cicd/aulas/kubernetes-deployment-service-probes/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Pod e Deployment",
+   "Service",
+   "Readiness e liveness"
+  ],
+  "image": "https://yucavalcante.com/termite-cicd/img/capa.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de DevOps e CI/CD grátis · Termite.cicd",
+   "url": "https://yucavalcante.com/termite-cicd/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Termite.cicd",
+    "item": "https://yucavalcante.com/termite-cicd/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Kubernetes",
+    "item": "https://yucavalcante.com/termite-cicd/aulas/kubernetes-deployment-service-probes/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/favicon.svg" alt="" width="32" height="32"><span>Termite<em>.cicd</em></span></a>
+    <a class="b-jogar" href="../../#/missao/copias-prontas">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <img class="maquina" src="../../img/maquinas/09.webp" alt="" width="220" height="198">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Termite.cicd</a> › <a href="../../ementa/#jornada">Mundo 09 · <span lang="en">Deploy</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 09 · Kubernetes, probes e GitOps</p>
+    <h1>Kubernetes: Deployment, Service e probes explicados com prática</h1>
+    <p class="lead">Entenda pods, Deployment, Service, readiness e liveness probe e faça uma atualização gradual sem derrubar o serviço, num simulador grátis.</p>
+    <p><a class="cta" href="../../#/missao/copias-prontas">Praticar esta aula jogando: “Pronta não é só ligada”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>O <strong>Kubernetes</strong> cuida de várias cópias do serviço. Você descreve o que quer, por exemplo “três cópias da 2.7.1”, e ele trabalha até ficar assim.</p>
+      <p>Para trocar a versão sem susto, ele precisa saber quando uma cópia nova está <strong>pronta para atender</strong>, e não só ligada. Quem conta isso é uma verificação chamada probe.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Pod e Deployment</dt><dd><p>Pod é uma cópia do serviço rodando. Deployment é o pedido escrito: qual imagem e quantas cópias.</p><p class="ex"><span>No dia a dia:</span> Os garçons e a escala que diz quantos devem estar no salão.</p><p class="ex"><span>Na fábrica:</span> “Três cópias da imagem <code>9f3c…</code>.”</p></dd></div>
+        <div class="termo"><dt>Service</dt><dd><p>O endereço fixo que manda cada visita para uma cópia pronta.</p><p class="ex"><span>No dia a dia:</span> A recepção do restaurante, que leva você a uma mesa livre.</p><p class="ex"><span>Na fábrica:</span> Os moradores chamam <code>revoada</code>; o Service escolhe a cópia.</p></dd></div>
+        <div class="termo"><dt>Readiness e liveness</dt><dd><p>Readiness pergunta “pode atender agora?”; se não, o tráfego não chega. Liveness pergunta “travou?”; se sim, a cópia é reiniciada.</p><p class="ex"><span>No dia a dia:</span> “Já abriu o caixa?” é diferente de “o caixa desmaiou?”.</p><p class="ex"><span>Na fábrica:</span> Carregando a previsão: viva, mas ainda não pronta.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Atualização de três cópias, uma de cada vez:</p>
+      <ol>
+        <li>O Kubernetes cria uma cópia nova e pergunta: “pronta?”.</li>
+        <li>Enquanto a resposta for não, as três antigas continuam atendendo.</li>
+        <li>Quando for sim, a nova entra no Service e uma antiga sai. E repete.</li>
+      </ol>
+      <p class="conclusao">Se a nova nunca ficar pronta, a troca para no primeiro passo e os moradores nem percebem.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Readiness decide quem recebe visita. Liveness decide quem recomeça. E a antiga só sai quando a nova puder atender.</p>
+      <ul>
+        <li>Ligada não é pronta. Sem readiness, a visita chega cedo demais.</li>
+        <li>Readiness segura o tráfego; liveness reinicia o que travou. Cada uma com a sua pergunta.</li>
+        <li>Durante a troca, as duas versões atendem ao mesmo tempo.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de mexer na bancada você faz uma previsão e diz o quanto tem certeza. Depois monta a esteira, lê registros ou regula a publicação, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/missao/copias-prontas">Jogar “Pronta não é só ligada”</a> <a class="cta fantasma" href="../../">Abrir a fábrica</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Ready is more than switched on</summary>
+      <div>
+        <p>The new version switches on in 2 seconds and takes 40 to load the forecast. For those 40 seconds, residents knock at the door and nobody answers.</p>
+        <p><strong>Kubernetes</strong> looks after several copies of the service. You describe what you want, such as “three copies of 2.7.1”, and it works until that is so.</p>
+        <p>To change versions smoothly, it needs to know when a new copy is <strong>ready to serve</strong>, not just switched on. A check called a probe tells it that.</p>
+        <p class="regra">Readiness decides who gets visitors. Liveness decides who starts over. And the old one only leaves when the new one can serve.</p>
+        <p><a href="../../?lang=en#/missao/copias-prontas">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Termite.cicd</h2>
+      <ol>
+        <li><a href="../o-que-e-devops-fluxo-de-valor/">Mundo 01 · O que é DevOps</a></li>
+        <li><a href="../metricas-dora/">Mundo 01 · Métricas DORA explicadas</a></li>
+        <li><a href="../lotes-pequenos-fatiar-historias/">Mundo 02 · Lotes pequenos</a></li>
+        <li><a href="../limite-wip-kanban-lei-de-little/">Mundo 02 · Limite de WIP</a></li>
+        <li><a href="../trunk-based-development-branches-curtas/">Mundo 03 · Branches curtas e integração frequente</a></li>
+        <li><a href="../versionamento-semantico-semver/">Mundo 03 · Versionamento semântico (SemVer)</a></li>
+        <li><a href="../build-reproduzivel-dependencias-travadas/">Mundo 04 · Build reproduzível</a></li>
+        <li><a href="../cache-no-ci-e-artefatos/">Mundo 04 · Cache no CI</a></li>
+        <li><a href="../ordem-dos-testes-ci-piramide/">Mundo 05 · Ordem dos testes no CI</a></li>
+        <li><a href="../testes-instaveis-flaky-tests/">Mundo 05 · Testes instáveis (flaky)</a></li>
+        <li><a href="../integracao-continua-pipeline/">Mundo 06 · O que é integração contínua (CI) e como montar um pipeline</a></li>
+        <li><a href="../github-actions-gitlab-ci-jenkins/">Mundo 06 · GitHub Actions, GitLab CI e Jenkins</a></li>
+        <li><a href="../docker-imagem-menor-multi-stage/">Mundo 07 · Docker</a></li>
+        <li><a href="../docker-tag-digest-registry/">Mundo 07 · Tag ou digest? Como identificar uma imagem no registry</a></li>
+        <li><a href="../continuous-delivery-vs-continuous-deployment/">Mundo 08 · Entrega contínua ou implantação contínua? A diferença na prática</a></li>
+        <li><a href="../canary-blue-green-feature-flag/">Mundo 08 · Canary, blue-green e feature flag</a></li>
+        <li aria-current="page"><span>Mundo 09 · Kubernetes</span></li>
+        <li><a href="../gitops-argo-cd-synced-healthy/">Mundo 09 · GitOps e Argo CD</a></li>
+        <li><a href="../terraform-plan-como-ler/">Mundo 10 · Terraform plan</a></li>
+        <li><a href="../terraform-state-drift-modulos/">Mundo 10 · Terraform state</a></li>
+        <li><a href="../observabilidade-metricas-logs-traces/">Mundo 11 · Observabilidade</a></li>
+        <li><a href="../alertas-sli-prometheus-grafana/">Mundo 11 · Alertas que funcionam</a></li>
+        <li><a href="../resposta-a-incidentes-rollback/">Mundo 12 · Resposta a incidentes</a></li>
+        <li><a href="../slo-orcamento-de-erro-postmortem/">Mundo 12 · SLO, orçamento de erro e post-mortem sem culpa</a></li>
+        <li><a href="../cadeia-de-suprimentos-sbom-digest/">Mundo 13 · Segurança da cadeia de software</a></li>
+        <li><a href="../menor-privilegio-oidc-assinatura-slsa/">Mundo 13 · Menor privilégio, OIDC, assinatura e proveniência (SLSA)</a></li>
+      </ol>
+      <p><a href="../../ementa/">Ver a ementa completa (14 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Termite.cicd faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A fábrica e o serviço Revoada são fictícios, e as ferramentas aparecem em simulações simplificadas.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

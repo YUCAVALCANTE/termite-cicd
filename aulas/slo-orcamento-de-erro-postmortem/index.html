@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>SLO, orçamento de erro e post-mortem sem culpa · Termite.cicd</title>
+<meta name="description" content="Entenda SLO e orçamento de erro com contas simples, decida quando frear publicações e escreva um post-mortem sem culpa com ações úteis.">
+<link rel="canonical" href="https://yucavalcante.com/termite-cicd/aulas/slo-orcamento-de-erro-postmortem/">
+<meta name="theme-color" content="#2b1a13">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SLO, orçamento de erro e post-mortem sem culpa">
+<meta property="og:description" content="Entenda SLO e orçamento de erro com contas simples, decida quando frear publicações e escreva um post-mortem sem culpa com ações úteis.">
+<meta property="og:url" content="https://yucavalcante.com/termite-cicd/aulas/slo-orcamento-de-erro-postmortem/">
+<meta property="og:image" content="https://yucavalcante.com/termite-cicd/img/capa.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/fontes.css">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "SLO, orçamento de erro e post-mortem sem culpa",
+  "description": "Entenda SLO e orçamento de erro com contas simples, decida quando frear publicações e escreva um post-mortem sem culpa com ações úteis.",
+  "url": "https://yucavalcante.com/termite-cicd/aulas/slo-orcamento-de-erro-postmortem/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "SLO",
+   "Orçamento de erro",
+   "Post-mortem sem culpa"
+  ],
+  "image": "https://yucavalcante.com/termite-cicd/img/capa.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de DevOps e CI/CD grátis · Termite.cicd",
+   "url": "https://yucavalcante.com/termite-cicd/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Termite.cicd",
+    "item": "https://yucavalcante.com/termite-cicd/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "SLO, orçamento de erro e post-mortem sem culpa",
+    "item": "https://yucavalcante.com/termite-cicd/aulas/slo-orcamento-de-erro-postmortem/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/favicon.svg" alt="" width="32" height="32"><span>Termite<em>.cicd</em></span></a>
+    <a class="b-jogar" href="../../#/missao/orcamento-de-erro">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <img class="maquina" src="../../img/maquinas/12.webp" alt="" width="220" height="198">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Termite.cicd</a> › <a href="../../ementa/#jornada">Mundo 12 · <span lang="en">Recover</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 12 · Incidentes, rollback e orçamento de erro</p>
+    <h1>SLO, orçamento de erro e post-mortem sem culpa</h1>
+    <p class="lead">Entenda SLO e orçamento de erro com contas simples, decida quando frear publicações e escreva um post-mortem sem culpa com ações úteis.</p>
+    <p><a class="cta" href="../../#/missao/orcamento-de-erro">Praticar esta aula jogando: “Quanto pode falhar”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p>Nenhum serviço acerta 100%. A colônia escolhe uma meta, o <strong>SLO</strong>, e o que sobra até 100% é o <strong>orçamento de erro</strong>: quanto pode falhar no mês sem quebrar a promessa.</p>
+      <p>Com orçamento sobrando, publica-se e arrisca-se. Com ele gasto, a prioridade vira firmar o serviço.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>SLO</dt><dd><p>A meta para o indicador de serviço num período.</p><p class="ex"><span>No dia a dia:</span> “Nove em cada dez ônibus no horário, por mês.”</p><p class="ex"><span>Na fábrica:</span> 99% dos avisos em até 30 segundos, por mês.</p></dd></div>
+        <div class="termo"><dt>Orçamento de erro</dt><dd><p>O que a meta deixa falhar: 100% menos o SLO.</p><p class="ex"><span>No dia a dia:</span> A mesada: dá para gastar, mas acaba.</p><p class="ex"><span>Na fábrica:</span> Meta de 99% com 100.000 avisos: 1.000 podem atrasar.</p></dd></div>
+        <div class="termo"><dt>Post-mortem sem culpa</dt><dd><p>Um relato do incidente que procura o que deixou a falha passar, e não um culpado.</p><p class="ex"><span>No dia a dia:</span> A perícia do avião: ela muda o procedimento, não xinga o piloto.</p><p class="ex"><span>Na fábrica:</span> “O teste não cobria nomes com acento” em vez de “a Lume errou”.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Meta: 99% dos avisos no prazo. No mês, 50.000 avisos.</p>
+      <ol>
+        <li>Pode falhar 1%: 50.000 × 0,01 = <strong>500 avisos</strong>.</li>
+        <li>Já atrasaram 320. Sobram 500 menos 320 = <strong>180</strong>.</li>
+        <li>Ainda há orçamento: segue-se publicando, com atenção.</li>
+      </ol>
+      <p class="conclusao">O número não diz quem está certo. Diz quanto risco ainda cabe neste mês.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">A meta diz a promessa; o orçamento diz quanto risco ainda cabe. O relato muda o sistema, não acusa pessoas.</p>
+      <ul>
+        <li>Orçamento = total × (100% menos a meta).</li>
+        <li>Orçamento curto: primeiro o que evita a próxima falha; novidade, só aos poucos.</li>
+        <li>Relato bom muda o sistema: ação, dono, prazo e como conferir.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de mexer na bancada você faz uma previsão e diz o quanto tem certeza. Depois monta a esteira, lê registros ou regula a publicação, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/missao/orcamento-de-erro">Jogar “Quanto pode falhar”</a> <a class="cta fantasma" href="../../">Abrir a fábrica</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: How much may fail</summary>
+      <div>
+        <p>Half the colony wants to stop releasing forever. The other half wants to release right now. Master Batuque brings a number to replace the argument.</p>
+        <p>No service gets 100% right. The colony chooses a target, the <strong>SLO</strong>, and what is left up to 100% is the <strong>error budget</strong>: how much may fail in a month without breaking the promise.</p>
+        <p>With budget left, you release and take risks. Once it is spent, the priority becomes steadying the service.</p>
+        <p class="regra">The target states the promise; the budget says how much risk still fits. The report changes the system and accuses no one.</p>
+        <p><a href="../../?lang=en#/missao/orcamento-de-erro">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Termite.cicd</h2>
+      <ol>
+        <li><a href="../o-que-e-devops-fluxo-de-valor/">Mundo 01 · O que é DevOps</a></li>
+        <li><a href="../metricas-dora/">Mundo 01 · Métricas DORA explicadas</a></li>
+        <li><a href="../lotes-pequenos-fatiar-historias/">Mundo 02 · Lotes pequenos</a></li>
+        <li><a href="../limite-wip-kanban-lei-de-little/">Mundo 02 · Limite de WIP</a></li>
+        <li><a href="../trunk-based-development-branches-curtas/">Mundo 03 · Branches curtas e integração frequente</a></li>
+        <li><a href="../versionamento-semantico-semver/">Mundo 03 · Versionamento semântico (SemVer)</a></li>
+        <li><a href="../build-reproduzivel-dependencias-travadas/">Mundo 04 · Build reproduzível</a></li>
+        <li><a href="../cache-no-ci-e-artefatos/">Mundo 04 · Cache no CI</a></li>
+        <li><a href="../ordem-dos-testes-ci-piramide/">Mundo 05 · Ordem dos testes no CI</a></li>
+        <li><a href="../testes-instaveis-flaky-tests/">Mundo 05 · Testes instáveis (flaky)</a></li>
+        <li><a href="../integracao-continua-pipeline/">Mundo 06 · O que é integração contínua (CI) e como montar um pipeline</a></li>
+        <li><a href="../github-actions-gitlab-ci-jenkins/">Mundo 06 · GitHub Actions, GitLab CI e Jenkins</a></li>
+        <li><a href="../docker-imagem-menor-multi-stage/">Mundo 07 · Docker</a></li>
+        <li><a href="../docker-tag-digest-registry/">Mundo 07 · Tag ou digest? Como identificar uma imagem no registry</a></li>
+        <li><a href="../continuous-delivery-vs-continuous-deployment/">Mundo 08 · Entrega contínua ou implantação contínua? A diferença na prática</a></li>
+        <li><a href="../canary-blue-green-feature-flag/">Mundo 08 · Canary, blue-green e feature flag</a></li>
+        <li><a href="../kubernetes-deployment-service-probes/">Mundo 09 · Kubernetes</a></li>
+        <li><a href="../gitops-argo-cd-synced-healthy/">Mundo 09 · GitOps e Argo CD</a></li>
+        <li><a href="../terraform-plan-como-ler/">Mundo 10 · Terraform plan</a></li>
+        <li><a href="../terraform-state-drift-modulos/">Mundo 10 · Terraform state</a></li>
+        <li><a href="../observabilidade-metricas-logs-traces/">Mundo 11 · Observabilidade</a></li>
+        <li><a href="../alertas-sli-prometheus-grafana/">Mundo 11 · Alertas que funcionam</a></li>
+        <li><a href="../resposta-a-incidentes-rollback/">Mundo 12 · Resposta a incidentes</a></li>
+        <li aria-current="page"><span>Mundo 12 · SLO, orçamento de erro e post-mortem sem culpa</span></li>
+        <li><a href="../cadeia-de-suprimentos-sbom-digest/">Mundo 13 · Segurança da cadeia de software</a></li>
+        <li><a href="../menor-privilegio-oidc-assinatura-slsa/">Mundo 13 · Menor privilégio, OIDC, assinatura e proveniência (SLSA)</a></li>
+      </ol>
+      <p><a href="../../ementa/">Ver a ementa completa (14 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Termite.cicd faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A fábrica e o serviço Revoada são fictícios, e as ferramentas aparecem em simulações simplificadas.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

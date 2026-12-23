@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Observabilidade: métricas, logs e traces para achar a causa · Termite.cicd</title>
+<meta name="description" content="Aprenda a combinar métricas, logs e traces para descobrir por que um serviço está lento mesmo com CPU e memória normais, num caso guiado.">
+<link rel="canonical" href="https://yucavalcante.com/termite-cicd/aulas/observabilidade-metricas-logs-traces/">
+<meta name="theme-color" content="#2b1a13">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Observabilidade: métricas, logs e traces para achar a causa">
+<meta property="og:description" content="Aprenda a combinar métricas, logs e traces para descobrir por que um serviço está lento mesmo com CPU e memória normais, num caso guiado.">
+<meta property="og:url" content="https://yucavalcante.com/termite-cicd/aulas/observabilidade-metricas-logs-traces/">
+<meta property="og:image" content="https://yucavalcante.com/termite-cicd/img/capa.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/fontes.css">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Observabilidade: métricas, logs e traces para achar a causa",
+  "description": "Aprenda a combinar métricas, logs e traces para descobrir por que um serviço está lento mesmo com CPU e memória normais, num caso guiado.",
+  "url": "https://yucavalcante.com/termite-cicd/aulas/observabilidade-metricas-logs-traces/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Métrica",
+   "Trace",
+   "Log"
+  ],
+  "image": "https://yucavalcante.com/termite-cicd/img/capa.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de DevOps e CI/CD grátis · Termite.cicd",
+   "url": "https://yucavalcante.com/termite-cicd/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Termite.cicd",
+    "item": "https://yucavalcante.com/termite-cicd/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Observabilidade",
+    "item": "https://yucavalcante.com/termite-cicd/aulas/observabilidade-metricas-logs-traces/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/favicon.svg" alt="" width="32" height="32"><span>Termite<em>.cicd</em></span></a>
+    <a class="b-jogar" href="../../#/missao/maquinas-bem-avisos-tarde">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <img class="maquina" src="../../img/maquinas/11.webp" alt="" width="220" height="198">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Termite.cicd</a> › <a href="../../ementa/#jornada">Mundo 11 · <span lang="en">Observe</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 11 · Métricas, logs, traces e alertas</p>
+    <h1>Observabilidade: métricas, logs e traces para achar a causa</h1>
+    <p class="lead">Aprenda a combinar métricas, logs e traces para descobrir por que um serviço está lento mesmo com CPU e memória normais, num caso guiado.</p>
+    <p><a class="cta" href="../../#/missao/maquinas-bem-avisos-tarde">Praticar esta aula jogando: “Máquinas bem, avisos tarde”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <p><strong>Observar</strong> é conseguir responder perguntas sobre o serviço olhando de fora. Três tipos de sinal se completam.</p>
+      <p><strong>Métricas</strong> mostram quando e quanto. <strong>Traces</strong> mostram onde, no caminho de um pedido. <strong>Logs</strong> contam o que aconteceu naquele ponto.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Métrica</dt><dd><p>Um número medido ao longo do tempo.</p><p class="ex"><span>No dia a dia:</span> A temperatura do paciente de hora em hora.</p><p class="ex"><span>Na fábrica:</span> Avisos por minuto, tempo de entrega, tamanho da fila.</p></dd></div>
+        <div class="termo"><dt>Trace</dt><dd><p>O caminho de um pedido só, com o tempo gasto em cada parada.</p><p class="ex"><span>No dia a dia:</span> O rastreio da encomenda, cidade por cidade.</p><p class="ex"><span>Na fábrica:</span> Aviso 5512: previsão 0,2 s, fila 409 s, sino 0,3 s.</p></dd></div>
+        <div class="termo"><dt>Log</dt><dd><p>Uma linha escrita pelo serviço contando um acontecimento.</p><p class="ex"><span>No dia a dia:</span> O diário de bordo do navio.</p><p class="ex"><span>Na fábrica:</span> “17:22 fila cheia: 1 trabalhador para 640 avisos”.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Os pedidos da cantina atrasaram ontem. Como achar o motivo?</p>
+      <ol>
+        <li><strong>Métrica</strong>: a demora começou às 12h10. Já se sabe <strong>quando</strong>.</li>
+        <li><strong>Trace</strong> do pedido 88: 1 min no caixa, <strong>19 min</strong> na chapa, 1 min na entrega. Já se sabe <strong>onde</strong>.</li>
+        <li><strong>Log</strong> da chapa às 12h09: “gás acabou”. Já se sabe <strong>o quê</strong>.</li>
+      </ol>
+      <p class="conclusao">Nenhum dos três sinais bastava sozinho. Cada um disse onde procurar no seguinte.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra">Métrica diz quando, trace diz onde, log diz o quê.</p>
+      <ul>
+        <li>Máquina tranquila não quer dizer morador bem atendido. Procure o sinal que muda junto com a dor.</li>
+        <li>O trace aponta a parada que gasta o tempo. Mexa nela, não nas outras.</li>
+        <li>Causa vem antes do sintoma no relógio e explica por que ele acontece.</li>
+      </ul>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, antes de mexer na bancada você faz uma previsão e diz o quanto tem certeza. Depois monta a esteira, lê registros ou regula a publicação, compara com o que previu e resolve um caso novo sem ajuda. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/missao/maquinas-bem-avisos-tarde">Jogar “Máquinas bem, avisos tarde”</a> <a class="cta fantasma" href="../../">Abrir a fábrica</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Machines fine, alerts late</summary>
+      <div>
+        <p>It rained at 18:00. The alert arrived at 18:07, with everyone already soaked. On the panel, processor and memory look great. Lume&#x27;s light will not stop blinking.</p>
+        <p><strong>Observing</strong> means being able to answer questions about the service from the outside. Three kinds of signal complete each other.</p>
+        <p><strong>Metrics</strong> show when and how much. <strong>Traces</strong> show where, along a request&#x27;s path. <strong>Logs</strong> tell what happened at that point.</p>
+        <p class="regra">A metric says when, a trace says where, a log says what.</p>
+        <p><a href="../../?lang=en#/missao/maquinas-bem-avisos-tarde">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Termite.cicd</h2>
+      <ol>
+        <li><a href="../o-que-e-devops-fluxo-de-valor/">Mundo 01 · O que é DevOps</a></li>
+        <li><a href="../metricas-dora/">Mundo 01 · Métricas DORA explicadas</a></li>
+        <li><a href="../lotes-pequenos-fatiar-historias/">Mundo 02 · Lotes pequenos</a></li>
+        <li><a href="../limite-wip-kanban-lei-de-little/">Mundo 02 · Limite de WIP</a></li>
+        <li><a href="../trunk-based-development-branches-curtas/">Mundo 03 · Branches curtas e integração frequente</a></li>
+        <li><a href="../versionamento-semantico-semver/">Mundo 03 · Versionamento semântico (SemVer)</a></li>
+        <li><a href="../build-reproduzivel-dependencias-travadas/">Mundo 04 · Build reproduzível</a></li>
+        <li><a href="../cache-no-ci-e-artefatos/">Mundo 04 · Cache no CI</a></li>
+        <li><a href="../ordem-dos-testes-ci-piramide/">Mundo 05 · Ordem dos testes no CI</a></li>
+        <li><a href="../testes-instaveis-flaky-tests/">Mundo 05 · Testes instáveis (flaky)</a></li>
+        <li><a href="../integracao-continua-pipeline/">Mundo 06 · O que é integração contínua (CI) e como montar um pipeline</a></li>
+        <li><a href="../github-actions-gitlab-ci-jenkins/">Mundo 06 · GitHub Actions, GitLab CI e Jenkins</a></li>
+        <li><a href="../docker-imagem-menor-multi-stage/">Mundo 07 · Docker</a></li>
+        <li><a href="../docker-tag-digest-registry/">Mundo 07 · Tag ou digest? Como identificar uma imagem no registry</a></li>
+        <li><a href="../continuous-delivery-vs-continuous-deployment/">Mundo 08 · Entrega contínua ou implantação contínua? A diferença na prática</a></li>
+        <li><a href="../canary-blue-green-feature-flag/">Mundo 08 · Canary, blue-green e feature flag</a></li>
+        <li><a href="../kubernetes-deployment-service-probes/">Mundo 09 · Kubernetes</a></li>
+        <li><a href="../gitops-argo-cd-synced-healthy/">Mundo 09 · GitOps e Argo CD</a></li>
+        <li><a href="../terraform-plan-como-ler/">Mundo 10 · Terraform plan</a></li>
+        <li><a href="../terraform-state-drift-modulos/">Mundo 10 · Terraform state</a></li>
+        <li aria-current="page"><span>Mundo 11 · Observabilidade</span></li>
+        <li><a href="../alertas-sli-prometheus-grafana/">Mundo 11 · Alertas que funcionam</a></li>
+        <li><a href="../resposta-a-incidentes-rollback/">Mundo 12 · Resposta a incidentes</a></li>
+        <li><a href="../slo-orcamento-de-erro-postmortem/">Mundo 12 · SLO, orçamento de erro e post-mortem sem culpa</a></li>
+        <li><a href="../cadeia-de-suprimentos-sbom-digest/">Mundo 13 · Segurança da cadeia de software</a></li>
+        <li><a href="../menor-privilegio-oidc-assinatura-slsa/">Mundo 13 · Menor privilégio, OIDC, assinatura e proveniência (SLSA)</a></li>
+      </ol>
+      <p><a href="../../ementa/">Ver a ementa completa (14 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Termite.cicd faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A fábrica e o serviço Revoada são fictícios, e as ferramentas aparecem em simulações simplificadas.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

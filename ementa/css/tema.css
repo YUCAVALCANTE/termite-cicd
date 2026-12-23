@@ -70,3 +70,11 @@ h1, h2, h3, .slogan, .marca { font-weight: 400; letter-spacing: .01em; }
   .p-papel { min-height: 0; }
 }
 @media (max-width: 560px) { .pers { grid-template-columns: 1fr; } }
+/* Alvos de toque confortáveis no celular */
+@media (max-width: 820px) {
+  .topo .voltar-cf, .topo .marca, .topo button, .skip, .placa-nav .btn { min-height: 44px; min-width: 44px; }
+  .topo button, .topo .voltar-cf { display: inline-flex; align-items: center; justify-content: center; }
+  .skip { display: inline-flex; align-items: center; }
+}
+.hero-acoes .btn:not(.primario) { border: 2px solid currentColor; color: var(--tinta); }
+@media (max-width: 820px) { .rodape .marca, .rodape .links a { display: inline-flex; align-items: center; min-height: 44px; } }
