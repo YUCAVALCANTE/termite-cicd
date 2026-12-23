@@ -7,6 +7,7 @@ import { h, anunciar, limpar, fala, retorno, escolha, rico, icone } from './ui.j
 import * as E from './estado.js';
 import { criarBancada } from './bancadas.js';
 import { conferirNumero } from './logica.js';
+import { maquinaNoPiso } from './foco.js';
 import { ev } from './metricas.js';
 import { idsGanhas, novasDesde, avisoNovas } from './conquistas.js';
 
@@ -147,7 +148,8 @@ export function telaRevisao(C, raiz) {
       resp = h('div', {}, it.resposta.pergunta ? rico(it.resposta.pergunta) : null, grupo);
     }
     limpar(palco).append(h('div', { class: 'rev-item', 'data-item': it.id }, cab, fala(it.quem, ...[].concat(it.pergunta).map(p => rico(p))),
-      it.dados ? criarBancada({ tipo: 'tabela', ...it.dados }).el : null, resp, ret, h('div', { class: 'acoes' }, seguir)));
+      it.dados ? criarBancada({ tipo: 'tabela', ...it.dados }).el : null, resp, ret, h('div', { class: 'acoes' }, seguir),
+      maquinaNoPiso(C.mundos.find(m => m.missoes.includes(it.mid)).numero)));
     palco.querySelector('.opcao, input')?.focus();
   }
 

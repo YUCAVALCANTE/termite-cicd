@@ -47,3 +47,5 @@ ol { padding-left: 1.4em; } li { margin: .35em 0; }
 .rodape { max-width: 940px; margin: 0 auto 40px; padding: 0 22px; font-size: 1rem; color: var(--suave); }
 @media (max-width: 760px) { .trilha a, .outras a, .rodape a, .outras li[aria-current] span { padding: 9px 0; } .folha { padding-left: 42px; padding-right: 42px; } }
 @media (max-width: 480px) { .folha .maquina { float: none; display: block; width: 190px; margin: 0 auto 8px; } .b-jogar { margin-left: 0; } .outras ol { padding-left: 0; list-style: none; } }
+
+@media (max-width: 480px) { .topo-in .b-jogar { flex: 1 1 100%; justify-content: center; } .folha { padding-top: 14px; } .folha .maquina { margin-top: -6px; } }

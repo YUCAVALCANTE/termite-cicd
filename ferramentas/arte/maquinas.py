@@ -99,7 +99,7 @@ def m10(k):  # Infrastructure: a planta azul no chão e as paredes que sobem a p
     return met(k, s)
 
 def m12(k):  # Recover: o sino de alarme e o trilho de volta com o freio
-    s = caixa(-58, -44, 0, 12, 12, 96, AMAR, (0, 1)) + caixa(-58, -44, 96, 58, 12, 9, AMAR)
+    s = caixa(-68, -54, 0, 32, 32, 9, ACO, rebites=True) + caixa(-58, -44, 9, 12, 12, 87, AMAR, (0, 1)) + caixa(-58, -44, 96, 58, 12, 9, AMAR)
     q = P(-14, -38, 94)
     sino = f'<g transform="translate({q[0]:.0f} {q[1]:.0f})"><g class="tm-sino"><path d="M0 0 V10" stroke="#1d0f09" stroke-width="3"/><path d="M-22 44 C-15 36 -17 10 0 10 C17 10 15 36 22 44Z" fill="{VERM}"/><path d="M-9 34 C-9 22 -7 16 -2 13" stroke="#ffb49c" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="0" cy="45" rx="22" ry="5.4" fill="{tom(VERM, .6)}"/><circle cx="0" cy="50" r="5" fill="#1d0f09"/></g></g>'
     t = trilho([(-72, 24, 0), (78, 24, 0)], 13) + caixa(-74, 12, 0, 8, 24, 22, VERM) + vagao(-18, 13, 24)

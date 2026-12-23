@@ -116,7 +116,7 @@ function statusMissao(id) {
   const st = E.estado();
   const r = st.missoes[id];
   const total = C.missoes[id].etapas.length;
-  if (r?.concluida) return { classe: 'concluida', texto: `${t('concluida')} · ${t(`nivel${nivel(r, total) || 1}`)}`, icone: 'certo' };
+  if (r?.concluida) return { classe: 'concluida', texto: `${t('concluida')} · ${L('domínio', 'mastery')}: ${t(`nivel${nivel(r, total) || 1}`)}`, icone: 'certo' };
   if (!liberada(C, st, id)) return { classe: 'travada', texto: L('Abre depois da missão anterior', 'Opens after the previous mission'), icone: 'cadeado' };
   if (r?.pulada && !(r.passo > 0)) return { classe: 'pulada', texto: L('Você já sabe, mas pode jogar', 'You already know it, but you can play'), icone: 'pular' };
   if (r && (r.passo > 0 || Object.keys(r.etapas || {}).length)) return { classe: 'andamento', texto: t('emAndamento'), icone: 'play' };
@@ -153,8 +153,8 @@ function telaInicio() {
     primeiraVez ? h('a', { class: 'btn-texto', href: '#/diagnostico' }, L('Já sei um pouco', 'I already know a bit')) : [
       h('div', { class: 'nivel-linha' }, h('span', { class: 'nivel-pilula' }, L(`Nível ${nv.numero}`, `Level ${nv.numero}`)), h('b', {}, nv.nome)),
       h('div', { class: 'barra-nivel', role: 'progressbar', 'aria-label': L('Progresso até o próximo nível', 'Progress to the next level'), 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(Math.round(fracNivel * 100)) }, h('span', { class: 'barra-nivel-int' })),
-      h('p', { class: 'placar' }, nv.prox ? `${total}/${nv.prox} XP` : `${total} XP`, ` · ${L(`${concluidas} de ${C.ordem.length} missões`, `${concluidas} of ${C.ordem.length} missions`)} · `,
-        h('span', { class: 'sequencia' }, icone('lanterna'), ' ', seq === 1 ? L('1 dia seguido', '1 day in a row') : L(`${seq} dias seguidos`, `${seq} days in a row`))),
+      h('p', { class: 'placar' }, `${total} XP`, nv.prox ? L(`, faltam ${nv.prox - total} para o nível ${nv.numero + 1}`, `, ${nv.prox - total} to level ${nv.numero + 1}`) : '', ` · ${L(`${concluidas} de ${C.ordem.length} missões`, `${concluidas} of ${C.ordem.length} missions`)}`,
+        seq ? [' · ', h('span', { class: 'sequencia' }, icone('lanterna'), ' ', seq === 1 ? L('1 dia seguido', '1 day in a row') : L(`${seq} dias seguidos`, `${seq} days in a row`))] : null),
       def ? h('a', { class: 'btn-texto', href: '#/diagnostico' }, L('Já sei um pouco', 'I already know a bit')) : null]);
 
   const ave = termiteAnimado({ tamanho: 'voo', chegar: true });
@@ -225,7 +225,7 @@ function telaMundo(m) {
     h('div', { class: 'mundo-texto' },
       h('p', { class: 'sobre' }, `${t('mundo', { n: m.numero })} · ${tx(C.atos.find(a => a.mundos.includes(m.numero)).sub)}`),
       h('h1', { tabindex: '-1' }, h('span', { lang: 'en' }, m.nome)),
-      h('p', { class: 'lead' }, tx(m.tema)), rico(m.historia),
+      h('p', { class: 'lead' }, tx(m.tema)), rico(ehProjeto(m) && id ? { pt: 'Aqui a fábrica inteira trabalha junta: uma entrega de verdade, do pedido até os moradores. A câmara abre quando as treze máquinas estiverem ligadas.', en: 'Here the whole factory works together: a real delivery, from request to residents. The chamber opens once all thirteen machines are running.' } : m.historia),
       ehProjeto(m)
         ? h('ol', { class: 'etiquetas' }, h('li', {}, id ? h('span', { class: 'etiqueta travada' }, h('span', { class: 'et-icone' }, icone('cadeado')), h('span', { class: 'et-texto' }, h('b', {}, tx(C.projeto.titulo)), h('small', {}, L(`Abre com as ${C.ordem.length} missões prontas · faltam ${C.ordem.length - falta}`, `Opens with all ${C.ordem.length} missions done · ${C.ordem.length - falta} to go`))))
           : h('a', { class: 'etiqueta atual', href: '#/projeto' }, h('span', { class: 'et-icone' }, icone(projetoAprovado() ? 'certo' : 'play')), h('span', { class: 'et-texto' }, h('b', {}, tx(C.projeto.titulo)), h('small', {}, projetoAprovado() ? L(`Aprovado com ${st.missoes['projeto-final'].nota} de 100`, `Passed with ${st.missoes['projeto-final'].nota} out of 100`) : L('Projeto final', 'Final project'))))))
@@ -324,6 +324,9 @@ function telaDiario() {
     const taxa = n => n.total ? n.certas / n.total : null;
     if (n3.total >= 2 && taxa(n3) < 0.6) leitura = L('Quando você diz “tenho certeza”, ainda erra bastante. Normal: numa esteira, o óbvio engana. Antes de cravar, procure a evidência que poderia mostrar o contrário.', 'When you say “I\'m sure”, you still miss quite often. That\'s normal: on a delivery line, the obvious misleads. Before committing, look for the evidence that could show the opposite.');
     else if (n3.total >= 2 && n1.total >= 1 && taxa(n3) > taxa(n1)) leitura = L('Sua certeza está bem calibrada: você acerta mais quando diz que tem certeza. É isso que se espera de quem investiga.', 'Your confidence is well calibrated: you get more right when you say you\'re sure. That\'s what we expect from an investigator.');
+    else if (n3.total >= 2 && n1.total === 0 && taxa(n3) >= 0.8) leitura = L('Quando você diz “tenho certeza”, quase sempre acerta. Experimente marcar uma certeza menor quando estiver em dúvida: é a comparação que mostra se você sabe quando sabe.', 'When you say “I\'m sure”, you are almost always right. Try a lower confidence when in doubt: the comparison is what shows whether you know when you know.');
+    else if (cal.niveis.filter(n => n.total).length === 1) leitura = L('Até aqui você marcou sempre o mesmo grau de certeza. Varie quando estiver em dúvida ou bem seguro: é a comparação que mostra se você sabe quando sabe.', 'So far you have always picked the same confidence. Vary it when in doubt or quite sure: the comparison is what shows whether you know when you know.');
+    else if (cal.total >= 8) leitura = L('Sua certeza ainda não separa bem o que você sabe do que você supõe. Antes de responder, pergunte o que faria você mudar de ideia.', 'Your confidence does not yet separate what you know from what you assume. Before answering, ask what would change your mind.');
     else leitura = L('Ainda poucas previsões para dizer muito. Continue registrando a sua certeza com honestidade.', 'Still too few predictions to say much. Keep recording your confidence honestly.');
   }
   const blocosRegras = C.mundos.filter(m => !ehProjeto(m)).map(m => h('section', { class: 'diario-mundo' },

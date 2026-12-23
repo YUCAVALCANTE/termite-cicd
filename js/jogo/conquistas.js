@@ -31,24 +31,28 @@ export const CONQUISTAS = [
     id: 'calibrado', icone: 'relogio',
     nome: { pt: 'Intuição calibrada', en: 'Calibrated instinct' },
     desc: { pt: 'Acertou 8 previsões antes de ver o resultado.', en: 'Got 8 predictions right before seeing the result.' },
+    fazer: { pt: 'Acerte 8 previsões antes de ver o resultado.', en: 'Get 8 predictions right before seeing the result.' },
     medir: (C, st) => ({ feitos: Math.min(previsoes(st).filter(p => p.certa).length, 8), total: 8 }),
   },
   {
     id: 'surpresa', icone: 'volta',
     nome: { pt: 'Mudou de ideia', en: 'Changed your mind' },
     desc: { pt: 'Teve certeza, viu que não era bem assim e seguiu até o fim da missão. Duas vezes.', en: 'Was sure, saw it was not quite so, and carried on to the end of the mission. Twice.' },
+    fazer: { pt: 'Tenha certeza, descubra que não era bem assim e siga até o fim da missão. Duas vezes.', en: 'Be sure, find out it was not quite so, and carry on to the end of the mission. Twice.' },
     medir: (C, st) => ({ feitos: Math.min(Object.values(st.missoes).filter(r => r.concluida && Object.values(r.previsoes || {}).some(p => p?.conf === 3 && !p.certa)).length, 2), total: 2 }),
   },
   {
     id: 'autonomia', icone: 'engrenagem',
     nome: { pt: 'Por conta própria', en: 'On your own' },
     desc: { pt: 'Resolveu 3 casos novos sem abrir nenhuma pista.', en: 'Solved 3 new cases without opening any hint.' },
+    fazer: { pt: 'Resolva 3 casos novos sem abrir nenhuma pista.', en: 'Solve 3 new cases without opening any hint.' },
     medir: (C, st) => ({ feitos: Math.min(Object.values(st.missoes).filter(r => r.transf && !r.transf.pista).length, 3), total: 3 }),
   },
   {
     id: 'memoria', icone: 'lanterna',
     nome: { pt: 'Lanterna acesa', en: 'Lantern lit' },
     desc: { pt: 'Fez a revisão em 3 dias diferentes.', en: 'Did the review on 3 different days.' },
+    fazer: { pt: 'Faça a revisão em 3 dias diferentes.', en: 'Do the review on 3 different days.' },
     medir: (C, st) => ({ feitos: Math.min((st.revisoes || []).length, 3), total: 3 }),
   },
 ];
@@ -67,6 +71,11 @@ export function seloSVG(c, ganha = true) {
   return h('span', { class: `selo-chapa${ganha ? ' ganha' : ''}`, 'aria-hidden': 'true' }, c.maquina ? h('img', { src: new URL(`../../img/maquinas/${c.maquina}.webp`, import.meta.url).href, alt: '', width: 300, height: 270, loading: 'lazy' }) : icone(c.icone));
 }
 
+// Enquanto não foi ganha, a descrição diz o que falta fazer, e não o que já foi feito
+const pendente = c => c.maquina
+  ? L(c.desc.pt.replace(/^Concluiu/, 'Conclua'), c.desc.en.replace(/^Completed/, 'Complete'))
+  : L(c.fazer.pt, c.fazer.en);
+
 const rotuloProgresso = c => c.ganha ? L('Conquistada', 'Earned') : L(`${c.feitos} de ${c.total}`, `${c.feitos} of ${c.total}`);
 
 // Seção do mapa com todas as conquistas e quanto falta para cada uma
@@ -78,7 +87,7 @@ export function secaoConquistas(C, st) {
       h('p', { class: 'small' }, L(`${n} de ${lista.length}. Marcam o caminho; não liberam nada.`, `${n} of ${lista.length}. They mark the path; they don't unlock anything.`))),
     h('ul', { class: 'conq-lista' }, lista.map(c => h('li', { class: `conq ${c.ganha ? 'ganha' : ''}` },
       seloSVG(c, c.ganha),
-      h('div', {}, h('b', {}, L(c.nome.pt, c.nome.en)), h('p', {}, L(c.desc.pt, c.desc.en)),
+      h('div', {}, h('b', {}, L(c.nome.pt, c.nome.en)), h('p', {}, c.ganha ? L(c.desc.pt, c.desc.en) : pendente(c)),
         h('p', { class: 'conq-prog' }, rotuloProgresso(c),
           c.ganha ? null : h('progress', { class: 'barra', max: c.total, value: c.feitos, 'aria-hidden': 'true' })))))));
 }

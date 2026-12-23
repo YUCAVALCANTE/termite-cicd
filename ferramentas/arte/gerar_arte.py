@@ -32,8 +32,8 @@ def arte_camara(no, k="c"):
     s = defs(k) + gr + barro(k, f'<path d="{d}" fill="#c4622f" stroke="#c4622f" stroke-width="17"/>') + f'<path d="{d}" fill="url(#{k}-l{i})"/><clipPath id="{k}-cl"><path d="{d}"/></clipPath><g clip-path="url(#{k}-cl)">'
     s += '<path d="M10 188 L170 118 L330 188 L330 300 H10Z" fill="#8a4522" opacity=".85"/><path d="M10 188 L170 118 L330 188" fill="none" stroke="#e59a5c" stroke-width="2" opacity=".45"/></g>'
     s += lampada(86 if i % 2 else 254, 56, k)
-    m = {"01": .92, "03": .95, "06": .84, "07": .84, "14": .8, "10": .94, "08": .84, "13": .92, "12": .92}.get(no, .95)
-    y = {"04": 196, "08": 186, "07": 196, "12": 190, "13": 198, "09": 194, "11": 188, "14": 184, "05": 178}.get(no, 180)
+    m = {"01": .92, "06": .84, "07": .84, "14": .8, "10": .94, "08": .84, "13": .92, "12": .86, "09": .84, "03": .88}.get(no, .95)
+    y = {"04": 196, "08": 186, "07": 196, "12": 180, "13": 198, "09": 184, "11": 188, "14": 184, "05": 178}.get(no, 180)
     return svg(340, 270, s + sombra(k, 170, y + 6, 88, 34, .4) + f'<g transform="translate(170 {y}) scale({m})">{MAQUINAS[no](k)}</g>')
 
 # ---------- mapa: o cupinzeiro inteiro em corte, movido pela gravidade (o pedido entra pela chaminé e desce) ----------
@@ -129,7 +129,7 @@ def arte_andaime(k="an"):
     s += f'<clipPath id="{k}-z"><rect x="26" y="330" width="468" height="22"/></clipPath><g clip-path="url(#{k}-z)">{zebra}</g>' + "".join(f'<path d="M{x} 318V330" stroke="#4d2f18" stroke-width="2"/>' for x in range(74, 490, 52)) + met(k, olhal(46) + olhal(474))
     return svg(520, 360, s)
 
-def arte_caixote(k="cx"): return svg(64, 64, defs(k) + f'<g transform="translate(32 34)">{met(k, engradado(-16, -16, 0, 32))}</g>')
+def arte_caixote(k="cx"): return svg(72, 72, defs(k) + sombra(k, 36, 47, 30, 15, .5) + f'<g transform="translate(36 45)">{met(k, engradado(-16, -16, 0, 32))}</g>')
 
 def fotografar(itens):
     """itens: [(svg, destino, escala, qualidade)]"""

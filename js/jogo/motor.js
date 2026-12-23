@@ -92,7 +92,7 @@ function cabecalhoFoco(C, id) {
   const mundo = C.mundos.find(m => m.missoes.includes(id));
   return {
     trilha: h('span', {}, `${t('mundo', { n: mundo.numero })} · `, h('span', { lang: 'en' }, mundo.nome)),
-    contador: L(`Missão ${C.ordem.indexOf(id) + 1}/${C.ordem.length}`, `Mission ${C.ordem.indexOf(id) + 1}/${C.ordem.length}`),
+    contador: [h('span', { class: 'ct-nome' }, L('Missão ', 'Mission ')), `${C.ordem.indexOf(id) + 1}/${C.ordem.length}`],
     mundo, def,
   };
 }
@@ -121,7 +121,7 @@ export function mostrarLicao(C, id, raiz, { aoComecar }) {
     } else if (p.tipo === 'termo') {
       conteudo = [h('p', { class: 'kicker-foco' }, L(`Palavra nova · ${p.k + 1}/${termos.length}`, `New word · ${p.k + 1}/${termos.length}`)),
         h('h1', { tabindex: '-1' }, tx(p.tm.termo)),
-        h('div', { class: 'licao-termo' }, cartaoTermo(p.tm))];
+        fala(def.quem, cartaoTermo(p.tm))];
     } else if (p.tipo === 'exemplo') {
       let demo = null;
       try { demo = L0.exemplo.bancada ? criarBancada({ ...L0.exemplo.bancada, editavel: L0.exemplo.bancada.editavel ?? true }) : null; } catch { demo = null; }
@@ -196,6 +196,8 @@ export function abrirMissao(C, id, raiz, { aoTerminar, aoProxima }) {
       limpar(ret).append(retorno('ok', t('ok'), ...extra, et.concluir),
         et.previsao ? retornoPrevisao(et.previsao, previsto) : null,
         et.regra ? h('div', { class: 'regra' }, h('p', { class: 'regra-tit' }, t('regraTitulo')), rico(et.regra)) : null);
+      const pedir = pistas.querySelector(':scope > button');
+      if (pedir) pedir.hidden = true; // resolvida a etapa, a pista não tem mais o que ajudar
       seguir.hidden = false;
       seguir.focus();
     };
@@ -296,19 +298,19 @@ export function abrirMissao(C, id, raiz, { aoTerminar, aoProxima }) {
     setTimeout(() => ave.reagir('feliz', 1400), 950);
     const festa = h('div', { class: 'festa', 'aria-hidden': 'true' }, Array.from({ length: 14 }, (_, n) => h('span', { class: `faisca faisca-${n % 7}` })));
     limpar(area).append(h('div', { class: 'resultado resultado-com-ave' },
-      h('div', { class: 'resultado-ave' }, festa, ave.el),
-      h('div', { class: 'resultado-corpo' },
+      h('div', { class: 'resultado-topo' }, h('div', {},
       h('p', { class: 'sobre' }, t('resultadoTitulo')),
       h('h2', { tabindex: '-1' }, t('nivelTitulo', { n: t(`nivel${nv}`) })),
       h('p', {}, t(`nivelExp${nv}`)),
       h('p', { class: 'xp' }, t('xp', { n: xp(r) })),
-      prevs.length ? h('p', {}, t('previsoesAcertos', { a: prevs.filter(p => p.certa).length, b: prevs.length })) : null,
+      prevs.length ? h('p', {}, t('previsoesAcertos', { a: prevs.filter(p => p.certa).length, b: prevs.length })) : null),
+      h('div', { class: 'resultado-ave' }, festa, ave.el)),
       def.diario ? h('div', { class: 'regra grande' }, h('p', { class: 'regra-tit' }, `${t('diario')} · ${tx(def.titulo)}`), rico(def.diario)) : null,
       avisoNovas(novas),
       h('div', { class: 'acoes' },
         h('a', { class: 'btn alt', href: '#/diario' }, L('Abrir o caderno da fábrica', 'Open the factory log')),
         h('button', { class: 'btn alt', type: 'button', onclick: () => { E.missao(id).passo = 0; E.salvar(); mostrar(0); } }, t('jogarDeNovo')),
-        h('button', { class: 'btn alt', type: 'button', onclick: aoTerminar }, t('voltarMapa'))))));
+        h('button', { class: 'btn alt', type: 'button', onclick: aoTerminar }, t('voltarMapa')))));
     limpar(f.rodape).append(aoProxima
       ? h('button', { class: 'btn primario btn-largo', type: 'button', onclick: aoProxima }, t('proximaMissao'))
       : h('a', { class: 'btn primario btn-largo', href: '#/certificado' }, L('Ver o certificado', 'See the certificate')));

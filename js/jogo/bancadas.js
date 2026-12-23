@@ -118,12 +118,12 @@ function matriz(def, ctx) {
   const nomePapel = Object.fromEntries(def.papeis.map(p => [p.id, tx(p.nome)]));
   const nomeAcao = Object.fromEntries(def.acoes.map(a => [a.id, tx(a.texto)]));
   const ret = areaRetorno();
-  const tab = h('table', { class: 'tab-dados tab-matriz' },
+  const tab = h('table', { class: `tab-dados tab-matriz mx-${def.papeis.length}`, role: 'table' },
     h('caption', {}, tx(def.legendaTabela || { pt: 'Quem pode fazer o quê', en: 'Who can do what' })),
-    h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, L('Ação', 'Action')), def.papeis.map(p => h('th', { scope: 'col' }, tx(p.nome))))),
-    h('tbody', {}, def.acoes.map(a => h('tr', { class: a.sensivel ? 'sensivel' : null },
-      h('th', { scope: 'row' }, tx(a.texto), a.sensivel ? h('span', { class: 'tag-sensivel' }, L(' · sensível', ' · sensitive')) : null),
-      def.papeis.map(p => h('td', { class: 'mx-cel' }, h('input', {
+    h('thead', { role: 'rowgroup' }, h('tr', { role: 'row' }, h('th', { scope: 'col', role: 'columnheader' }, L('Ação', 'Action')), def.papeis.map(p => h('th', { scope: 'col', role: 'columnheader' }, tx(p.nome))))),
+    h('tbody', { role: 'rowgroup' }, def.acoes.map(a => h('tr', { role: 'row', class: a.sensivel ? 'sensivel' : null },
+      h('th', { scope: 'row', role: 'rowheader' }, tx(a.texto), a.sensivel ? h('span', { class: 'tag-sensivel' }, L(' · sensível', ' · sensitive')) : null),
+      def.papeis.map(p => h('td', { class: 'mx-cel', role: 'cell' }, h('input', {
         type: 'checkbox', id: `${id}-${p.id}-${a.id}`, 'data-papel': p.id, 'data-acao': a.id, checked: concedido[p.id].includes(a.id),
         'aria-label': `${tx(p.nome)}: ${tx(a.texto)}`,
         onchange: e => {
@@ -148,7 +148,8 @@ function matriz(def, ctx) {
       ...r.falta.map(x => h('li', { class: 'falta' }, icone('alerta'), L(`Tarefa quebrada: ${nomePapel[x.papel]} precisa de “${nomeAcao[x.acao]}”.`, `Broken task: ${nomePapel[x.papel]} needs “${nomeAcao[x.acao]}”.`))),
       ...(def.mostrarSobra === false ? [] : r.sobra.map(x => h('li', { class: 'sobra' }, icone('alerta'), L(`Acesso sobrando: ${nomePapel[x.papel]} pode “${nomeAcao[x.acao]}” sem precisar.`, `Extra access: ${nomePapel[x.papel]} can “${nomeAcao[x.acao]}” without needing to.`)))),
     ];
-    limpar(ret).append(h('p', {}, L(`Tarefas quebradas: ${r.falta.length}. Acessos sobrando: ${r.sobra.length}.`, `Broken tasks: ${r.falta.length}. Extra permissions: ${r.sobra.length}.`)), h('ul', { class: 'lista-alertas' }, itens));
+    limpar(ret).append(h('p', {}, L(`Tarefas quebradas: ${r.falta.length}. Acessos sobrando: ${r.sobra.length}.`, `Broken tasks: ${r.falta.length}. Extra permissions: ${r.sobra.length}.`)), h('ul', { class: 'lista-alertas' }, itens),
+      h('p', { class: 'mx-legenda small' }, r.falta.length ? h('span', { class: 'falta' }, L('falta', 'missing')) : null, r.sobra.length && def.mostrarSobra !== false ? h('span', { class: 'sobra' }, L('sobra', 'extra')) : null));
     ctx.aoErro?.(`matriz:falta${r.falta.length}:sobra${r.sobra.length}`);
   });
   const tarefas = def.tarefas ? h('ul', { class: 'mx-tarefas' }, def.tarefas.map(tf => h('li', {}, h('b', {}, nomePapel[tf.papel]), ': ', rico(tf.texto, 'span')))) : null;
@@ -279,6 +280,7 @@ function esteira(def, ctx) {
     linhas.setAttribute('viewBox', `0 0 ${r0.width} ${r0.height}`);
     limpar(linhas);
     const passo = Object.fromEntries((ultima?.passos || []).map(p => [p.id, p]));
+    const fase = S.niveis(est) || {};
     for (const para of est.ligadas) for (const de of needs[para]) {
       const a = trilhos.querySelector(`[data-peca="${de}"]`)?.getBoundingClientRect(), b = trilhos.querySelector(`[data-peca="${para}"]`)?.getBoundingClientRect();
       if (!a || !b) continue;
@@ -286,8 +288,14 @@ function esteira(def, ctx) {
       const [x1, y1, x2, y2] = deitado ? [a.right, a.top + a.height / 2, b.left, b.top + b.height / 2] : [a.left + a.width / 2, a.bottom, b.left + b.width / 2, b.top];
       const m = deitado ? (x1 + x2) / 2 : (y1 + y2) / 2, q = v => v.toFixed(1);
       const [X1, Y1, X2, Y2] = [x1 - r0.left, y1 - r0.top, x2 - r0.left, y2 - r0.top].map(Number);
-      const d = deitado ? `M${q(X1)} ${q(Y1)}C${q(m - r0.left)} ${q(Y1)} ${q(m - r0.left)} ${q(Y2)} ${q(X2)} ${q(Y2)}` : `M${q(X1)} ${q(Y1)}C${q(X1)} ${q(m - r0.top)} ${q(X2)} ${q(m - r0.top)} ${q(X2)} ${q(Y2)}`;
+      const direto = deitado ? `M${q(X1)} ${q(Y1)}C${q(m - r0.left)} ${q(Y1)} ${q(m - r0.left)} ${q(Y2)} ${q(X2)} ${q(Y2)}` : `M${q(X1)} ${q(Y1)}C${q(X1)} ${q(m - r0.top)} ${q(X2)} ${q(m - r0.top)} ${q(X2)} ${q(Y2)}`;
+      let d2 = null;
+      if (fase[para] - fase[de] > 1) { // pula uma fase: o trilho contorna os cartões por fora, em vez de passar entre eles
+        if (deitado) { const xa = a.left + a.width / 2 - r0.left, xb = b.left + b.width / 2 - r0.left, alto = 14; d2 = `M${q(xa)} ${q(a.top - r0.top)}Q${q(xa)} ${alto} ${q(xa + 40)} ${alto}H${q(xb - 40)}Q${q(xb)} ${alto} ${q(xb)} ${q(b.top - r0.top)}`; }
+        else { const ya = a.top + a.height / 2 - r0.top, yb = b.top + b.height / 2 - r0.top, fora = r0.width - 10; d2 = `M${q(a.right - r0.left)} ${q(ya)}Q${q(fora)} ${q(ya)} ${q(fora)} ${q(ya + 40)}V${q(yb - 40)}Q${q(fora)} ${q(yb)} ${q(b.right - r0.left)} ${q(yb)}`; }
+      }
       const andou = passo[de]?.estado === 'ok' && passo[para] && passo[para].estado !== 'pulado';
+      const d = d2 || direto;
       linhas.append(s('path', { d, class: 'es-leito' }), s('path', { d, class: 'es-dorm' }), s('path', { d, class: `es-ferro${andou ? ' andou' : ''}` }));
     }
   }
@@ -299,6 +307,7 @@ function esteira(def, ctx) {
     const needs = S.needsAtivos(est), n = S.niveis(est) || Object.fromEntries(est.ligadas.map(p => [p, 0]));
     const max = Math.max(0, ...Object.values(n));
     const passo = Object.fromEntries((ultima?.passos || []).map(p => [p.id, p]));
+    trilhos.classList.toggle('com-contorno', est.ligadas.some(p => needs[p].some(d => n[p] - n[d] > 1)));
     limpar(trilhos).append(linhas, ...Array.from({ length: max + 1 }, (_, i) => h('ol', { class: 'es-fase', 'aria-label': L(`Fase ${i + 1}`, `Phase ${i + 1}`) },
       def.pecas.filter(p => est.ligadas.includes(p.id) && n[p.id] === i).map(p => {
         const r = passo[p.id];
@@ -379,8 +388,9 @@ function regular(def, ctx) {
       const v = r.medidas[i], alvo = m.max != null ? L(`até ${n(m.max)}`, `up to ${n(m.max)}`) : m.min != null ? L(`pelo menos ${n(m.min)}`, `at least ${n(m.min)}`) : '';
       const teto = m.teto || Math.max(m.max ?? 0, m.min ?? 0, v.valor) * 1.25 || 1;
       return h('div', { class: `rg-mostrador ${v.ok ? 'certo' : 'errado'}` }, h('span', { class: 'rg-nome' }, tx(m.nome)), h('b', {}, `${n(v.valor)} ${tx(m.unidade) || ''}`),
-        h('meter', { min: 0, max: teto, value: Math.min(v.valor, teto), 'aria-label': tx(m.nome) }), alvo ? h('small', {}, icone(v.ok ? 'certo' : 'alerta'), ` ${L('combinado', 'agreed')}: ${alvo}`) : null);
+        h('div', { class: 'rg-barra' }, h('meter', { min: 0, max: teto, value: Math.min(v.valor, teto), 'aria-label': tx(m.nome) }), h('i', { class: 'rg-limite', 'data-em': (((m.max ?? m.min ?? 0) / teto) * 100).toFixed(1) })), alvo ? h('small', {}, icone(v.ok ? 'certo' : 'alerta'), ` ${L('combinado', 'agreed')}: ${alvo}`) : null);
     }), ...(r.digests ? [h('div', { class: `rg-digests ${r.iguais ? 'certo' : 'errado'}` }, def.digests.camaras.map((c, i) => h('p', {}, h('span', {}, tx(c)), h('code', {}, `sha256:${r.digests[i]}…`))), h('small', {}, icone(r.iguais ? 'certo' : 'errado'), r.iguais ? L(' O mesmo artefato nas duas.', ' The same artifact in both.') : L(' Artefatos diferentes.', ' Different artifacts.')))] : []));
+    painel.querySelectorAll('.rg-limite').forEach(i => { i.style.left = `${i.dataset.em}%`; }); // pelo CSSOM, por causa da CSP
     if (cod) cod.firstChild.textContent = def.controles.map(c => c.opcoes.find(o => o.id === esc[c.id])?.config).filter(x => x != null && x !== '').join('\n');
     return r;
   }

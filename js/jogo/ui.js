@@ -72,14 +72,20 @@ export function rico(o, tag = 'p', attrs = {}) {
   return el;
 }
 
+// A explicação nunca fica escondida atrás do rodapé: se nasceu fora da vista, a página rola só o necessário
+function aparecer(el) {
+  requestAnimationFrame(() => requestAnimationFrame(() => el.scrollIntoView({ block: 'nearest' })));
+  return el;
+}
+
 export function retorno(tipo, titulo, ...texto) {
   const corpo = [h('p', { class: 'retorno-titulo' }, tipo === 'ok' ? icone('certo') : tipo === 'nao' ? icone('errado') : icone('alerta'), titulo), ...texto.filter(Boolean).map(x => typeof x === 'string' || (x && !(x instanceof Node)) ? rico(x) : x)];
-  if (tipo !== 'ok' && tipo !== 'nao') return h('div', { class: `retorno retorno-${tipo}`, role: 'status' }, ...corpo);
+  if (tipo !== 'ok' && tipo !== 'nao') return aparecer(h('div', { class: `retorno retorno-${tipo}`, role: 'status' }, ...corpo));
   // O Termite reage junto: comemora no acerto e inclina a cabeça, pensando, no erro.
   som[tipo === 'ok' ? 'certo' : 'errado']();
   const ave = termiteAnimado({ tamanho: 'mini' });
   requestAnimationFrame(() => requestAnimationFrame(() => ave.reagir(tipo === 'ok' ? 'feliz' : 'pensa')));
-  return h('div', { class: `retorno retorno-${tipo} retorno-com-ave`, role: tipo === 'nao' ? 'alert' : 'status' }, ave.el, h('div', { class: 'retorno-corpo' }, ...corpo));
+  return aparecer(h('div', { class: `retorno retorno-${tipo} retorno-com-ave`, role: tipo === 'nao' ? 'alert' : 'status' }, ave.el, h('div', { class: 'retorno-corpo' }, ...corpo)));
 }
 
 // Escolha acessível: um grupo de botões; cada um mostra o retorno da alternativa.

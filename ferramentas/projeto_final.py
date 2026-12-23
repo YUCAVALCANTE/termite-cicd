@@ -20,9 +20,8 @@ CRITERIOS = [
                    P("**14h20** · publicação da 2.4 começa. O Argo CD mostra **sincronizado**.", "**14:20** · release of 2.4 begins. Argo CD shows **synced**."),
                    P("**14h23** · as cópias novas nunca ficam prontas. As antigas, da 2.3, continuam atendendo, uma delas sem folga.", "**14:23** · the new copies never become ready. The old ones, from 2.3, keep serving, one of them with no headroom."),
                    P("**14h31** · uma cópia antiga cai, e parte das marcações começa a falhar.", "**14:31** · one old copy goes down, and some bookings start to fail."),
-                   P("**Imagem testada** · `posto:2.4`, digest `sha256:4be1…`. **Imagem publicada** · `posto:2.4`, digest `sha256:c07a…`.", "**Tested image** · `posto:2.4`, digest `sha256:4be1…`. **Published image** · `posto:2.4`, digest `sha256:c07a…`."),
-                   P("**Registro da esteira antiga** · “montar imagem” às 13h50 e de novo às 14h18. Entre as duas, `calendario` foi de 3.1 para 3.2.", "**Old pipeline log** · “build image” at 13:50 and again at 14:18. In between, `calendario` went from 3.1 to 3.2."),
-                   P("**14h40** · a versão 2.3 volta no repositório de configuração. **14h44** · as marcações voltam a funcionar.", "**14:40** · version 2.3 is restored in the configuration repository. **14:44** · bookings work again.")]}},
+                   P("**Imagem testada** · `posto:2.4`, digest `sha256:4be1…`. **Imagem publicada** · `posto:2.4`, digest `sha256:c07a…`", "**Tested image** · `posto:2.4`, digest `sha256:4be1…`. **Published image** · `posto:2.4`, digest `sha256:c07a…`"),
+                   P("**Registro da esteira antiga** · “montar imagem” às 13h50 e de novo às 14h18. Entre as duas, `calendario` foi de 3.1 para 3.2.", "**Old pipeline log** · “build image” at 13:50 and again at 14:18. In between, `calendario` went from 3.1 to 3.2.")]}},
     {"id": "protecao", "pontos": 20, "nome": P("Segurança da cadeia e documentação", "Supply chain security and documentation"), "desc": P("Peças e chaves sob controle, e um relatório que diz só o que as evidências mostram.", "Parts and keys under control, and a report that says only what the evidence shows.")},
 ]
 
@@ -96,7 +95,7 @@ PERGUNTAS = [
              "ordem": ["impacto", "voltar", "confirmar", "comparar", "corrigir"], "fbOk": P("Os pacientes primeiro. A causa, com o serviço de volta.", "Patients first. The cause, once the service is back.")},
             titulo=("Resposta à falha", "Response to the failure")),
     {"id": "recuperacao", "criterio": "incidente", "pontos": 4, "titulo": P("Tempo de recuperação", "Recovery time"),
-     "pergunta": P("Quantos minutos os pacientes ficaram com marcações falhando?", "For how many minutes were patients' bookings failing?"),
+     "pergunta": P("A versão 2.3 voltou ao repositório de configuração às 14h40, e às 14h44 as marcações voltaram a funcionar. Por quantos minutos as marcações ficaram falhando?", "Version 2.3 was restored in the configuration repository at 14:40, and bookings worked again at 14:44. For how many minutes were patients' bookings failing?"),
      "resposta": {"tipo": "numero", "valor": 13, "tol": 0, "erros": [
          {"valor": 24, "fb": P("Às 14h20 a publicação começou, mas as cópias antigas ainda atendiam. Quando a primeira marcação falhou?", "At 14:20 the release began, but the old copies were still serving. When did the first booking fail?")},
          {"valor": 9, "fb": P("Às 14h40 a versão foi trocada. As marcações só voltaram um pouco depois.", "At 14:40 the version was swapped. Bookings only came back a little later.")},
@@ -147,7 +146,7 @@ PROJETO = {
         P("**Serviço** · marcação de consultas do posto, 3.000 pacientes, com banco próprio e lembrete no celular.", "**Service** · the health post's appointment booking, 3,000 patients, with its own database and phone reminders."),
         P("**Hoje** · uma pessoa monta no computador dela, publica às sextas e torce até segunda.", "**Today** · one person builds it on their own computer, releases on Fridays and hopes until Monday."),
         P("**Pedido** · publicar em qualquer dia, com teste, volta rápida e sem chave espalhada.", "**Request** · release on any day, with tests, a quick way back and no keys lying around."),
-        P("**Versão no ar** · 2.3, digest `sha256:91d2…`.", "**Live version** · 2.3, digest `sha256:91d2…`."),
+        P("**Versão no ar** · 2.3, digest `sha256:91d2…`", "**Live version** · 2.3, digest `sha256:91d2…`"),
     ],
     "criterios": CRITERIOS,
     "perguntas": PERGUNTAS,

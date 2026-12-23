@@ -104,9 +104,9 @@ h1:focus, h2[tabindex="-1"]:focus { outline: none; }
 .ceu-voo { position: relative; min-height: 370px; margin-top: -40px; background: url(../img/andaime.webp) center top / 520px auto no-repeat; }
 
 .planta { position: relative; max-width: 1200px; margin: 0 auto; }
-.planta::before { content: ""; position: absolute; inset: 0 -50vw; z-index: -1; background: linear-gradient(#141a33, #3b2f55 45%, #a8523f 85%, #7d3a20 89%); }
+.planta::before { content: ""; position: absolute; inset: 0 -50vw; z-index: -1; background: linear-gradient(#141a33, #3b2f55 45%, #a8523f 85%, #ac5b40 88.4%, #7d3a20 89%); }
 /* as bordas do desenho se dissolvem no céu e no chão que seguem até o fim da tela */
-.planta::after { content: ""; position: absolute; left: -50vw; right: -50vw; bottom: 0; height: 10%; z-index: -1; background: url(../img/sala/chao.webp) center top / 1600px 100% repeat-x; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
+.planta::after { content: ""; position: absolute; left: -50vw; right: -50vw; bottom: 0; height: 11.9%; z-index: -1; background: url(../img/sala/chao.webp) center top / 1600px 100% repeat-x; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
 .planta-fundo { width: 100%; -webkit-mask: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(#000 96.5%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent) intersect, linear-gradient(#000 96.5%, transparent); }
 .inicio { overflow: hidden; position: relative; z-index: 0; }
 .camaras { list-style: none; margin: 0; padding: 0; }
@@ -126,7 +126,7 @@ h1:focus, h2[tabindex="-1"]:focus { outline: none; }
 .lampadas i { width: 11px; height: 11px; border-radius: 50%; background: #171f22; box-shadow: inset 0 0 0 1.5px rgba(255, 243, 223, .5); }
 .lampadas i.on { background: var(--verde); box-shadow: 0 0 8px var(--verde); }
 .camara.atual .lampadas i { box-shadow: inset 0 0 0 1.5px #2b1a13; background: #6b4a12; }
-.camara.atual .lampadas i.on { background: #3f7a10; }
+.camara.atual .lampadas i.on { background: #2d5c08; box-shadow: inset 0 0 0 1.5px #1c1008, 0 0 0 2px #f7ffd9; }
 .placa-ato { position: absolute; transform: translate(-50%, -50%); margin: 0; font: 600 .95rem/1.25 var(--mono); color: var(--papel); text-align: center; text-wrap: balance; width: max-content; max-width: 78%; z-index: 2; background: #1d0f09; box-shadow: inset 0 0 0 1.5px rgba(243, 223, 189, .3); padding: 4px 12px; border-radius: 4px; }
 .placa-ato span { color: var(--amar-txt); }
 
@@ -176,7 +176,7 @@ summary::-webkit-details-marker { display: none; }
 }
 .mundo-cena > img { width: 100%; }
 .mundo-cena .penumbra { filter: brightness(.82); }
-.mundo-guia { position: absolute; left: 13%; bottom: 17%; width: 28%; }
+.mundo-guia { position: absolute; left: 15%; bottom: 20%; width: 25%; }
 .mundo-texto h1 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: .15em; }
 /* os túneis vizinhos ligados pelo mesmo trilho */
 .mundo-vizinhos { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 64px; margin-top: 22px; }
@@ -197,9 +197,9 @@ a.etiqueta:hover { background: radial-gradient(circle at 17px 50%, #1d0b06 0 4px
 
 /* ---------- tela focada: a câmara onde a missão acontece ---------- */
 body.em-foco #topo { display: none; }
-body.em-foco::before { content: ""; position: fixed; inset: 0; z-index: -2; background: url(../img/sala/parede.webp) center top / cover; }
+body.em-foco::before, body:has(.revisao, .pagina-projeto)::before { content: ""; position: fixed; inset: 0; z-index: -2; background: url(../img/sala/parede.webp) center top / cover; }
 /* piso: a quina da parede com o chão, atrás da esteira */
-body.em-foco::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: 330px; z-index: -2; background: linear-gradient(#3b170b, #6b3017 8%, #3e1a0d 70%); clip-path: polygon(0 32%, 50% 0, 100% 32%, 100% 100%, 0 100%); }
+body.em-foco::after, body:has(.revisao, .pagina-projeto)::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: 330px; z-index: -2; background: linear-gradient(#3b170b, #6b3017 8%, #3e1a0d 70%); clip-path: polygon(0 32%, 50% 0, 100% 32%, 100% 100%, 0 100%); }
 .foco-topo { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 12px; padding: 8px max(16px, calc((100vw - var(--larg)) / 2)); background: var(--gasta) 0 0 / 300px, linear-gradient(#43555b, #2a383d); }
 .foco-fechar { display: grid; place-items: center; width: 46px; height: 46px; flex: none; border-radius: 6px; color: #fff3df; background: rgba(10, 16, 18, .5); font-size: 1.35rem; }
 .foco-fechar:hover { background: #8f2f18; color: #fff; }
@@ -209,36 +209,34 @@ body.em-foco::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0
 /* progresso: o caixote anda no trilho do alto */
 .foco-barra { position: sticky; top: 62px; z-index: 29; height: 46px; background: repeating-linear-gradient(90deg, #5a3320 0 7px, transparent 7px 20px) 0 30px / 100% 12px no-repeat, linear-gradient(#d3dcdc, #d3dcdc) 0 32px / 100% 2px no-repeat, linear-gradient(#d3dcdc, #d3dcdc) 0 39px / 100% 2px no-repeat, #1d0f09; box-shadow: 0 4px 10px rgba(10, 4, 2, .5); }
 .foco-barra-int { position: relative; height: 100%; width: 0; min-width: 34px; transition: width .6s cubic-bezier(.4, 0, .2, 1); background: linear-gradient(var(--verde), var(--verde)) 0 100% / 100% 3px no-repeat; }
-.foco-barra-int::after { content: ""; position: absolute; right: 0; top: 10px; width: 34px; height: 34px; background: url(../img/caixote.webp) center / contain no-repeat; }
+.foco-barra-int::after { content: ""; position: absolute; right: 0; top: 4px; width: 40px; height: 40px; background: url(../img/caixote.webp) center / contain no-repeat; }
 .foco-conteudo { position: relative; max-width: 1360px; margin: 0 auto; padding: 26px 22px 150px; min-height: calc(100vh - 88px); min-height: calc(100dvh - 88px); }
 .foco-corpo { max-width: 760px; margin: 0 auto; }
 .piso-maquina, .piso-pilha { position: fixed; bottom: 92px; z-index: -1; pointer-events: none; }
 .piso-maquina { left: max(6px, calc(50vw - 680px)); width: 270px; }
 .piso-pilha { bottom: 116px; right: max(20px, calc(50vw - 640px)); width: 210px; display: flex; flex-wrap: wrap-reverse; justify-content: center; }
-.caixote { width: 70px; height: 70px; margin: 0 -4px -22px; background: url(../img/caixote.webp) center / contain no-repeat; }
+.caixote { width: 80px; height: 80px; margin: 0 -7px -26px; background: url(../img/caixote.webp) center / contain no-repeat; }
 /* rodapé: a esteira de borracha; o botão principal fica em cima dela */
 .foco-rodape { position: fixed; left: 0; right: 0; bottom: 0; z-index: 28; padding: 12px 22px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(#9fb0b4, #56696f 5px, #28363b 8px, transparent 8px), repeating-linear-gradient(90deg, #17100c 0 3px, #33261f 3px 30px); box-shadow: 0 -6px 16px rgba(10, 4, 2, .5); }
 .foco-rodape-int { max-width: 760px; min-height: 62px; margin: 0 auto; display: flex; align-items: center; justify-content: center; gap: 14px; padding-top: 6px; }
 .btn-largo { flex: 1; max-width: 460px; min-height: 54px; font-size: 1.15rem; }
 .foco-rodape .btn-texto { color: #fff3df; background: #17100c; }
-.rodape-dica { margin: 0; padding: 8px 16px; color: #fff3df; background: #17100c; border-radius: 5px; font-weight: 600; }
+.rodape-dica { margin: 0; padding: 8px 0; color: #fff3df; font-weight: 600; text-shadow: 0 0 5px #17100c, 0 0 5px #17100c; }
 .btn-largo:not([hidden]) + .rodape-dica { display: none; }
 
 .missao h1, .licao h1 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); text-shadow: 0 2px 6px rgba(20, 6, 2, .6); }
 .kicker-foco, .etapa-rotulo { color: #ffe0a0; }
 
-/* a personagem fica no chão, ao lado, e segura a ficha do pedido */
-.fala { display: grid; grid-template-columns: 176px minmax(0, 1fr); gap: 4px 6px; align-items: end; margin: 14px 0 22px; }
-.fala-bicho { position: relative; padding-bottom: 6px; }
+/* a personagem pousa na borda de cima da ficha do pedido, com as patas no papel, e olha para o que está escrito */
+.fala { margin: 6px 0 22px; }
+.fala-bicho { position: relative; z-index: 1; width: 168px; margin: -34px 34px -14px auto; }
+.fala-batuque .fala-bicho { width: 124px; margin-top: -62px; } .fala-lume .fala-bicho { width: 164px; margin-top: -58px; }
 .fala-bicho .bicho { width: 100%; }
 .bicho { transform-origin: 50% 100%; animation: respira 4s ease-in-out infinite; }
-.fala-muralha .bicho, .fala-termite .bicho, .fala-lume .bicho, .fala-batuque .bicho { scale: -1 1; }
 .fala-lume .bicho { -webkit-mask-image: linear-gradient(#000 90%, transparent); mask-image: linear-gradient(#000 90%, transparent); }
-.fala-batuque .bicho { width: 78%; margin-left: 14%; }
 @keyframes respira { 0%, 100% { transform: none; } 50% { transform: scale(1.012, 1.03); } }
 /* papel de pedido, com picote em cima e linhas de carbono */
 .ficha { position: relative; align-self: center; color: var(--grafite); padding: 20px 24px 14px; background: radial-gradient(circle at 9px 0, transparent 4.4px, #f3dfbd 5px) 0 0 / 18px 12px repeat-x, linear-gradient(#f6e6c8, #ecd5ab) 0 11px / 100% calc(100% - 11px) no-repeat; filter: drop-shadow(0 7px 8px rgba(12, 5, 2, .5)); }
-.ficha::before { content: ""; position: absolute; left: -15px; bottom: 26px; border: 12px solid transparent; border-right-color: #eed8b0; border-left: 0; width: 0; height: 0; padding-left: 4px; }
 .ficha p:last-child { margin-bottom: .3em; }
 .fala-quem { font: 600 .92rem var(--mono); color: #7a3413; margin: 0 0 .35em; }
 .abertura { font-size: 1.12rem; font-weight: 500; color: #fff0d8; text-shadow: 0 1px 4px rgba(20, 6, 2, .7); }
@@ -290,7 +288,11 @@ body.em-foco::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0
 .prev-retorno.certa .prev-tit { color: var(--verde); }
 
 /* ---------- lição ---------- */
-.licao-termo .termo { color: var(--grafite); background: linear-gradient(#f6e6c8, #ecd5ab); padding: 24px 28px; box-shadow: 0 8px 14px rgba(12, 5, 2, .5); }
+.licao-termo .termo-ex > div { padding-top: 12px; border-top: 2px dashed rgba(90, 58, 38, .4); }
+.licao-ideia .ficha { font-size: 1.18rem; padding: 26px 32px 18px; }
+.licao-termo .ficha { padding: 26px 32px 22px; }
+.licao-termo .termo-ex { font-size: 1.1rem; }
+@media (min-width: 900px) and (min-height: 760px) { .licao-ideia, .licao-termo { padding-top: 8vh; } }
 .licao-termo .termo-nome { display: none; }
 .licao-termo .termo-def { font-size: 1.22rem; font-weight: 500; }
 .termo-ex { margin: 14px 0 0; display: grid; gap: 12px; }
@@ -365,6 +367,7 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--amar); width: 
 .tag-sensivel { color: var(--amar-txt); font-size: .93rem; }
 .lista-alertas { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; }
 .lista-alertas li { padding: 9px 14px; border-left: 5px solid var(--amar); background: #17100c; }
+.lista-alertas li > .ic:first-child { margin-right: 8px; }
 .lista-alertas li.falta { border-left-color: var(--erro); }
 .tab-logs tr.certo td { background: #1b2a0e; }
 .tab-logs tr.errado td { background: #3b1409; }
@@ -466,10 +469,12 @@ input[role="switch"]:disabled { opacity: .55; cursor: default; }
 .go-placa.errado { box-shadow: inset 0 0 0 2px var(--erro); color: var(--erro); }
 
 /* ---------- resultado ---------- */
-.resultado-com-ave { display: grid; grid-template-columns: 250px 1fr; gap: 26px; align-items: start; }
+.resultado-topo { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 20px; align-items: end; }
+.resultado-ave { margin: 0 14px -42px 0; z-index: 1; }
 .resultado h2 { font-size: 2.1rem; }
 .xp, .nivel { font: 600 1.15rem var(--mono); color: var(--verde); }
 .resultado-ave { position: relative; }
+.resultado .regra.grande { padding-top: 24px; }
 .festa { position: absolute; left: 50%; top: 45%; }
 .faisca { position: absolute; width: 20px; height: 20px; opacity: 0; background: url(../img/caixote.webp) center / contain no-repeat; animation: faisca 1.5s cubic-bezier(.2, .7, .3, 1) .5s both; }
 .faisca-0 { --x: -110px; --y: -90px; } .faisca-1 { --x: 100px; --y: -110px; } .faisca-2 { --x: -130px; --y: 0; } .faisca-3 { --x: 120px; --y: -20px; } .faisca-4 { --x: -50px; --y: -140px; } .faisca-5 { --x: 50px; --y: -150px; } .faisca-6 { --x: 0; --y: -100px; }
@@ -559,7 +564,7 @@ dialog hr { border: 0; border-top: 1.5px solid rgba(255, 255, 255, .2); margin: 
   .camara { width: 42%; }
   .planta-fundo { -webkit-mask: linear-gradient(#000 96.5%, transparent); mask: linear-gradient(#000 96.5%, transparent); }
   .plaqueta { font-size: 1rem; padding-right: 10px; gap: 6px; margin-top: -9px; }
-  .placa-ato { font-size: .9rem; }
+  .placa-ato { font-size: .84rem; max-width: 96%; padding: 4px 8px; }
   .revisao-cartao { grid-template-columns: 1fr; }
   .btn-jornada { width: 100%; margin-right: 0; }
   .es-trilhos { flex-direction: column; gap: 30px; }
@@ -567,21 +572,18 @@ dialog hr { border: 0; border-top: 1.5px solid rgba(255, 255, 255, .2); margin: 
   .es-peca { width: 104px; }
   .es-linha { grid-template-columns: 1fr; }
   .ct-painel { grid-template-columns: 1fr; }
-  .resultado-com-ave { grid-template-columns: 1fr; }
-  .resultado-ave { max-width: 210px; }
+  .resultado-topo { grid-template-columns: 1fr; gap: 0; }
+  .resultado-ave { width: 190px; margin: -10px 10px -44px auto; }
 }
 @media (max-width: 560px) {
   body { font-size: 1.03rem; }
   .envelope { padding: 0 16px; }
   .foco-conteudo { padding: 16px 14px 130px; }
-  .foco-cf .vt { display: none; }
-  .foco-cf { min-width: 44px; justify-content: center; }
+  .foco-cf { padding: 0 9px; gap: 5px; } .foco-cf .vt { width: min-content; white-space: normal; font-size: .82rem; line-height: 1.05; }
+  .ct-nome { display: none; }
   .foco-topo { gap: 8px; padding: 8px 12px; }
-  /* no celular a personagem fica em cima da ficha, pousada na borda do papel */
-  .fala { grid-template-columns: 1fr; gap: 0; margin-top: 6px; }
-  .fala-bicho { width: 132px; margin: 0 0 -13px 10px; z-index: 1; padding: 0; }
-  .fala-batuque .fala-bicho { width: 108px; } .fala-batuque .bicho { width: 100%; margin: 0; }
-  .ficha::before { display: none; }
+  .fala-bicho { width: 132px; margin: -14px 14px -12px auto; }
+  .fala-batuque .fala-bicho { width: 100px; margin-top: -40px; } .fala-lume .fala-bicho { width: 134px; margin-top: -34px; }
   .ficha { padding: 22px 18px 10px; }
   .bancada-corpo { padding: 26px 13px 14px; }
   .opcao { grid-template-columns: 44px 1fr; gap: 12px; padding-right: 26px; }
@@ -611,3 +613,46 @@ dialog hr { border: 0; border-top: 1.5px solid rgba(255, 255, 255, .2); margin: 
 @media (max-width: 760px) { .mx-cel input { width: 44px; height: 44px; } }
 .pagina-mundo { position: relative; isolation: isolate; }
 main:has(> .pagina-mundo) { overflow-x: clip; }
+
+/* parede e piso da câmara também na revisão e no projeto, com um véu para o texto solto continuar legível */
+body:has(.revisao, .pagina-projeto)::before { background: linear-gradient(rgba(29, 11, 6, .5), rgba(29, 11, 6, .5)), url(../img/sala/parede.webp) center top / cover; }
+.revisao { position: relative; z-index: 0; }
+.revisao .piso-maquina { bottom: 20px; }
+
+/* medidor: verde só dentro do combinado, com a marca do limite */
+.rg-barra { position: relative; }
+.rg-limite { position: absolute; top: 0; width: 3px; height: 18px; margin-left: -1.5px; background: #fff6e6; box-shadow: 0 0 0 1px #140b07; }
+.rg-mostrador meter { appearance: none; -webkit-appearance: none; border: 0; background: #3a2a20; border-radius: 4px; overflow: hidden; }
+.rg-mostrador meter::-webkit-meter-inner-element { display: block; height: 100%; }
+.rg-mostrador meter::-webkit-meter-bar { height: 100%; border: 0; border-radius: 4px; background: #3a2a20; }
+.rg-mostrador meter::-webkit-meter-optimum-value { background: var(--verde); }
+.rg-mostrador meter::-moz-meter-bar { background: var(--verde); }
+.rg-mostrador.errado meter::-webkit-meter-optimum-value { background: #ff7a4d; }
+.rg-mostrador.errado meter::-moz-meter-bar { background: #ff7a4d; }
+
+/* matriz: legenda das molduras e, no celular, a ação em cima e os papéis lado a lado embaixo */
+.tab-matriz .mx-cel, .tab-matriz thead th:not(:first-child) { text-align: center; }
+.mx-cel input { display: block; margin: 0 auto; }
+.mx-cel.sobra { box-shadow: inset 0 0 0 3px #7fd3e6; }
+.mx-legenda { display: flex; gap: 20px; }
+.mx-legenda span::before { content: ""; display: inline-block; width: 14px; height: 14px; margin-right: 7px; vertical-align: -2px; box-shadow: inset 0 0 0 3px #7fd3e6; }
+.mx-legenda .falta::before { box-shadow: inset 0 0 0 3px var(--erro); }
+@media (max-width: 560px) {
+  .tab-matriz, .tab-matriz thead, .tab-matriz tbody, .tab-matriz caption { display: block; }
+  .tab-matriz { min-width: 0; }
+  .tab-matriz tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tab-matriz.mx-2 tr { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tab-matriz.mx-4 tr { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .tab-matriz th:first-child { grid-column: 1 / -1; border-bottom: 0; padding-bottom: 2px; }
+  .tab-matriz thead th:first-child { display: none; }
+  .tab-matriz thead tr { position: sticky; top: 0; }
+  .tab-matriz thead th { padding: 8px 4px; overflow-wrap: anywhere; }
+  .topo-linha { padding-top: max(12px, env(safe-area-inset-top)); padding-bottom: 10px; }
+}
+.cert-selos .selo { width: 104px; }
+.selo { display: flex; flex-direction: column; align-items: center; text-align: center; }
+@media (max-width: 760px) { body.em-foco::after, body:has(.revisao, .pagina-projeto)::after { height: 190px; } .calibracao .tab-dados th, .calibracao .tab-dados td { padding: 9px 8px; } }
+.es-trilhos.com-contorno { padding-top: 44px; }
+@media (max-width: 760px) { .es-trilhos.com-contorno { padding-top: 10px; } }
+@media (min-width: 375px) and (max-width: 560px) { .topo .voltar-cf { padding: 0 8px; gap: 4px; } .topo .voltar-cf .vt { display: inline; width: min-content; white-space: normal; font-size: .82rem; line-height: 1.05; } }
+.pagina-projeto .fala-batuque .fala-bicho, .revisao .fala-batuque .fala-bicho { margin-top: -30px; }
+@media (max-width: 560px) { .pagina-projeto .fala-batuque .fala-bicho, .revisao .fala-batuque .fala-bicho { margin-top: -8px; } }

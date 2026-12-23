@@ -3,6 +3,7 @@
 import { L } from './i18n.js';
 import { h, limpar, icone } from './ui.js';
 
+export const maquinaNoPiso = n => h('div', { class: 'piso-maquina', 'aria-hidden': 'true' }, h('img', { src: MAQUINA(n), alt: '', width: 300, height: 270 }));
 const MAQUINA = n => new URL(`../../img/maquinas/${n}.webp`, import.meta.url).href;
 
 // mundo: número do mundo; a máquina dele fica no piso, à esquerda, e os caixotes prontos se empilham à direita.
@@ -12,7 +13,7 @@ export function abrirFoco(raiz, { trilha, contador, fechar = '#/', mundo = null 
   const corpo = h('div', { class: 'foco-corpo' });
   const rodape = h('div', { class: 'foco-rodape-int' });
   const pilha = h('div', { class: 'piso-pilha', 'aria-hidden': 'true' });
-  const cont = h('p', { class: 'foco-contador' }, contador || '');
+  const cont = h('p', { class: 'foco-contador' }, ...[].concat(contador || ''));
   limpar(raiz).append(h('div', { class: 'foco' },
     h('header', { class: 'foco-topo' },
       h('a', { class: 'foco-fechar', href: fechar, 'aria-label': L('Fechar e voltar ao início', 'Close and go back home') }, icone('fechar')),
@@ -21,7 +22,7 @@ export function abrirFoco(raiz, { trilha, contador, fechar = '#/', mundo = null 
       cont),
     h('div', { class: 'foco-barra', role: 'progressbar', 'aria-label': L('Progresso', 'Progress'), 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': '0' }, barra),
     h('div', { class: 'foco-conteudo' },
-      mundo ? h('div', { class: 'piso-maquina', 'aria-hidden': 'true' }, h('img', { src: MAQUINA(mundo), alt: '', width: 300, height: 270 })) : null,
+      mundo ? maquinaNoPiso(mundo) : null,
       corpo, pilha),
     h('footer', { class: 'foco-rodape' }, rodape)));
   const caixaBarra = barra.parentElement;

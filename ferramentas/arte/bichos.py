@@ -104,23 +104,23 @@ def larva(k="la"):
     for i, (x, y) in enumerate(pts):
         nx, ny = pts[i + 1] if i < len(pts) - 1 else (-38, -160)
         a = math.degrees(math.atan2(ny - y, nx - x)); r = 24 - i * .7
-        seg += f'<g transform="translate({x} {y}) rotate({a:.0f})"><rect x="-15" y="{-r}" width="31" height="{2 * r}" rx="11" fill="{["#8a4a20", "#a45c28"][i % 2]}"/></g>'
+        seg += f'<g transform="translate({x} {y}) rotate({a:.0f})"><rect x="-15" y="{-r}" width="31" height="{2 * r}" rx="11" fill="{["#c27a3c", "#e0a35e"][i % 2]}"/></g>'
     s += '<g class="m-cabeca">' + cer(k, seg)
     for i, (x, y) in enumerate(pts[1:], 1):
         s += f'<path d="M{x - 6} {y + 20} l-3 5" stroke="#c98a50" stroke-width="1.4" stroke-linecap="round"/>'
     s += f'<ellipse cx="-42" cy="-161" rx="58" ry="50" fill="{VERDE}" opacity=".55" filter="url(#{k}-brilho)" class="st-pisca"/>'
     s += cer(k, perna([(-30, -146), (-36, -134), (-42, -128), (-46, -120)], "#7a3e1a", 7) + perna([(-10, -138), (-14, -126), (-20, -120), (-24, -112)], "#7a3e1a", 7) + perna([(-50, -148), (-56, -136), (-62, -132), (-66, -124)], "#7a3e1a", 7))
     s += cer(k, f'<g transform="translate(-42 -161) rotate(188)"><rect x="-20" y="-24" width="42" height="48" rx="15" fill="{VERDE}"/></g>') + '<ellipse cx="-44" cy="-172" rx="13" ry="7" fill="#f6ffd8" opacity=".9"/>'
-    s += cer(k, '<path d="M-62 -182 C-78 -186 -96 -178 -102 -164 C-104 -152 -92 -142 -76 -142 C-66 -142 -58 -148 -58 -160Z" fill="#54240f"/>')
+    s += cer(k, '<path d="M-62 -182 C-78 -186 -96 -178 -102 -164 C-104 -152 -92 -142 -76 -142 C-66 -142 -58 -148 -58 -160Z" fill="#8a4a22"/>')
     s += cer(k, '<path d="M-98 -170 C-110 -172 -118 -164 -118 -156 C-112 -158 -106 -158 -100 -156Z M-98 -156 C-108 -154 -114 -148 -112 -140 C-106 -144 -100 -146 -94 -146Z" fill="#23100a"/>')
-    s += '<path d="M-90 -176 q-8 -10 -18 -12 M-84 -179 q-4 -10 -12 -16" stroke="#8a4a20" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="-86" cy="-166" r="3.4" fill="#120704"/><circle cx="-87" cy="-167.4" r="1.2" fill="#fff"/>'
+    s += '<path d="M-90 -176 q-8 -10 -18 -12 M-84 -179 q-4 -10 -12 -16" stroke="#8a4a20" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="-85" cy="-166" r="6.4" fill="#f6e2b8"/><circle cx="-86" cy="-166" r="4.4" fill="#120704"/><circle cx="-87.6" cy="-167.8" r="1.6" fill="#fff"/>'
     return s + '</g></g>'
 
 def picapau(k="pp"):
     """Pica-pau-do-campo (Colaptes campestris) de perfil para a esquerda, sobre o cupinzeiro: coroa e garganta pretas, face, pescoço e peito
     amarelo-ouro, bigode vermelho do macho, dorso e asas barrados de preto e creme, barriga clara escamada, bico comprido, cauda rígida."""
     s = defs(k) + '<g class="m-corpo">' + sombra(k, 0, 2, 100, 10)
-    s += barro(k, '<path d="M-92 4 C-88 -30 -66 -52 -30 -58 C4 -64 50 -56 74 -32 C86 -18 88 -6 88 4Z" fill="#a84c26"/>')
+    s += barro(k, '<path d="M-92 4 C-88 -30 -66 -52 -30 -58 C4 -64 46 -58 70 -38 C90 -24 102 -10 108 4Z" fill="#a84c26"/>')
     s += '<g class="m-cauda">' + cer(k, '<path d="M44 -112 C62 -90 84 -50 92 -14 C84 -14 76 -20 72 -28 C58 -54 40 -78 28 -96Z" fill="#241710"/>') + '<path d="M54 -78 l8 -5 M62 -62 l9 -5 M69 -46 l9 -5" stroke="#e6cfa0" stroke-width="2.6" stroke-linecap="round"/></g>'
     s += cer(k, '<path d="M-10 -86 L-16 -60 M12 -84 L10 -60" stroke="#8d8478" stroke-width="7" stroke-linecap="round"/><path d="M-34 -56 C-26 -62 -18 -62 -12 -57 M-24 -50 L-14 -58 M-4 -57 C2 -62 10 -62 18 -57" stroke="#8d8478" stroke-width="5.5" fill="none" stroke-linecap="round"/>')
     s += cer(k, '<path d="M-44 -196 C-58 -172 -56 -124 -34 -96 C-14 -74 26 -78 44 -100 C56 -122 44 -164 14 -196 C-4 -212 -32 -212 -44 -196Z" fill="#efe0bf"/>')
