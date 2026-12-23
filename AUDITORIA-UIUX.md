@@ -31,8 +31,10 @@ Feita em 23/12/2026, com o jogo montado. Complementa o teste automático descrit
 | Média | Trilho direto do diagrama passava rente aos cartões. | Corrigido: contorna os cartões por fora. |
 | Baixa | Caixote com a ponta de cima cortada; braço e sino por cima da borda da câmara; degrau no chão do mapa. | Corrigido. |
 | Baixa | Conquista pendente descrita como já feita; leitura das previsões sem sentido com um só grau de certeza. | Corrigido. |
-| Baixa | O Termite usa a mesma pose no acerto e no erro; só o movimento muda. | Fica para depois: pede novos desenhos. |
-| Baixa | O caderno da fábrica não tem figura no topo. | Fica para depois. |
+| Baixa | O Termite usava a mesma pose no acerto e no erro. | Corrigido: ergue o caixote no acerto e examina o caixote rachado no erro. |
+| Baixa | O caderno da fábrica não tinha figura no topo. | Corrigido: a Lume ilumina o caderno aberto. |
+| Baixa | Os sinais de certo e errado ficavam abaixo do centro da chapinha. | Corrigido. |
+| Baixa | O pé do cupinzeiro terminava numa linha reta. | Corrigido: terra solta, torrões e capim no computador e no celular. |
 
 Sem pendência alta ou média.
 

@@ -81,9 +81,9 @@ function aparecer(el) {
 export function retorno(tipo, titulo, ...texto) {
   const corpo = [h('p', { class: 'retorno-titulo' }, tipo === 'ok' ? icone('certo') : tipo === 'nao' ? icone('errado') : icone('alerta'), titulo), ...texto.filter(Boolean).map(x => typeof x === 'string' || (x && !(x instanceof Node)) ? rico(x) : x)];
   if (tipo !== 'ok' && tipo !== 'nao') return aparecer(h('div', { class: `retorno retorno-${tipo}`, role: 'status' }, ...corpo));
-  // O Termite reage junto: comemora no acerto e inclina a cabeça, pensando, no erro.
+  // O Termite reage junto: ergue o caixote no acerto e examina com a lanterna o caixote tombado no erro.
   som[tipo === 'ok' ? 'certo' : 'errado']();
-  const ave = termiteAnimado({ tamanho: 'mini' });
+  const ave = termiteAnimado({ tamanho: 'mini', pose: tipo === 'ok' ? 'acerto' : 'erro' });
   requestAnimationFrame(() => requestAnimationFrame(() => ave.reagir(tipo === 'ok' ? 'feliz' : 'pensa')));
   return aparecer(h('div', { class: `retorno retorno-${tipo} retorno-com-ave`, role: tipo === 'nao' ? 'alert' : 'status' }, ave.el, h('div', { class: 'retorno-corpo' }, ...corpo)));
 }
