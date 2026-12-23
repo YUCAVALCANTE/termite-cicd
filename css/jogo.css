@@ -592,3 +592,11 @@ dialog hr { border: 0; border-top: 1.5px solid rgba(255, 255, 255, .2); margin: 
   .mundo-vizinhos { flex-direction: column; }
 }
 @media print { .topo, .voltar, .cert-emitir, .acoes, .pular { display: none !important; } body { background: #fff; } .certificado { margin: 0; } }
+
+/* Projeto final: bancadas dentro da folha, a falha que abre no meio e o pacote */
+.proj-bancada { margin-top: 14px; }
+.proj-feita p { color: var(--verde-txt, inherit); }
+.proj-falha { margin: 18px 0 26px; }
+.proj-fatos { border-left: 4px solid var(--amar-txt); padding: 4px 0 4px 34px; margin: 16px 0 0; }
+.proj-fatos li { margin: 8px 0; }
+.proj-espera { font-style: italic; margin: 18px 0 4px; }

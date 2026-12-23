@@ -53,6 +53,9 @@ export function juntarProgresso(nuvem) {
     l.erros = [...(m.erros || []), ...(l.erros || [])].slice(-10);
     l.passo = Math.max(l.passo || 0, m.passo || 0);
     l.pulada = l.pulada || m.pulada || false;
+    if (m.respostas || l.respostas) l.respostas = { ...m.respostas, ...l.respostas }; // projeto final
+    if (m.nota || l.nota) l.nota = Math.max(m.nota || 0, l.nota || 0);
+    if (m.tentativas || l.tentativas) l.tentativas = Math.max(m.tentativas || 0, l.tentativas || 0);
   }
   E.licoes = { ...nuvem.licoes, ...E.licoes };
   E.dias = [...new Set([...(nuvem.dias || []), ...E.dias])].sort((a, b) => a - b).slice(-400);

@@ -1,9 +1,13 @@
 // Termite.cicd: projeto final, o Mundo 14 (GDD: rubrica de 100 pontos, 30/25/25/20, aprovação com 75 e sem erro crítico;
 // pode revisar e reenviar). Abre depois das missões. Aprovado, entra no progresso como missoes["projeto-final"]
 // = { concluida: true, nota }, e é assim que o banco confere o certificado (mínimo = missões + 1).
+// Um critério com "falha" só abre quando os anteriores têm resposta. Perguntas do tipo "bancada" guardam { feito, texto }.
+// No fim, o pacote da fábrica (configurações, diagrama, decisões e análise) pode ser baixado em Markdown.
 import { tx, L, t } from './i18n.js';
 import { h, limpar, rico, anunciar, retorno, fala, icone } from './ui.js';
 import { conferirNumero } from './logica.js';
+import { criarBancada } from './bancadas.js';
+import { montarPacote } from './pacote.js';
 import * as E from './estado.js';
 
 export const ID_PROJETO = 'projeto-final';
@@ -25,12 +29,15 @@ export function avaliar(P, resp) {
       const o = q.resposta.opcoes[r];
       ok = !!o?.ok;
       if (o?.critico) criticos.push(q.id);
-    } else ok = r != null && conferirNumero(r, q.resposta).ok;
+    } else if (q.resposta.tipo === 'bancada') ok = !!r?.feito;
+    else ok = r != null && conferirNumero(r, q.resposta).ok;
     if (ok) porCrit[q.criterio] += q.pontos; else erradas.push(q.id);
   }
   const nota = Object.values(porCrit).reduce((a, b) => a + b, 0);
   return { nota, porCrit, criticos, erradas, aprovado: nota >= P.minimo && !criticos.length };
 }
+
+export const respondida = (q, r) => (q.resposta.tipo === 'escolha' ? Number.isInteger(r) : q.resposta.tipo === 'bancada' ? !!r?.feito : String(r ?? '').trim() !== '');
 
 export function telaProjeto(C, P, raiz) {
   const st = E.estado();
@@ -48,6 +55,31 @@ export function telaProjeto(C, P, raiz) {
   const resultado = h('div', { class: 'projeto-resultado', 'aria-live': 'polite' });
   const retornos = {};
 
+  const guardar = () => {
+    const atual = E.estado().missoes[ID_PROJETO] || { etapas: {}, transf: null, previsoes: {}, erros: [], passo: 0 };
+    atual.respostas = { ...resp };
+    E.estado().missoes[ID_PROJETO] = atual;
+    E.salvar();
+    const aviso = abertos.map(f => f()).filter(Boolean).join('. ');
+    if (aviso) anunciar(L(`${aviso}. Um trecho novo abriu mais abaixo.`, `${aviso}. A new section has opened below.`));
+  };
+  // O que a bancada montou, em texto, para o pacote: a configuração escrita ou a lista na ordem escolhida
+  const textoBancada = el => {
+    const cod = el.querySelector('pre code')?.textContent;
+    if (cod) return cod.slice(0, 2400);
+    const marcados = [...el.querySelectorAll('input:checked')].map(i => i.closest('label')?.querySelector('b, span')?.textContent.trim());
+    const itens = marcados.length ? marcados : [...el.querySelectorAll('li b')].map(b => b.textContent.trim());
+    return itens.filter(Boolean).map((x, i) => `${i + 1}. ${x}`).join('\n').slice(0, 2400);
+  };
+  const baixar = () => {
+    const url = URL.createObjectURL(new Blob([montarPacote(P, resp, avaliar(P, resp))], { type: 'text/markdown;charset=utf-8' }));
+    const a = h('a', { href: url, download: L('fabrica-completa.md', 'complete-factory.md') });
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    anunciar(L('Pacote baixado.', 'Package downloaded.'));
+  };
+  const botaoPacote = () => h('button', { class: 'btn', type: 'button', 'data-pacote': '', onclick: baixar }, L('Baixar o pacote da fábrica', 'Download the factory package'));
+
   const blocoPergunta = (q, n) => {
     const ret = h('div', { class: 'proj-retorno' });
     retornos[q.id] = ret;
@@ -56,13 +88,20 @@ export function telaProjeto(C, P, raiz) {
     if (q.resposta.tipo === 'escolha') {
       const grupo = h('div', { class: 'opcoes', role: 'radiogroup', 'aria-labelledby': idTit });
       const botoes = q.resposta.opcoes.map((o, k) => h('button', { class: `opcao proj-op-${k}`, type: 'button', role: 'radio', 'aria-checked': String(resp[q.id] === k), onclick: () => {
-        resp[q.id] = k; botoes.forEach((x, j) => x.setAttribute('aria-checked', String(j === k))); limpar(ret);
+        resp[q.id] = k; botoes.forEach((x, j) => x.setAttribute('aria-checked', String(j === k))); limpar(ret); guardar();
       } }, h('span', { class: 'opcao-letra', 'aria-hidden': 'true' }, 'ABCDE'[k]), rico(o.texto, 'span')));
       grupo.append(...botoes);
       corpo = grupo;
+    } else if (q.resposta.tipo === 'bancada') {
+      const nota = h('div', { class: 'proj-feita' });
+      const pintarNota = () => limpar(nota).append(resp[q.id]?.feito ? h('p', { class: 'small' }, icone('certo'), ' ', L('Resolvida e guardada no pacote. Pode refazer, se quiser.', 'Solved and saved in the package. You can redo it if you like.')) : '');
+      const jaFeita = !!resp[q.id]?.feito;
+      const b = criarBancada(q.bancada, { aoMeta: () => { resp[q.id] = { feito: true, texto: textoBancada(b.el) }; pintarNota(); limpar(ret); guardar(); } });
+      if (jaFeita) pintarNota();
+      corpo = h('div', { class: 'proj-bancada', role: 'group', 'aria-labelledby': idTit }, b.el, nota);
     } else {
       const inp = h('input', { id: `pn-${q.id}`, type: 'text', inputmode: 'decimal', autocomplete: 'off', class: 'campo-num', value: resp[q.id] ?? '' });
-      inp.addEventListener('input', () => { resp[q.id] = inp.value; limpar(ret); });
+      inp.addEventListener('input', () => { resp[q.id] = inp.value; limpar(ret); guardar(); });
       corpo = h('p', { class: 'campo' }, h('label', { for: inp.id }, t('suaResposta')), inp);
     }
     return h('div', { class: 'proj-pergunta', 'data-q': q.id },
@@ -72,10 +111,19 @@ export function telaProjeto(C, P, raiz) {
   };
 
   let n = 0;
-  const secoes = P.criterios.map(c => h('section', { class: 'cartao proj-criterio', 'aria-labelledby': `pc-${c.id}` },
-    h('h2', { id: `pc-${c.id}` }, tx(c.nome), h('span', { class: 'proj-peso' }, ` · ${c.pontos} ${L('pontos', 'points')}`)),
-    h('p', { class: 'small' }, tx(c.desc)),
-    P.perguntas.filter(q => q.criterio === c.id).map(q => blocoPergunta(q, ++n))));
+  const abertos = [];
+  const secoes = P.criterios.map((c, i) => {
+    const antes = P.perguntas.filter(q => P.criterios.findIndex(x => x.id === q.criterio) < i);
+    const conteudo = h('div', { class: 'proj-dentro' }, c.falha ? h('div', { class: 'proj-falha' }, fala('muralha', h('p', {}, h('b', {}, tx(c.falha.titulo), '. '), tx(c.falha.texto))), h('ul', { class: 'proj-fatos' }, c.falha.fatos.map(f => rico(f, 'li')))) : null,
+      P.perguntas.filter(q => q.criterio === c.id).map(q => blocoPergunta(q, ++n)));
+    const espera = h('p', { class: 'proj-espera' }, L('Este trecho abre quando as perguntas anteriores tiverem resposta.', 'This section opens once the earlier questions have an answer.'));
+    const trava = P.criterios.slice(0, i + 1).some(x => x.falha);
+    abertos.push(() => { const ok = !trava || antes.every(q => respondida(q, resp[q.id])); const mudou = conteudo.hidden && ok; conteudo.hidden = !ok; espera.hidden = ok; return mudou && c.falha ? tx(c.falha.titulo) : ''; });
+    return h('section', { class: 'cartao proj-criterio', 'aria-labelledby': `pc-${c.id}` },
+      h('h2', { id: `pc-${c.id}` }, tx(c.nome), h('span', { class: 'proj-peso' }, ` · ${c.pontos} ${L('pontos', 'points')}`)),
+      h('p', { class: 'small' }, tx(c.desc)), espera, conteudo);
+  });
+  abertos.forEach(f => f());
 
   const mostrarResultado = (av, anunciarJa) => {
     const linhas = P.criterios.map(c => h('tr', {}, h('th', { scope: 'row' }, tx(c.nome)), h('td', { class: 'num' }, `${av.porCrit[c.id]} / ${c.pontos}`)));
@@ -90,13 +138,14 @@ export function telaProjeto(C, P, raiz) {
       h('h2', { id: 'proj-nota-t', tabindex: '-1' }, titulo),
       av.aprovado ? null : h('p', {}, motivo),
       h('table', { class: 'tab-dados proj-rubrica' }, h('caption', {}, L('Rubrica', 'Rubric')), h('tbody', {}, linhas)),
-      av.aprovado ? h('div', { class: 'acoes esq' }, h('a', { class: 'btn primario', href: '#/certificado' }, L('Ver o certificado', 'See the certificate'))) : null));
+      av.aprovado ? h('div', { class: 'acoes esq' }, h('a', { class: 'btn primario', href: '#/certificado' }, L('Ver o certificado', 'See the certificate')), botaoPacote()) : null));
     for (const q of P.perguntas) {
       const ret = retornos[q.id];
       limpar(ret);
       if (!av.erradas.includes(q.id)) continue;
       let fb;
       if (q.resposta.tipo === 'escolha') fb = q.resposta.opcoes[resp[q.id]]?.fb || L('Escolha uma das opções.', 'Choose one of the options.');
+      else if (q.resposta.tipo === 'bancada') fb = L('A bancada ainda não foi resolvida. Siga as notas dela e confira de novo.', 'The bench has not been solved yet. Follow its notes and check again.');
       else {
         const c = resp[q.id] != null ? conferirNumero(resp[q.id], q.resposta) : { motivo: 'invalido' };
         fb = c.motivo === 'invalido' ? t('numeroInvalido') : (c.erro?.fb || L('Refaça a conta com os números do dossiê.', 'Redo the calculation with the dossier\'s numbers.'));
