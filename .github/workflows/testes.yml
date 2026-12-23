@@ -33,9 +33,13 @@ jobs:
         run: |
           node testes/regras.test.mjs
           node testes/esteira.test.mjs
-      - name: Contador comum da Code Fauna (cópia vazia para os testes locais)
-        # As páginas carregam /code-fauna/js/medicao.js, servido pelo hub em produção.
-        run: mkdir -p code-fauna/js && printf '// vazio nos testes\n' > code-fauna/js/medicao.js
+      - name: Arquivos comuns da Code Fauna (certificado de verdade, contador vazio)
+        # O jogo carrega /code-fauna/js/ do hub, que em produção está no mesmo endereço. O certificado e o QR code vêm
+        # do próprio hub, para testar o que as pessoas usam; o contador fica vazio, para o teste não contar visita.
+        run: |
+          mkdir -p code-fauna/js/vendor
+          for f in certificado.js vendor/qrcode.js; do curl -fsS --retry 3 -o "code-fauna/js/$f" "https://raw.githubusercontent.com/YUCAVALCANTE/code-fauna/main/js/$f"; done
+          printf '// vazio nos testes\n' > code-fauna/js/medicao.js
       - name: Instalar Playwright e axe-core e servir o site
         run: |
           npm install --no-save --no-audit --no-fund playwright@1.66.0 axe-core@4
