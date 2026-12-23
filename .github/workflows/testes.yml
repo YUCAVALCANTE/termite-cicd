@@ -25,6 +25,8 @@ jobs:
           python3 ferramentas/gerar_aulas.py --conferir
           python3 ferramentas/gerar_pagina.py --conferir
           python3 ementa/scripts/gerar.py --conferir
+      - name: Nenhum atalho (symlink) no repositório, porque ele derruba a publicação do site
+        run: '! git ls-files -s | grep "^120000"'
       - name: Sintaxe do JavaScript e dos JSON
         run: |
           for f in js/jogo/*.js ementa/js/*.js testes/*.mjs; do cp "$f" /tmp/x.mjs; node --check /tmp/x.mjs || { echo "erro em $f"; exit 1; }; done
