@@ -12,7 +12,8 @@ const parado = () => document.documentElement.classList.contains('sem-movimento'
 
 export const figura = (quem, classe = '') => h('img', { class: `bicho bicho-${quem} ${classe}`, src: ARTE(`${quem}.webp`), alt: '', decoding: 'async' });
 
-export function termiteAnimado({ tamanho = 'medio', chegar = false } = {}) {
+// pose: 'acerto' (corpo e caixote erguidos) ou 'erro' (examina o caixote tombado com a lanterna); vale para o tamanho mini
+export function termiteAnimado({ tamanho = 'medio', chegar = false, pose = null } = {}) {
   const el = h('div', { class: `termite-vivo termite-${tamanho}`, 'aria-hidden': 'true' });
   const api = {
     el, olhos: [],
@@ -27,7 +28,7 @@ export function termiteAnimado({ tamanho = 'medio', chegar = false } = {}) {
     falar() { api.reagir('feliz', 900); },
   };
   if (chegar) el.classList.add('m-chega');
-  if (tamanho === 'mini') { el.append(figura('termite')); return api; }
+  if (tamanho === 'mini') { el.append(figura(pose ? `termite-${pose}` : 'termite')); return api; }
   el.append(figura('termite')); // enquanto o SVG não chega (ou sem rede), a imagem já está no lugar
   buscar().then(d => {
     const svg = document.importNode(d, true);

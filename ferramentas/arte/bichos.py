@@ -32,7 +32,7 @@ def asa(k, id_, cor):
     """Asa membranosa do cupim alado: quatro iguais, mais compridas que o corpo, com a nervura grossa na borda da frente."""
     v = "".join(f'<path d="M{18 + i * 26} {-12 - i * 4.6:.0f} C{60 + i * 24} {-10 - i * 4} {90 + i * 20} {2 - i * 5} {104 + i * 20} {8 - i * 5}" stroke="#8a5a2c" stroke-width="1.6" fill="none" opacity=".6"/>' for i in range(6))
     return (f'<clipPath id="{k}-{id_}"><path d="{ASA}"/></clipPath><path d="{ASA}" fill="{cor}" opacity=".78"/><g clip-path="url(#{k}-{id_})">{v}<path d="M10 -14 C60 -52 130 -56 214 -46" stroke="#fffdf2" stroke-width="7" fill="none" opacity=".5"/></g>'
-            f'<path d="M0 0 C34 -34 104 -62 176 -58 C214 -56 236 -40 232 -24" stroke="#9a6430" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M6 -4 C60 -38 130 -44 226 -32" stroke="#9a6430" stroke-width="2.2" fill="none"/>')
+            f'<path d="{ASA}" fill="none" stroke="#9a6430" stroke-width="1.5" opacity=".75"/><path d="M0 0 C34 -34 104 -62 176 -58 C200 -57 220 -50 229 -39 C220 -47 200 -53 176 -54 C104 -58 36 -31 0 2Z" fill="#9a6430" stroke="#9a6430" stroke-width="1.2" stroke-linejoin="round"/><path d="M6 -4 C60 -38 130 -44 226 -32" stroke="#9a6430" stroke-width="2.2" fill="none"/>')
 
 def olho(x, y, r):
     """Olho composto escuro com anel claro e reflexo."""
@@ -40,19 +40,40 @@ def olho(x, y, r):
             f'<path d="M{x - r * .62:.1f} {y + r * .5:.1f} A{r * .8:.1f} {r * .86:.1f} 0 0 0 {x + r * .7:.1f} {y + r * .36:.1f}" stroke="#9a5a2c" stroke-width="{r * .2:.1f}" fill="none" stroke-linecap="round"/>'
             f'<g class="m-pupila"><ellipse cx="{x - r * .34:.1f}" cy="{y - r * .4:.1f}" rx="{r * .32:.1f}" ry="{r * .36:.1f}" fill="#fff"/><circle cx="{x + r * .36:.1f}" cy="{y + r * .1:.1f}" r="{r * .12:.1f}" fill="#fff" opacity=".8"/></g></g>')
 
-def alado(k="al", carga=True):
+# Três poses do Termite, para o acerto e o erro se distinguirem pela silhueta, mesmo parados e pequenos:
+#   normal  anda com o caixote à frente
+#   acerto  ergue o corpo e o caixote, asas abertas para cima, antenas para trás
+#   erro    abaixa a cabeça e examina com a lanterna o caixote tombado, asas recolhidas sobre as costas
+# corpo e cabeca = (giro, x, y) · asas = giro de cada uma, de trás para a frente · pernas = as três de trás e as duas da frente
+POSES = {
+    "normal": {"corpo": (0, 0, 0), "cabeca": (0, 0, 0), "asas": (-17, -9, 4, 14), "ant": (214, 7, 200, 8),
+               "tras": [[(2, -56), (24, -78), (30, -36), (18, -2)], [(26, -52), (60, -66), (78, -30), (92, -2)]], "frente": [[(-4, -56), (-20, -76), (-34, -36), (-52, -2)], [(18, -54), (40, -74), (52, -34), (46, -2)]],
+               "braco2": [(-28, -62), (-50, -52), (-78, -46), (-104, -44)], "braco": [(-26, -62), (-54, -72), (-86, -52), (-116, -40)]},
+    "acerto": {"corpo": (17, 0, -30), "cabeca": (4, 0, 0), "asas": (-62, -47, -33, -20), "ant": (244, 6, 228, 6),
+               "tras": [[(8, -82), (32, -92), (34, -44), (20, -2)], [(14, -76), (36, -54), (52, -30), (66, -2)]], "frente": [[(-2, -84), (-26, -88), (-34, -42), (-50, -2)], [(20, -76), (46, -86), (56, -40), (50, -2)]],
+               "braco2": [(-30, -98), (-92, -80), (-160, -104), (-192, -156)], "braco": [(-24, -92), (-82, -66), (-138, -94), (-156, -164)]},
+    "erro": {"corpo": (-5, 0, 2), "cabeca": (-12, 2, 5), "asas": (13, 17, 21, 25), "ant": (232, 5, 216, 5),
+             "tras": [[(2, -56), (24, -78), (30, -36), (18, -2)], [(14, -56), (36, -46), (54, -28), (70, -2)]], "frente": [[(0, -62), (-8, -76), (-14, -36), (-24, -2)], [(24, -62), (42, -74), (54, -34), (48, -2)]],
+             "braco2": [(-32, -54), (-60, -42), (-84, -24), (-104, -2)], "braco": [(-28, -54), (-52, -42), (-66, -22), (-80, -2)]},
+}
+
+def alado(k="al", carga=True, pose="normal"):
     """Cupim alado de Cornitermes cumulans (a aleluia da revoada), de perfil para a esquerda: corpo castanho-mel, olho composto escuro,
     antenas em contas, três pares de pernas e quatro asas iguais, mais compridas que o corpo. Capacete com lanterna."""
     C1, C2, PE = "#c97a34", "#a95d26", "#8f4e20"
+    q = POSES[pose]; a1, a2, a3, a4 = q["asas"]
     s = defs(k) + '<g class="m-corpo">' + sombra(k, 30, 4, 150, 11)
-    s += f'<g transform="translate(4 -98) rotate(-17)">{asa(k, "a1", "#e9cf9c")}</g><g transform="translate(22 -96) rotate(-9)">{asa(k, "a2", "#e9cf9c")}</g>'
-    s += cer(k, perna([(2, -56), (24, -78), (30, -36), (18, -2)], PE, 9) + perna([(26, -52), (60, -66), (78, -30), (92, -2)], PE, 9) + perna([(-28, -62), (-50, -52), (-78, -46), (-104, -44)], PE, 9))
+    tras = cer(k, perna(q["tras"][0], PE, 9) + perna(q["tras"][1], PE, 9) + perna(q["braco2"], PE, 15 if pose == "acerto" else 9))
+    if pose != "normal": s += tras
+    if pose != "normal": s += '<g transform="translate({1} {2}) rotate({0} 20 -60)">'.format(*q["corpo"])
+    s += f'<g transform="translate(4 -98) rotate({a1})">{asa(k, "a1", "#e9cf9c")}</g><g transform="translate(22 -96) rotate({a2})">{asa(k, "a2", "#e9cf9c")}</g>'
+    if pose == "normal": s += tras
     s += '<g class="m-cauda">' + cer(k, abdome("#bd7030", "", False)) + aneis("#6d3614", k) + '</g>'
     s += cer(k, f'<path d="M-2 -100 C16 -110 42 -104 46 -84 C48 -62 34 -44 14 -46 C0 -50 -8 -84 -2 -100Z" fill="{C2}"/>')
     s += cer(k, f'<path d="M-22 -102 C-8 -112 14 -108 18 -88 C22 -66 10 -48 -8 -50 C-22 -54 -30 -86 -22 -102Z" fill="{C1}"/>')
     s += cer(k, f'<path d="M-42 -100 C-30 -112 -8 -108 -4 -90 C-2 -72 -12 -56 -28 -58 C-42 -62 -48 -86 -42 -100Z" fill="{C2}"/>')
-    s += f'<g transform="translate(-4 -100) rotate(4)">{asa(k, "a3", "#fbeac2")}</g><g transform="translate(16 -94) rotate(14) scale(.94)">{asa(k, "a4", "#fbeac2")}</g>'
-    cab = cer(k, antena(-104, -96, 214, 13, 6.2, 7, "#a7662e", "tm-ant tm-ant2"))
+    s += f'<g transform="translate(-4 -100) rotate({a3})">{asa(k, "a3", "#fbeac2")}</g><g transform="translate(16 -94) rotate({a4}) scale(.94)">{asa(k, "a4", "#fbeac2")}</g>'
+    cab = cer(k, antena(-104, -96, q["ant"][0], 13, 6.2, q["ant"][1], "#a7662e", "tm-ant tm-ant2"))
     cab += cer(k, '<path d="M-112 -66 C-126 -66 -138 -58 -140 -48 C-130 -46 -122 -48 -116 -52 L-104 -58Z" fill="#7c3c16"/>')
     cab += '<path d="M-140 -48 C-134 -52 -128 -53 -122 -54 L-126 -48 L-130 -51 L-134 -46Z" fill="#2b1409"/>'
     cab += cer(k, f'<path d="M-36 -92 C-34 -120 -58 -134 -82 -130 C-108 -126 -122 -106 -120 -84 C-118 -62 -100 -50 -78 -50 C-54 -50 -38 -66 -36 -92Z" fill="#d58a40"/><path d="M-118 -80 C-124 -76 -124 -66 -114 -60 C-106 -56 -98 -58 -97 -64 C-100 -72 -108 -78 -118 -80Z" fill="#b46a2c"/>')
@@ -61,11 +82,23 @@ def alado(k="al", carga=True):
     cab += met(k, f'<path d="M-122 -108 C-120 -148 -92 -162 -68 -158 C-42 -154 -28 -134 -28 -106 C-56 -114 -92 -116 -122 -108Z" fill="{AMAR}"/><path d="M-88 -160 C-80 -164 -66 -164 -58 -158 C-52 -146 -50 -130 -50 -111 L-66 -113 C-68 -132 -76 -150 -88 -160Z" fill="{tom(AMAR, .84)}"/><path d="M-132 -100 C-104 -114 -58 -116 -22 -102 C-20 -98 -22 -95 -26 -96 C-60 -108 -98 -106 -128 -94 C-134 -94 -135 -98 -132 -100Z" fill="{tom(AMAR, .7)}"/>')
     cab += '<path d="M-114 -122 C-110 -138 -100 -148 -90 -152" stroke="#fff3c4" stroke-width="4" fill="none" stroke-linecap="round" opacity=".85"/>'
     cab += f'<circle cx="-118" cy="-124" r="26" fill="#ffe9a0" opacity=".5" filter="url(#{k}-brilho)" class="st-pisca"/>' + met(k, f'<circle cx="-112" cy="-124" r="13" fill="{ACO}"/>') + '<ellipse cx="-117" cy="-125" rx="9" ry="10" fill="#fff6cf"/><ellipse cx="-119" cy="-128" rx="3.4" ry="4" fill="#fff"/>'
-    cab += cer(k, antena(-101, -90, 200, 14, 6.8, 8, "#d08a44", "tm-ant"))
+    cab += cer(k, antena(-101, -90, q["ant"][2], 14, 6.8, q["ant"][3], "#d08a44", "tm-ant"))
+    if pose != "normal": cab = '<g transform="translate({1} {2}) rotate({0} -30 -84)">'.format(*q["cabeca"]) + cab + '</g>'
     s += f'<g class="m-cabeca">{cab}</g>'
-    s += cer(k, perna([(-4, -56), (-20, -76), (-34, -36), (-52, -2)], C2, 11) + perna([(18, -54), (40, -74), (52, -34), (46, -2)], C2, 11))
+    if pose != "normal": s += '</g>'
+    s += cer(k, perna(q["frente"][0], C2, 11) + perna(q["frente"][1], C2, 11))
     if carga:
-        s += f'<g class="m-braco"><g transform="translate(-140 -8)">{met(k, engradado(-21, -21, 0, 42))}</g>' + cer(k, perna([(-26, -62), (-54, -72), (-86, -52), (-116, -40)], C2, 11)) + '</g>'
+        cx = {"normal": '<g transform="translate(-140 -8)">', "acerto": '<g transform="translate(-176 -164)">', "erro": '<g transform="translate(-204 -14) rotate(-30)">'}[pose] + met(k, engradado(-21, -21, 0, 42))
+        if pose == "erro":   # o defeito que ele procura: a face da frente rachada, com um pedaço solto no chão
+            z = [P(-6, 21, 34), P(-12, 21, 24), P(-1, 21, 17), P(-9, 21, 9), P(-4, 21, 0)]; w = [P(9, 21, 34), P(0, 21, 25), P(11, 21, 16), P(1, 21, 9), P(4, 21, 0)]
+            cx += '<path d="M' + "L".join(f"{a:.1f} {b:.1f}" for a, b in z + w[::-1]) + 'Z" fill="#1d0b06"/><path d="M{:.1f} {:.1f}L{:.1f} {:.1f}L{:.1f} {:.1f}" stroke="#1d0b06" stroke-width="3.4" fill="none"/>'.format(*P(-12, 21, 24), *P(-17, 21, 20), *P(-21, 21, 24))
+        cx += '</g>'
+        luz = ""
+        if pose == "erro":
+            luz = sombra(k, -202, 5, 42, 7, .6) + f'<radialGradient id="{k}-luz" gradientUnits="userSpaceOnUse" cx="-126" cy="-84" r="132"><stop offset="0" stop-color="#fff0b8" stop-opacity=".75"/><stop offset=".55" stop-color="#ffe9a0" stop-opacity=".32"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></radialGradient>'
+            luz += f'<path d="M-124 -92 L-262 -70 L-240 6 L-172 8 L-120 -78Z" fill="url(#{k}-luz)" filter="url(#{k}-sombra)"/>'
+            cx += met(k, '<path d="M-166 5 l12 -15 l19 5 l-6 13Z" fill="#e0a052"/><path d="M-166 5 l25 3 l6 -13 l2 4 l-6 13 l-27 -3Z" fill="#7a4a1c"/>')
+        s += f'<g class="m-braco">{luz}{cx}' + cer(k, perna(q["braco"], C2, 17 if pose == "acerto" else 11)) + '</g>'
     return s + '</g>'
 
 def soldado(k="so"):
@@ -97,9 +130,9 @@ def larva(k="la"):
     cabeça escura e achatada com mandíbulas, três pares de pernas curtas e o protórax aceso em verde."""
     s = defs(k) + '<g class="m-corpo">' + sombra(k, 20, 2, 130, 10)
     s += barro(k, '<path d="M-110 4 C-104 -40 -70 -66 -20 -72 C10 -110 80 -120 118 -80 C142 -52 146 -20 144 4Z" fill="#a84c26"/>')
-    s += '<ellipse cx="54" cy="-62" rx="42" ry="30" fill="#1d0e08"/>' + barro(k, '<path d="M10 -62 C10 -104 98 -104 98 -62 C98 -58 92 -58 91 -62 C88 -92 20 -92 17 -62 C16 -58 10 -58 10 -62Z" fill="#b85a2c"/>')
+    s += barro(k, '<ellipse cx="54" cy="-60" rx="52" ry="31" fill="#c4622f"/><ellipse cx="54" cy="-58" rx="45" ry="25" fill="#1d0e08"/>')
     # segmentos do corpo num arco: do túnel para cima e para a esquerda
-    pts = [(58, -58), (56, -78), (49, -98), (38, -117), (23, -134), (5, -147), (-15, -155)]
+    pts = [(56, -34), (58, -58), (56, -78), (49, -98), (38, -117), (23, -134), (5, -147), (-15, -155)]
     seg = ""
     for i, (x, y) in enumerate(pts):
         nx, ny = pts[i + 1] if i < len(pts) - 1 else (-38, -160)
@@ -108,13 +141,15 @@ def larva(k="la"):
     s += '<g class="m-cabeca">' + cer(k, seg)
     for i, (x, y) in enumerate(pts[1:], 1):
         s += f'<path d="M{x - 6} {y + 20} l-3 5" stroke="#c98a50" stroke-width="1.4" stroke-linecap="round"/>'
-    s += f'<ellipse cx="-42" cy="-161" rx="58" ry="50" fill="{VERDE}" opacity=".55" filter="url(#{k}-brilho)" class="st-pisca"/>'
+    s += f'<radialGradient id="{k}-halo"><stop offset="0" stop-color="{VERDE}" stop-opacity=".62"/><stop offset=".45" stop-color="{VERDE}" stop-opacity=".3"/><stop offset="1" stop-color="{VERDE}" stop-opacity="0"/></radialGradient><ellipse cx="-42" cy="-158" rx="96" ry="66" fill="url(#{k}-halo)" class="st-pisca"/>'
     s += cer(k, perna([(-30, -146), (-36, -134), (-42, -128), (-46, -120)], "#7a3e1a", 7) + perna([(-10, -138), (-14, -126), (-20, -120), (-24, -112)], "#7a3e1a", 7) + perna([(-50, -148), (-56, -136), (-62, -132), (-66, -124)], "#7a3e1a", 7))
     s += cer(k, f'<g transform="translate(-42 -161) rotate(188)"><rect x="-20" y="-24" width="42" height="48" rx="15" fill="{VERDE}"/></g>') + '<ellipse cx="-44" cy="-172" rx="13" ry="7" fill="#f6ffd8" opacity=".9"/>'
     s += cer(k, '<path d="M-62 -182 C-78 -186 -96 -178 -102 -164 C-104 -152 -92 -142 -76 -142 C-66 -142 -58 -148 -58 -160Z" fill="#8a4a22"/>')
     s += cer(k, '<path d="M-98 -170 C-110 -172 -118 -164 -118 -156 C-112 -158 -106 -158 -100 -156Z M-98 -156 C-108 -154 -114 -148 -112 -140 C-106 -144 -100 -146 -94 -146Z" fill="#23100a"/>')
     s += '<path d="M-90 -176 q-8 -10 -18 -12 M-84 -179 q-4 -10 -12 -16" stroke="#8a4a20" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="-85" cy="-166" r="6.4" fill="#f6e2b8"/><circle cx="-86" cy="-166" r="4.4" fill="#120704"/><circle cx="-87.6" cy="-167.8" r="1.6" fill="#fff"/>'
-    return s + '</g></g>'
+    # o corpo escurece ao entrar no túnel, e a borda da frente do buraco passa por cima dele
+    s += f'</g><linearGradient id="{k}-fundo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d0e08" stop-opacity="0"/><stop offset=".62" stop-color="#1d0e08" stop-opacity=".96"/></linearGradient><path d="M28 -66H86V-20H28Z" fill="url(#{k}-fundo)"/>'
+    return s + barro(k, '<path d="M3 -58 C10 -26 98 -26 105 -58 C122 -46 118 -10 54 -6 C-10 -10 -14 -46 3 -58Z" fill="#b4532a"/>') + '</g>'
 
 def picapau(k="pp"):
     """Pica-pau-do-campo (Colaptes campestris) de perfil para a esquerda, sobre o cupinzeiro: coroa e garganta pretas, face, pescoço e peito
