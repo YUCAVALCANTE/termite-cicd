@@ -47,7 +47,7 @@ function classificar(def, ctx) {
       fb.textContent = '';
       if (!v) { vazias++; return; }
       if (v === it.certa) { certas++; fs.classList.add('certo'); }
-      else { fs.classList.add('errado'); fb.textContent = tx(it.fb) || L('Releia o que cada categoria quer dizer no caderno.', 'Reread what each category means in the notebook.'); }
+      else { fs.classList.add('errado'); limpar(fb).append(rico(it.fb || L('Releia o que cada categoria quer dizer no caderno.', 'Reread what each category means in the notebook.'), 'span')); }
     });
     const total = linhas.length;
     if (certas === total) {
@@ -148,7 +148,7 @@ function matriz(def, ctx) {
       ...r.falta.map(x => h('li', { class: 'falta' }, icone('alerta'), L(`Tarefa quebrada: ${nomePapel[x.papel]} precisa de “${nomeAcao[x.acao]}”.`, `Broken task: ${nomePapel[x.papel]} needs “${nomeAcao[x.acao]}”.`))),
       ...(def.mostrarSobra === false ? [] : r.sobra.map(x => h('li', { class: 'sobra' }, icone('alerta'), L(`Acesso sobrando: ${nomePapel[x.papel]} pode “${nomeAcao[x.acao]}” sem precisar.`, `Extra access: ${nomePapel[x.papel]} can “${nomeAcao[x.acao]}” without needing to.`)))),
     ];
-    limpar(ret).append(h('p', {}, L(`${r.falta.length} tarefa(s) quebrada(s) e ${r.sobra.length} acesso(s) sobrando.`, `${r.falta.length} broken task(s) and ${r.sobra.length} extra access(es).`)), h('ul', { class: 'lista-alertas' }, itens));
+    limpar(ret).append(h('p', {}, L(`Tarefas quebradas: ${r.falta.length}. Acessos sobrando: ${r.sobra.length}.`, `Broken tasks: ${r.falta.length}. Extra permissions: ${r.sobra.length}.`)), h('ul', { class: 'lista-alertas' }, itens));
     ctx.aoErro?.(`matriz:falta${r.falta.length}:sobra${r.sobra.length}`);
   });
   const tarefas = def.tarefas ? h('ul', { class: 'mx-tarefas' }, def.tarefas.map(tf => h('li', {}, h('b', {}, nomePapel[tf.papel]), ': ', rico(tf.texto, 'span')))) : null;
@@ -197,7 +197,7 @@ function marcar(def, ctx) {
     limpar(ret).append(h('p', {},
       r.faltou.length ? L(`Ainda falta marcar ${r.faltou.length}.`, `${r.faltou.length} still to flag.`) : '',
       r.faltou.length && r.sobrou.length ? ' ' : '',
-      r.sobrou.length ? L(`${r.sobrou.length} marcada(s) sem motivo (em vermelho).`, `${r.sobrou.length} flagged without reason (in red).`) : ''),
+      r.sobrou.length ? L(`Marcadas sem motivo, em vermelho: ${r.sobrou.length}.`, `Ticked without reason, in red: ${r.sobrou.length}.`) : ''),
     explic.length ? h('ul', { class: 'lista-alertas' }, explic) : null);
     ctx.aoErro?.(`marcar:falta${r.faltou.length}:sobra${r.sobrou.length}`);
   });
@@ -229,8 +229,8 @@ function controles(def, ctx) {
       return;
     }
     const partes = [];
-    if (r.passam.length) partes.push(L(`${r.passam.length} problema(s) ainda passa(m).`, `${r.passam.length} problem(s) still get through.`));
-    if (r.quebram.length) partes.push(L(`${r.quebram.length} tarefa(s) legítima(s) quebrou(aram): trava exagerada também é falha.`, `${r.quebram.length} legitimate task(s) broke: an over-the-top gate is a failure too.`));
+    if (r.passam.length) partes.push(L(`Problemas que ainda passam: ${r.passam.length}.`, `Problems still getting through: ${r.passam.length}.`));
+    if (r.quebram.length) partes.push(L(`Trabalho do dia a dia que quebrou: ${r.quebram.length}. Trava exagerada também é falha.`, `Everyday work that broke: ${r.quebram.length}. An over-the-top lock is a failure too.`));
     if (r.excesso) partes.push(L(`Use no máximo ${def.maximo} medidas: cada uma custa manutenção.`, `Use at most ${def.maximo} measures: each one costs upkeep.`));
     limpar(ret).append(h('p', {}, partes.join(' ')));
     ctx.aoErro?.(`controles:passam${r.passam.length}:quebram${r.quebram.length}${r.excesso ? ':excesso' : ''}`);

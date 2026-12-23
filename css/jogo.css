@@ -170,11 +170,18 @@ summary::-webkit-details-marker { display: none; }
 .pagina-mundo { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 8px 38px; padding-bottom: 50px; }
 .pagina-mundo > .voltar, .mundo-vizinhos { grid-column: 1 / -1; justify-self: start; }
 .mundo-cena { position: relative; align-self: start; }
+@media (min-width: 1000px) {
+  .pagina-mundo { max-width: 1320px; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 8px 54px; min-height: calc(100vh - 66px); grid-template-rows: auto 1fr auto; }
+  .mundo-texto { align-self: center; }
+}
 .mundo-cena > img { width: 100%; }
 .mundo-cena .penumbra { filter: brightness(.82); }
 .mundo-guia { position: absolute; left: 13%; bottom: 17%; width: 28%; }
 .mundo-texto h1 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: .15em; }
-.mundo-vizinhos { display: flex; justify-content: space-between; gap: 12px; width: 100%; margin-top: 22px; }
+/* os túneis vizinhos ligados pelo mesmo trilho */
+.mundo-vizinhos { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 64px; margin-top: 22px; }
+.mundo-vizinhos::before { content: ""; position: absolute; z-index: -1; left: -50vw; right: -50vw; top: 50%; height: 26px; margin-top: -13px; background: linear-gradient(#a9b9bd, #6f8287) 0 5px / 100% 3px no-repeat, linear-gradient(#a9b9bd, #6f8287) 0 18px / 100% 3px no-repeat, repeating-linear-gradient(90deg, #6b3f22 0 9px, transparent 9px 26px); }
+.mundo-vizinhos .btn { background-color: #2f3e43; }
 .etiquetas { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 14px; }
 /* etiqueta de carga: papel grosso com furo e ilhós */
 .etiqueta { position: relative; display: grid; grid-template-columns: 46px 1fr; gap: 12px; align-items: center; min-height: 68px; padding: 11px 18px 11px 30px; text-decoration: none; color: var(--grafite); background: radial-gradient(circle at 17px 50%, #1d0b06 0 4px, #b98a4a 4.6px 8px, transparent 8.6px), linear-gradient(100deg, #f8e8c9, #ecd3a6); clip-path: polygon(16px 0, 100% 0, 100% 100%, 16px 100%, 0 74%, 0 26%); }
@@ -602,3 +609,5 @@ dialog hr { border: 0; border-top: 1.5px solid rgba(255, 255, 255, .2); margin: 
 .proj-espera { font-style: italic; margin: 18px 0 4px; }
 
 @media (max-width: 760px) { .mx-cel input { width: 44px; height: 44px; } }
+.pagina-mundo { position: relative; isolation: isolate; }
+main:has(> .pagina-mundo) { overflow-x: clip; }

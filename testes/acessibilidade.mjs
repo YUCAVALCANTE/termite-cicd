@@ -28,8 +28,8 @@ let problemas = 0, telas = 0;
 async function auditar(p, modo, nome, h1 = true) {
   await p.waitForTimeout(120);
   if (!(await p.evaluate(() => !!window.axe))) await p.addScriptTag({ content: AXE });
-  // o rodapé fixo cobre pedaços de campos que a pessoa alcança rolando; para medir alvos, ele entra no fluxo da página
-  await p.evaluate(() => { const r = document.querySelector('.foco-rodape'); if (r) r.style.position = 'static'; });
+  // o topo e o rodapé fixos cobrem pedaços de campos que a pessoa alcança rolando; para medir alvos, eles entram no fluxo da página
+  await p.evaluate(() => { document.querySelectorAll('.foco-topo, .foco-barra, .foco-rodape').forEach(r => { r.style.position = 'static'; }); });
   const v = await p.evaluate(async tags => (await axe.run(document, { runOnly: { type: 'tag', values: tags }, resultTypes: ['violations'] })).violations.map(x => `${x.impact} ${x.id}: ${x.nodes.slice(0, 3).map(n => n.target.join(' ')).join(', ')}`), TAGS);
   const minimo = modo === 'computador' ? 24 : 44;
   const extra = await p.evaluate(([minimo, h1]) => {

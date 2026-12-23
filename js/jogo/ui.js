@@ -4,15 +4,21 @@ import { termiteAnimado, figura } from './mascote.js';
 import { icone } from './icones.js';
 import { som } from './som.js';
 
+// Texto com `código` vira <code>; nos atributos (rótulos de leitor de tela) os acentos graves saem.
+const comCodigo = txt => String(txt).split(/(`[^`]+`)/).filter(Boolean).map(p => {
+  if (!/^`[^`]+`$/.test(p)) return document.createTextNode(p);
+  const c = document.createElement('code'); c.textContent = p.slice(1, -1); return c;
+});
+
 export function h(tag, attrs = {}, ...filhos) {
   const el = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs || {})) {
     if (v == null || v === false) continue;
     if (k.startsWith('on') && typeof v === 'function') el.addEventListener(k.slice(2), v);
     else if (k === 'class') el.className = v;
-    else el.setAttribute(k, v === true ? '' : v);
+    else el.setAttribute(k, v === true ? '' : k === 'aria-label' ? String(v).replace(/`/g, '') : v);
   }
-  for (const f of filhos.flat(Infinity)) if (f != null && f !== false) el.append(f instanceof Node ? f : document.createTextNode(String(f)));
+  for (const f of filhos.flat(Infinity)) if (f != null && f !== false) el.append(...(f instanceof Node ? [f] : comCodigo(f)));
   return el;
 }
 
@@ -61,7 +67,7 @@ export function rico(o, tag = 'p', attrs = {}) {
   const el = h(tag, attrs);
   String(tx(o)).split(/(\*\*[^*]+\*\*)/).forEach(p => {
     if (/^\*\*[^*]+\*\*$/.test(p)) el.append(h('strong', {}, p.slice(2, -2)));
-    else if (p) el.append(p);
+    else if (p) el.append(...comCodigo(p));
   });
   return el;
 }
