@@ -22,7 +22,9 @@ html.sem-movimento *, html.sem-movimento *::before, html.sem-movimento *::after 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { scroll-padding: 84px 0 120px; -webkit-text-size-adjust: 100%; }
-body { margin: 0; color: var(--tinta); font: 400 1.0625rem/1.55 var(--fonte); background: var(--barro); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+html { background: var(--barro); }
+body { margin: 0; color: var(--tinta); font: 400 1.0625rem/1.55 var(--fonte); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -3; background: linear-gradient(rgba(43, 20, 12, .84), rgba(43, 20, 12, .9)), url(../img/sala/parede.webp) center / cover; }
 img, svg { display: block; max-width: 100%; }
 img { height: auto; }
 a { color: var(--amar-txt); text-underline-offset: .2em; }
@@ -86,7 +88,7 @@ h1:focus, h2[tabindex="-1"]:focus { outline: none; }
 .voltar { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 16px 0 8px; font-weight: 700; text-decoration: none; }
 
 /* ---------- início: céu do Cerrado, voo do Termite e a chaminé ---------- */
-.ceu { background: radial-gradient(circle at 12% 30%, #fff3d6 0 1.2px, transparent 2px) 0 0 / 210px 170px, radial-gradient(circle at 70% 62%, rgba(255, 243, 214, .8) 0 1px, transparent 1.8px) 0 0 / 150px 190px, radial-gradient(circle at 40% 80%, rgba(255, 243, 214, .6) 0 1.6px, transparent 2.4px) 0 0 / 330px 260px, #141a33; }
+.ceu { background: #141a33; }
 .ceu-int { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 24px; align-items: center; padding-top: 40px; padding-bottom: 6px; }
 .painel-jornada h1 { font-size: clamp(1.9rem, 4.6vw, 3.4rem); margin-bottom: .22em; }
 .painel-jornada h1 span { color: var(--amar-txt); }
@@ -99,11 +101,13 @@ h1:focus, h2[tabindex="-1"]:focus { outline: none; }
 .barra-nivel-int { display: block; height: 100%; width: 0; border-radius: 4px; background: var(--verde); transition: width .8s ease; }
 .placar { margin: 8px 0 0; font: 500 .95rem var(--mono); color: #e9dcc8; }
 .sequencia { white-space: nowrap; color: var(--amar-txt); }
-.ceu-voo { position: relative; min-height: 270px; }
+.ceu-voo { position: relative; min-height: 370px; margin-top: -40px; background: url(../img/andaime.webp) center top / 520px auto no-repeat; }
 
 .planta { position: relative; max-width: 1200px; margin: 0 auto; }
 .planta::before { content: ""; position: absolute; inset: 0 -50vw; z-index: -1; background: linear-gradient(#141a33, #3b2f55 45%, #a8523f 85%, #7d3a20 89%); }
-.planta-fundo { width: 100%; }
+/* as bordas do desenho se dissolvem no céu e no chão que seguem até o fim da tela */
+.planta::after { content: ""; position: absolute; left: -50vw; right: -50vw; bottom: 0; height: 10%; z-index: -1; background: url(../img/sala/chao.webp) center top / 1600px 100% repeat-x; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
+.planta-fundo { width: 100%; -webkit-mask: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(#000 96.5%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent) intersect, linear-gradient(#000 96.5%, transparent); }
 .inicio { overflow: hidden; position: relative; z-index: 0; }
 .camaras { list-style: none; margin: 0; padding: 0; }
 .camara { position: absolute; width: 19.5%; transform: translate(-50%, -50%); }
@@ -123,7 +127,7 @@ h1:focus, h2[tabindex="-1"]:focus { outline: none; }
 .lampadas i.on { background: var(--verde); box-shadow: 0 0 8px var(--verde); }
 .camara.atual .lampadas i { box-shadow: inset 0 0 0 1.5px #2b1a13; background: #6b4a12; }
 .camara.atual .lampadas i.on { background: #3f7a10; }
-.placa-ato { position: absolute; transform: translate(-50%, -50%); margin: 0; font: 600 .95rem/1.25 var(--mono); color: var(--papel); text-align: center; width: max-content; max-width: 92%; background: rgba(29, 11, 6, .72); padding: 4px 12px; border-radius: 4px; }
+.placa-ato { position: absolute; transform: translate(-50%, -50%); margin: 0; font: 600 .95rem/1.25 var(--mono); color: var(--papel); text-align: center; text-wrap: balance; width: max-content; max-width: 78%; z-index: 2; background: #1d0f09; box-shadow: inset 0 0 0 1.5px rgba(243, 223, 189, .3); padding: 4px 12px; border-radius: 4px; }
 .placa-ato span { color: var(--amar-txt); }
 
 /* pátio: o chão de barro onde ficam a revisão, as conquistas e o rodapé */
@@ -165,10 +169,10 @@ summary::-webkit-details-marker { display: none; }
 /* ---------- dentro de um mundo ---------- */
 .pagina-mundo { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 8px 38px; padding-bottom: 50px; }
 .pagina-mundo > .voltar, .mundo-vizinhos { grid-column: 1 / -1; justify-self: start; }
-.mundo-cena { position: relative; align-self: start; padding-bottom: 60px; }
+.mundo-cena { position: relative; align-self: start; }
 .mundo-cena > img { width: 100%; }
 .mundo-cena .penumbra { filter: brightness(.82); }
-.mundo-guia { position: absolute; right: 2%; bottom: 0; width: 38%; }
+.mundo-guia { position: absolute; left: 13%; bottom: 17%; width: 28%; }
 .mundo-texto h1 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: .15em; }
 .mundo-vizinhos { display: flex; justify-content: space-between; gap: 12px; width: 100%; margin-top: 22px; }
 .etiquetas { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 14px; }
@@ -186,10 +190,9 @@ a.etiqueta:hover { background: radial-gradient(circle at 17px 50%, #1d0b06 0 4px
 
 /* ---------- tela focada: a câmara onde a missão acontece ---------- */
 body.em-foco #topo { display: none; }
-body.em-foco { background: #2b120a; }
 body.em-foco::before { content: ""; position: fixed; inset: 0; z-index: -2; background: url(../img/sala/parede.webp) center top / cover; }
 /* piso: a quina da parede com o chão, atrás da esteira */
-body.em-foco::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: 190px; z-index: -1; background: linear-gradient(#3b170b, #6b3017 8%, #3e1a0d 70%); clip-path: polygon(0 34%, 50% 0, 100% 34%, 100% 100%, 0 100%); }
+body.em-foco::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: 330px; z-index: -2; background: linear-gradient(#3b170b, #6b3017 8%, #3e1a0d 70%); clip-path: polygon(0 32%, 50% 0, 100% 32%, 100% 100%, 0 100%); }
 .foco-topo { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 12px; padding: 8px max(16px, calc((100vw - var(--larg)) / 2)); background: var(--gasta) 0 0 / 300px, linear-gradient(#43555b, #2a383d); }
 .foco-fechar { display: grid; place-items: center; width: 46px; height: 46px; flex: none; border-radius: 6px; color: #fff3df; background: rgba(10, 16, 18, .5); font-size: 1.35rem; }
 .foco-fechar:hover { background: #8f2f18; color: #fff; }
@@ -197,14 +200,14 @@ body.em-foco::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0
 .foco-trilha b { font: 400 1.05rem var(--titulo); }
 .foco-contador { margin: 0; font: 600 .95rem var(--mono); color: #fff3df; white-space: nowrap; }
 /* progresso: o caixote anda no trilho do alto */
-.foco-barra { position: sticky; top: 62px; z-index: 29; height: 26px; background: repeating-linear-gradient(90deg, #5a3320 0 7px, transparent 7px 20px) 0 11px / 100% 11px no-repeat, linear-gradient(#d3dcdc, #d3dcdc) 0 13px / 100% 2px no-repeat, linear-gradient(#d3dcdc, #d3dcdc) 0 19px / 100% 2px no-repeat, #1d0f09; box-shadow: 0 4px 10px rgba(10, 4, 2, .5); }
+.foco-barra { position: sticky; top: 62px; z-index: 29; height: 46px; background: repeating-linear-gradient(90deg, #5a3320 0 7px, transparent 7px 20px) 0 30px / 100% 12px no-repeat, linear-gradient(#d3dcdc, #d3dcdc) 0 32px / 100% 2px no-repeat, linear-gradient(#d3dcdc, #d3dcdc) 0 39px / 100% 2px no-repeat, #1d0f09; box-shadow: 0 4px 10px rgba(10, 4, 2, .5); }
 .foco-barra-int { position: relative; height: 100%; width: 0; min-width: 34px; transition: width .6s cubic-bezier(.4, 0, .2, 1); background: linear-gradient(var(--verde), var(--verde)) 0 100% / 100% 3px no-repeat; }
-.foco-barra-int::after { content: ""; position: absolute; right: 0; top: -9px; width: 34px; height: 34px; background: url(../img/caixote.webp) center / contain no-repeat; }
+.foco-barra-int::after { content: ""; position: absolute; right: 0; top: 10px; width: 34px; height: 34px; background: url(../img/caixote.webp) center / contain no-repeat; }
 .foco-conteudo { position: relative; max-width: 1360px; margin: 0 auto; padding: 26px 22px 150px; min-height: calc(100vh - 88px); min-height: calc(100dvh - 88px); }
 .foco-corpo { max-width: 760px; margin: 0 auto; }
 .piso-maquina, .piso-pilha { position: fixed; bottom: 92px; z-index: -1; pointer-events: none; }
 .piso-maquina { left: max(6px, calc(50vw - 680px)); width: 270px; }
-.piso-pilha { right: max(20px, calc(50vw - 640px)); width: 210px; display: flex; flex-wrap: wrap-reverse; justify-content: center; }
+.piso-pilha { bottom: 116px; right: max(20px, calc(50vw - 640px)); width: 210px; display: flex; flex-wrap: wrap-reverse; justify-content: center; }
 .caixote { width: 70px; height: 70px; margin: 0 -4px -22px; background: url(../img/caixote.webp) center / contain no-repeat; }
 /* rodapé: a esteira de borracha; o botão principal fica em cima dela */
 .foco-rodape { position: fixed; left: 0; right: 0; bottom: 0; z-index: 28; padding: 12px 22px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(#9fb0b4, #56696f 5px, #28363b 8px, transparent 8px), repeating-linear-gradient(90deg, #17100c 0 3px, #33261f 3px 30px); box-shadow: 0 -6px 16px rgba(10, 4, 2, .5); }
@@ -223,6 +226,7 @@ body.em-foco::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0
 .fala-bicho .bicho { width: 100%; }
 .bicho { transform-origin: 50% 100%; animation: respira 4s ease-in-out infinite; }
 .fala-muralha .bicho, .fala-termite .bicho, .fala-lume .bicho, .fala-batuque .bicho { scale: -1 1; }
+.fala-lume .bicho { -webkit-mask-image: linear-gradient(#000 90%, transparent); mask-image: linear-gradient(#000 90%, transparent); }
 .fala-batuque .bicho { width: 78%; margin-left: 14%; }
 @keyframes respira { 0%, 100% { transform: none; } 50% { transform: scale(1.012, 1.03); } }
 /* papel de pedido, com picote em cima e linhas de carbono */
@@ -252,13 +256,13 @@ body.em-foco::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0
 .pergunta-final { font-weight: 600; font-size: 1.12rem; margin-top: 18px; color: #fff0d8; text-shadow: 0 1px 4px rgba(20, 6, 2, .7); }
 
 /* retorno: carimbo da fábrica, com o Termite ao lado */
-.retorno { margin: 16px 0; padding: 15px 18px; border-radius: 7px; background: #1f110b; box-shadow: inset 0 0 0 2px var(--amar); }
+.retorno { margin: 16px 0; padding: 16px 34px 15px 18px; border-radius: 7px; color: #fff6e6; background: var(--rebite) right 10px top 9px / 10px 10px no-repeat, var(--rebite) right 10px bottom 9px / 10px 10px no-repeat, var(--gasta) 0 0 / 340px, linear-gradient(#6d4c0d, #55390a); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .24), 0 5px 0 #18100a, 0 9px 12px rgba(10, 4, 2, .45); }
 .retorno p:last-child { margin-bottom: 0; }
 .retorno-titulo { display: flex; align-items: center; gap: 9px; font: 400 1.3rem var(--titulo); margin-bottom: .3em; color: var(--amar-txt); }
-.retorno-ok { background: #1b2a0e; box-shadow: inset 0 0 0 2px var(--verde); }
-.retorno-ok .retorno-titulo { color: var(--verde); }
-.retorno-nao { background: #3b1409; box-shadow: inset 0 0 0 2px #ffab8c; }
-.retorno-nao .retorno-titulo { color: var(--erro); }
+.retorno-ok { background: var(--rebite) right 10px top 9px / 10px 10px no-repeat, var(--rebite) right 10px bottom 9px / 10px 10px no-repeat, var(--gasta) 0 0 / 340px, linear-gradient(#3f6d25, #2f531c); }
+.retorno-ok .retorno-titulo { color: #d6ff93; }
+.retorno-nao { background: var(--rebite) right 10px top 9px / 10px 10px no-repeat, var(--rebite) right 10px bottom 9px / 10px 10px no-repeat, var(--gasta) 0 0 / 340px, linear-gradient(#7f2d17, #632010); }
+.retorno-nao .retorno-titulo { color: #ffd0bd; }
 .retorno-com-ave { display: grid; grid-template-columns: 108px 1fr; gap: 16px; align-items: center; }
 .ok { color: var(--verde); font-weight: 700; }
 .erro { color: var(--erro); font-weight: 700; }
@@ -286,9 +290,8 @@ body.em-foco::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0
 .termo-ex dt { font: 600 .92rem var(--mono); color: #7a3413; }
 .termo-ex dd { margin: 2px 0 0; }
 .passos-exemplo { display: grid; gap: 12px; padding: 0; list-style: none; counter-reset: p; }
-.passos-exemplo li { counter-increment: p; display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: center; background: rgba(29, 11, 6, .66); padding: 11px 16px 11px 11px; border-radius: 6px; }
-.passos-exemplo li::before { content: counter(p); grid-row: span 9; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 5px; background: var(--amar); color: var(--barro); font: 400 1.3rem var(--titulo); }
-.passos-exemplo li { grid-auto-flow: row; }
+.passos-exemplo li { counter-increment: p; position: relative; min-height: 66px; padding: 19px 16px 17px 70px; background: rgba(29, 11, 6, .74); border-radius: 6px; }
+.passos-exemplo li::before { content: counter(p); position: absolute; left: 11px; top: 11px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 5px; background: var(--amar); color: var(--barro); font: 400 1.3rem var(--titulo); }
 .conclusao { padding: 12px 18px; border-left: 6px solid var(--verde); background: rgba(29, 11, 6, .74); font-weight: 500; }
 
 /* ---------- bancada: a mesa de aço com faixa zebrada ---------- */
@@ -315,6 +318,8 @@ body.em-foco::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0
 .termo.compacto p { margin: 0; }
 
 .tab-rolagem { overflow-x: auto; margin: 12px 0; border-radius: 5px; background: #17100c; box-shadow: inset 0 0 0 1.5px rgba(255, 243, 223, .24); }
+.bancada-tabela.bancada-corpo { padding: 10px 0 0; overflow: hidden; }
+.bancada-tabela .tab-rolagem { margin: 0; border-radius: 0 0 8px 8px; box-shadow: none; }
 .tab-dados { border-collapse: collapse; width: 100%; font-size: 1rem; }
 .tab-dados caption { text-align: left; font-weight: 700; padding: 11px 14px 7px; color: var(--amar-txt); }
 .tab-dados th, .tab-dados td { padding: 9px 14px; text-align: left; border-bottom: 1px solid rgba(243, 223, 189, .18); vertical-align: top; }
@@ -404,8 +409,8 @@ input[role="switch"]::after { content: ""; position: absolute; left: 4px; top: 4
 input[role="switch"]:checked { background: #5e430d; box-shadow: inset 0 0 0 2px var(--amar); }
 input[role="switch"]:checked::after { left: 24px; background: var(--amar); }
 input[role="switch"]:disabled { opacity: .55; cursor: default; }
-.es-espera { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.es-espera > span { font-size: .96rem; color: var(--suave); }
+.es-espera { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-left: 86px; }
+.es-espera > span { position: absolute; left: 0; top: 10px; font-size: .96rem; color: var(--suave); }
 .es-config { margin-top: 12px; border-top: 1.5px solid rgba(255, 255, 255, .16); }
 .es-abas { display: flex; flex-wrap: wrap; gap: 7px; }
 .es-abas button { min-height: 44px; padding: 0 15px; font: 600 1rem var(--fonte); border: 0; border-radius: 6px 6px 0 0; cursor: pointer; color: #fff3df; background: #3f4f54; }
@@ -413,15 +418,15 @@ input[role="switch"]:disabled { opacity: .55; cursor: default; }
 .es-codigo { margin: 0; max-height: 340px; overflow: auto; padding: 15px 18px; background: #140b07; color: #dff5b0; font: 500 .95rem/1.55 var(--mono); border-radius: 0 6px 6px 6px; }
 .es-codigo code { font: inherit; }
 .es-registro { display: grid; gap: 14px; }
-.es-corrida { padding: 12px 15px; background: #140b07; border-radius: 6px; border-left: 6px solid var(--verde); }
-.es-corrida.errado { border-left-color: var(--erro); }
-.es-corrida h3 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 14px; font: 700 1.05rem var(--fonte); margin: 0 0 7px; }
-.es-fim { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--verde); }
-.errado .es-fim { color: var(--erro); }
+/* papel contínuo da impressora da fábrica, com os furos do trator dos dois lados */
+.es-corrida { padding: 14px 34px 12px; color: var(--grafite); background: radial-gradient(circle, #26343a 0 4px, transparent 4.6px) 5px 0 / 18px 22px repeat-y, radial-gradient(circle, #26343a 0 4px, transparent 4.6px) calc(100% - 5px) 0 / 18px 22px repeat-y, linear-gradient(90deg, transparent 27px, rgba(122, 52, 19, .35) 27px 28px, transparent 28px calc(100% - 28px), rgba(122, 52, 19, .35) calc(100% - 28px) calc(100% - 27px), transparent calc(100% - 27px)), repeating-linear-gradient(#f3dfbd 0 24px, #ead2a6 24px 48px); box-shadow: 0 5px 8px rgba(10, 4, 2, .5); }
+.es-corrida h3 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 14px; font: 700 1.05rem var(--fonte); margin: 0 0 7px; color: var(--grafite); }
+.es-fim { display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px; border: 2px solid currentColor; border-radius: 4px; font: 600 .92rem var(--mono); color: #2f5a10; }
+.errado .es-fim { color: #8f2410; }
 .es-log { list-style: none; margin: 0; padding: 0; font: 500 .95rem/1.5 var(--mono); }
 .es-log li { display: flex; flex-wrap: wrap; gap: 0 10px; }
-.es-log b { font-weight: 600; } .log-min { color: #d9c3a0; }
-.log-falhou { color: var(--erro); } .log-pulado { color: #d9c3a0; }
+.es-log b { font-weight: 600; } .log-min { color: var(--grafite-2); }
+.log-falhou { color: #8f2410; font-weight: 600; } .log-pulado { color: var(--grafite-2); }
 .es-nota { margin: 9px 0 0; font-weight: 500; }
 
 /* regulagem */
@@ -516,8 +521,10 @@ dialog hr { border: 0; border-top: 1.5px solid rgba(255, 255, 255, .2); margin: 
 /* ---------- Termite vivo ---------- */
 .termite-vivo { display: block; }
 .termite-vivo svg { width: 100%; height: auto; overflow: visible; }
-.termite-voo { position: absolute; right: 0; top: 4px; width: min(100%, 520px); animation: voo 7s ease-in-out infinite; }
-@keyframes voo { 0%, 100% { transform: translateY(8px) rotate(-1deg); } 50% { transform: translateY(-12px) rotate(1.2deg); } }
+.termite-voo { position: absolute; left: calc(50% - 200px); top: 97px; width: 400px; }
+/* a prancha balança de leve nos cabos, com o Termite em cima */
+.ceu-voo { transform-origin: 50% 0; animation: balanca 7s ease-in-out infinite; }
+@keyframes balanca { 0%, 100% { transform: rotate(-.7deg); } 50% { transform: rotate(.7deg); } }
 .termite-vivo .bicho { width: 100%; }
 .m-cabeca { transform-box: view-box; transform-origin: -30px -80px; animation: cabeca 6s ease-in-out infinite; }
 @keyframes cabeca { 0%, 55%, 100% { transform: none; } 66%, 82% { transform: rotate(-4deg); } }
@@ -540,9 +547,10 @@ dialog hr { border: 0; border-top: 1.5px solid rgba(255, 255, 255, .2); margin: 
 }
 @media (max-width: 760px) {
   .ceu-int { grid-template-columns: 1fr; gap: 0; padding-top: 18px; }
-  .ceu-voo { order: -1; min-height: 0; }
-  .termite-voo { position: static; width: 74%; margin: 0 auto 8px; }
+  .ceu-voo { order: -1; min-height: 212px; margin-top: -18px; background-size: 300px auto; }
+  .termite-voo { left: calc(50% - 116px); top: 55px; width: 232px; }
   .camara { width: 42%; }
+  .planta-fundo { -webkit-mask: linear-gradient(#000 96.5%, transparent); mask: linear-gradient(#000 96.5%, transparent); }
   .plaqueta { font-size: 1rem; padding-right: 10px; gap: 6px; margin-top: -9px; }
   .placa-ato { font-size: .9rem; }
   .revisao-cartao { grid-template-columns: 1fr; }
@@ -574,9 +582,11 @@ dialog hr { border: 0; border-top: 1.5px solid rgba(255, 255, 255, .2); margin: 
   .retorno-com-ave { grid-template-columns: 74px 1fr; gap: 12px; }
   .ord-item { grid-template-columns: 30px 1fr; } .ord-botoes { grid-column: 2; }
   .certificado { padding: 38px 24px; }
+  .topo { position: static; }
+  .foco-trilha b, .foco-trilha .barra { display: none; }
   .topo-linha { gap: 6px 8px; }
   .topo .voltar-cf .vt { display: none; }
-  .marca { font-size: 1.15rem; } .marca-icone { width: 32px; height: 32px; }
+  .marca > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .controles { gap: 5px; } .controles .botao-icone { padding: 0 9px; }
   .menu a { padding: 0 6px; }
   .mundo-vizinhos { flex-direction: column; }

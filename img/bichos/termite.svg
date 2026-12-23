@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="436" height="246" viewBox="-186 -232 436 246"><defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="436" height="262" viewBox="-186 -232 436 262"><defs>
 <filter id="vivo-barro" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
  <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="7" result="n"/>
  <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G" result="d"/>

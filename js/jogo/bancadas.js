@@ -340,8 +340,8 @@ function esteira(def, ctx) {
     limpar(registro).append(...a.corridas.map((c, i) => {
       const m = def.mudancas[i];
       return h('section', { class: `es-corrida ${c.certo ? 'certo' : 'errado'}` },
-        h('h3', {}, tx(m.nome), h('span', { class: 'es-fim' }, icone(c.certo ? 'certo' : 'errado'), c.chegou ? L('chegou aos moradores', 'reached the residents') : L('não chegou aos moradores', 'did not reach the residents'))),
-        h('ol', { class: 'es-log' }, c.passos.map(p => h('li', { class: `log-${p.estado}` }, h('span', { class: 'log-min' }, `${String(p.inicio).padStart(2, '0')}–${String(p.fim).padStart(2, '0')} min`), h('b', {}, nome(p.id)), h('span', {}, ({ ok: L('passou', 'passed'), falhou: L('parou', 'stopped'), pulado: L('pulada', 'skipped') })[p.estado], p.estado === 'ok' ? '' : `: ${motivo(p)}`)))),
+        h('h3', {}, tx(m.nome), h('span', { class: 'es-fim' }, icone(c.certo ? 'certo' : 'errado'), c.chegou ? L('chegou aos moradores', 'reached the residents') : m.esperado === 'barrada' ? L('barrada antes dos moradores', 'stopped before the residents') : L('não chegou aos moradores', 'did not reach the residents'))),
+        h('ol', { class: 'es-log' }, c.passos.map(p => h('li', { class: `log-${p.estado}` }, p.estado === 'pulado' ? null : h('span', { class: 'log-min' }, `${String(p.inicio).padStart(2, '0')}–${String(p.fim).padStart(2, '0')} min`), h('b', {}, nome(p.id)), h('span', {}, ({ ok: L('passou', 'passed'), falhou: L('parou', 'stopped'), pulado: L('nem começou', 'never started') })[p.estado], p.estado === 'ok' ? '' : `: ${motivo(p)}`)))),
         c.certo ? null : h('p', { class: 'es-nota' }, m.esperado === 'barrada' ? L('Esta mudança tem um defeito e passou mesmo assim. Tudo verde não basta: a esteira falhou em proteger os moradores.', 'This change has a defect and got through anyway. All green is not enough: the line failed to protect the residents.') : L('Esta mudança é boa e ficou presa. Leia no registro qual peça parou primeiro.', 'This change is good and got stuck. Read in the log which part stopped first.')));
     }));
     if (a.ok) {

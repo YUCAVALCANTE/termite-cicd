@@ -41,7 +41,7 @@ M06A = missao(
      op("Os testes estão com defeito e precisam ser apagados", "The tests are broken and should be deleted", False, "Os testes nem chegaram a rodar: faltou o arquivo que eles usam.", "The tests never even ran: the file they use was missing."),
      op("A máquina é lenta demais", "The machine is too slow", False, "Uma máquina mais rápida também não acharia um arquivo que ninguém entregou.", "A faster machine would not find a file nobody delivered either.")],
     [
-        etapa([("Este é o registro da entrega de ontem. A Lume jura que tudo ficou verde. Qual linha mostra o problema?", "This is yesterday's delivery log. Lume swears everything was green. Which line shows the problem?")],
+        etapa([("Este é o registro da entrega de ontem. Eu juro que tudo ficou verde! Que linha mostra o problema?", "This is yesterday's delivery log. I swear everything was green! Which line shows the problem?")],
               esc(op("Testes de integração não rodaram, e mesmo assim a publicação seguiu", "Integration tests did not run, and publishing went ahead anyway", True, "Isso. Ninguém esperava por eles, então ninguém notou a falta.", "Right. Nobody was waiting for them, so nobody noticed they were missing."),
                   op("Montar levou 4 minutos", "Build took 4 minutes", False, "Esse é o tempo normal da montagem.", "That is the normal time for a build."),
                   op("Testes de unidade passaram", "Unit tests passed", False, "Eles passaram porque o defeito não está no que eles conferem.", "They passed because the defect is not in what they check.")),

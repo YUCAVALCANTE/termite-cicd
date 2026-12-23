@@ -65,9 +65,9 @@ def arte_mapa(modo, k="mp"):
         ex = 15
     s += barro(k, f'<path d="{casca(0)}" fill="{TERRA}"/>') + f'<path d="{casca(ex)}" fill="#4a2012" stroke="#e08a52" stroke-width="3"/><clipPath id="{k}-c"><path d="{casca(ex)}"/></clipPath><g clip-path="url(#{k}-c)">'
     s += "".join(f'<ellipse cx="{g.randint(0, W)}" cy="{g.randint(150, int(chao) + 30)}" rx="{g.randint(7, 18)}" ry="{g.randint(4, 8)}" transform="rotate({g.randint(-14, 14)} {c} {H / 2})" fill="{g.choice(["#2c1009", "#351409", "#602c18"])}"/>' for _ in range(430 if modo == "largo" else 330)) + '</g>'
-    fim = (pts[-1][0], chao + 40)
+    fim = (pts[-1][0] if modo == "largo" else 150, chao + 40)
     e = 1 if modo == "largo" else .62
-    tr = suave([(c, 96), (c, 160)] + ([(c - 120, 230)] if modo == "largo" else [(c - 40, 230)]) + pts + [((pts[-1][0] - 60 * e), (pts[-1][1] + chao) / 2 + 20), fim])
+    tr = suave([(c, 118 if modo == "largo" else 150), (c, 176)] + ([(c - 120, 230)] if modo == "largo" else [(c - 40, 230)]) + pts + [((pts[-1][0] - 60 * e), (pts[-1][1] + chao) / 2 + 20), fim])
     for cor, w, x in (("#1d0b06", 48, ""), ("#7a3a1e", 36, ""), ("#c9d2d2", 17, ""), ("#7a3a1e", 12, ""), ("#4a2a18", 24, f'stroke-dasharray="5 11"')):
         s += f'<path d="{tr}" fill="none" stroke="{cor}" stroke-width="{w * e:.0f}" stroke-linejoin="round" {x}/>'
     # chaminé por onde o pedido entra e porta do pátio por onde a versão sai
@@ -87,15 +87,24 @@ def arte_parede(k="pa"):
         s += f'<ellipse cx="{x}" cy="{y}" rx="{a}" ry="{a * .62:.0f}" fill="#1d0b06" opacity=".8"/><path d="M{x - a} {y + 2} A{a} {a * .62:.0f} 0 0 0 {x + a} {y + 2}" fill="none" stroke="#d98a52" stroke-width="2.4" opacity=".55"/>'
     return svg(W, H, s)
 
+def arte_chao(k="ch"):
+    """Faixa do chão do Cerrado, para continuar o terreno até as bordas da tela."""
+    g = random.Random(11); W, H = 1600, 190
+    s = defs(k) + barro(k, f'<rect x="-40" y="10" width="{W + 80}" height="{H + 40}" fill="#8f3f22"/>')
+    for _ in range(26):
+        x, y = g.randint(20, W - 20), g.randint(40, 170)
+        s += f'<g transform="translate({x} {y})" stroke="{g.choice(["#c98f4a", "#a5713a"])}" stroke-width="3" fill="none" stroke-linecap="round">' + "".join(f'<path d="M0 0Q{d * .3:.0f} {-h * .6:.0f} {d} {-h}"/>' for d, h in ((-14, 22), (-6, 30), (3, 34), (11, 25))) + '</g>'
+    return svg(W, H, s)
+
 def arte_tinta(k="ti"):
     return svg(400, 400, defs(k) + f'<filter id="{k}-f" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".21" numOctaves="3" seed="4" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 .16  0 0 0 0 .09  0 0 0 0 .06  0 0 0 -15 4.3"/></filter><rect width="400" height="400" filter="url(#{k}-f)"/>')
 
-BICHOS = {"termite": (alado, "-186 -232 436 246"), "muralha": (soldado, "-204 -236 384 250"), "lume": (larva, "-140 -226 300 238"), "batuque": (picapau, "-156 -286 268 300")}
+BICHOS = {"termite": (alado, "-186 -232 436 262"), "muralha": (soldado, "-204 -236 384 250"), "lume": (larva, "-140 -226 300 238"), "batuque": (picapau, "-156 -286 268 300")}
 
 def svg_vivo():
     """O Termite em voo, para ganhar vida no jogo: sem atributo style (a CSP não deixa) e com classes nos olhos."""
     import re
-    return re.sub(r' style="[^"]*"', "", svg(436, 246, alado("vivo"), BICHOS["termite"][1]))
+    return re.sub(r' style="[^"]*"', "", svg(436, 262, alado("vivo"), BICHOS["termite"][1]))
 
 def arte_bicho(n):
     f, vb = BICHOS[n]; x, y, w, h = map(int, vb.split())
@@ -110,6 +119,15 @@ def arte_modulo(n, k="md"):
     elif n == "publicar": c = f'<g transform="translate(150 168) scale(2.1)">{alada(0, 0, 1, 0, k)}</g>'
     else: c = f'<g transform="translate(150 190) scale(1.05)">{MAQUINAS[MODULOS[n]](k)}</g>'
     return svg(144, 120, defs(k) + c, "20 28 260 216")
+
+def arte_andaime(k="an"):
+    """A prancha de obra pendurada por cabos, onde o Termite pousa na tela inicial."""
+    cabo = lambda x: f'<path d="M{x} -10V318" stroke="#141c1f" stroke-width="7"/><path d="M{x} -10V318" stroke="#9fb0b4" stroke-width="3" stroke-dasharray="7 3"/>'
+    olhal = lambda x: f'<rect x="{x - 15}" y="298" width="30" height="44" rx="4" fill="{AMAR}"/><circle cx="{x}" cy="312" r="7" fill="#2b1a13"/><circle cx="{x}" cy="330" r="3.4" fill="#fff3c4"/>'
+    zebra = "".join(f'<path d="M{x} 352l18 -22h16l-18 22Z" fill="#2b1a13"/>' for x in range(14, 500, 34))
+    s = defs(k) + cabo(46) + cabo(474) + met(k, f'<path d="M26 318L46 304H474L494 318Z" fill="#b98a5a"/><rect x="26" y="318" width="468" height="12" fill="#8a5c36"/><rect x="26" y="330" width="468" height="22" fill="{AMAR}"/>')
+    s += f'<clipPath id="{k}-z"><rect x="26" y="330" width="468" height="22"/></clipPath><g clip-path="url(#{k}-z)">{zebra}</g>' + "".join(f'<path d="M{x} 318V330" stroke="#4d2f18" stroke-width="2"/>' for x in range(74, 490, 52)) + met(k, olhal(46) + olhal(474))
+    return svg(520, 360, s)
 
 def arte_caixote(k="cx"): return svg(64, 64, defs(k) + f'<g transform="translate(32 34)">{met(k, engradado(-16, -16, 0, 32))}</g>')
 
@@ -130,8 +148,8 @@ def main():
     quer = sys.argv[1:]; it = []
     for n in MAQUINAS: it.append((f"camara-{n}", arte_camara(n), IMG / f"camaras/{n}.webp", 2, 82))
     it += [("mapa-largo", arte_mapa("largo"), IMG / "mapa-largo.webp", 1.6, 72), ("mapa-alto", arte_mapa("alto"), IMG / "mapa-alto.webp", 2, 70),
-           ("parede", arte_parede(), IMG / "sala/parede.webp", 1, 68), ("tinta", arte_tinta(), IMG / "tinta.webp", 1, 70)]
-    it += [(f"maquina-{n}", arte_maquina(n), IMG / f"maquinas/{n}.webp", 2, 84) for n in MAQUINAS] + [(f"modulo-{n}", arte_modulo(n), IMG / f"modulos/{n}.webp", 2, 84) for n in [*MODULOS, "pacote", "publicar"]] + [("caixote", arte_caixote(), IMG / "caixote.webp", 2, 88)]
+           ("parede", arte_parede(), IMG / "sala/parede.webp", 1, 68), ("chao", arte_chao(), IMG / "sala/chao.webp", 1, 66), ("tinta", arte_tinta(), IMG / "tinta.webp", 1, 70)]
+    it += [(f"maquina-{n}", arte_maquina(n), IMG / f"maquinas/{n}.webp", 2, 84) for n in MAQUINAS] + [(f"modulo-{n}", arte_modulo(n), IMG / f"modulos/{n}.webp", 2, 84) for n in [*MODULOS, "pacote", "publicar"]] + [("andaime", arte_andaime(), IMG / "andaime.webp", 1.6, 84), ("caixote", arte_caixote(), IMG / "caixote.webp", 2, 88)]
     it += [(f"bicho-{n}", arte_bicho(n), IMG / f"bichos/{n}.webp", 2, 86) for n in BICHOS]
     fotografar([x[1:] for x in it if not quer or any(x[0].startswith(q) for q in quer)])
     (IMG / "bichos/termite.svg").write_text(svg_vivo(), encoding="utf-8")
@@ -139,6 +157,7 @@ def main():
     for m in ("largo", "alto"):
         W, H, f = pontos(m); pos[m] = {"w": W, "h": H, "pontos": [[round(x / W * 100, 2), round(y / H * 100, 2)] for l in f for x, y in l],
                                                  "atos": [[round((sum(p[0] for p in l) / len(l) if m == "largo" else W / 2) / W * 100, 2), round((min(p[1] for p in l) - (138 if m == "largo" else 82)) / H * 100, 2)] for l in f]}
+    pos["largo"]["atos"][0], pos["alto"]["atos"][0] = [27, 8.6], [50, 2.4]   # o Ato I fica no céu, sem cobrir a chaminé
     (RAIZ / "conteudo/mapa.json").write_text(json.dumps(pos, indent=1) + "\n")
 
 if __name__ == "__main__":
