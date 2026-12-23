@@ -128,7 +128,7 @@
       <p class="regra">Readiness decide quem recebe visita. Liveness decide quem recomeça. E a antiga só sai quando a nova puder atender.</p>
       <ul>
         <li>Ligada não é pronta. Sem readiness, a visita chega cedo demais.</li>
-        <li>Readiness segura o tráfego; liveness reinicia o que travou. Cada uma com a sua pergunta.</li>
+        <li>Readiness segura o tráfego; liveness reinicia o que travou; <code>startupProbe</code> dá tempo para quem demora a ligar.</li>
         <li>Durante a troca, as duas versões atendem ao mesmo tempo.</li>
       </ul>
     </section>
