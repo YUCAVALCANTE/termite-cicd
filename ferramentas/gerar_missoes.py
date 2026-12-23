@@ -86,6 +86,25 @@ def misturar(lista, chave):
     return ordem
 
 
+def lugares(chave):
+    """Lugares da resposta certa (0, 1, 2) em blocos embaralhados: cada um aparece o mesmo número de vezes."""
+    r = random.Random(chave)
+    while True:
+        bloco = [0, 1, 2]
+        r.shuffle(bloco)
+        yield from bloco
+
+
+LUGAR = lugares("termite:etapas")
+
+
+def por_no_lugar(l):
+    """Troca a certa de lugar nas perguntas das etapas, para nenhuma letra ser a mais provável."""
+    certa, alvo = next(i for i, o in enumerate(l) if o.get("ok")), next(LUGAR)
+    if alvo < len(l):
+        l[certa], l[alvo] = l[alvo], l[certa]
+
+
 def embaralhar(m):
     """Embaralha as opções de cada pergunta com semente fixa (o mesmo arquivo sai sempre igual)."""
     def opcoes(l, k):
@@ -96,6 +115,8 @@ def embaralhar(m):
         r = et["resposta"]
         if r["tipo"] == "escolha":
             opcoes(r["opcoes"], f"{m['id']}:{i}")
+            if i < len(m["etapas"]) + 1:
+                por_no_lugar(r["opcoes"])
         p = et.get("previsao")
         if p:
             o = misturar(p["opcoes"], f"{m['id']}:{i}:p")

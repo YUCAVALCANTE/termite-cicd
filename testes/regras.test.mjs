@@ -53,6 +53,37 @@ caso(`14 mundos, 2 missões em cada um dos 13 primeiros e o projeto no último (
   assert.equal(mundos.length, 14);
   assert.ok(mundos.slice(0, 13).every(m => m.missoes.length === 2) && mundos[13].projeto);
 });
+// a resposta certa não pode se entregar pela letra nem pelo tamanho: vale para toda pergunta de escolha do jogo
+const escolhas = [];
+const juntar = (nome, o) => {
+  if (Array.isArray(o)) o.forEach((x, i) => juntar(`${nome}.${i}`, x));
+  else if (o && typeof o === 'object') {
+    if (Array.isArray(o.opcoes)) {
+      const certa = Number.isInteger(o.certa) ? o.certa : o.opcoes.findIndex(x => x.ok);
+      if (certa >= 0) escolhas.push({ nome, certa, textos: o.opcoes.map(x => x.texto || x) });
+    }
+    for (const [k, v] of Object.entries(o)) juntar(`${nome}.${k}`, v);
+  }
+};
+ids.forEach(id => juntar(id, ler(`missoes/${id}.json`))); juntar('projeto', P);
+caso(`a certa se espalha pelas letras (${escolhas.length} perguntas)`, () => {
+  assert.ok(escolhas.length > 100);
+  for (const letra of [0, 1, 2]) {
+    const n = escolhas.filter(e => e.certa === letra).length;
+    assert.ok(n > escolhas.length * 0.22 && n < escolhas.length * 0.45, `${'ABC'[letra]}: ${n} de ${escolhas.length}`);
+  }
+});
+for (const lingua of ['pt', 'en']) caso(`o tamanho não entrega a certa (${lingua})`, () => {
+  let maior = 0, menor = 0;
+  for (const e of escolhas) {
+    const t = e.textos.map(x => (typeof x === 'string' ? x : x[lingua]).length), c = t[e.certa], outras = t.filter((_, i) => i !== e.certa);
+    if (c > Math.max(...outras)) maior++;
+    if (c < Math.min(...outras)) menor++;
+    assert.ok(c <= 25 || c <= Math.max(...outras) * 1.4, `${e.nome}: a certa tem ${c} letras e a maior errada, ${Math.max(...outras)}`);
+  }
+  assert.ok(maior <= escolhas.length * 0.4, `a certa é a mais longa em ${maior} de ${escolhas.length}`);
+  assert.ok(menor <= escolhas.length * 0.4, `a certa é a mais curta em ${menor} de ${escolhas.length}`);
+});
 caso('toda pergunta de escolha tem exatamente uma certa e retorno em cada opção', () => {
   for (const [nome, e] of blocos) if (e.resposta?.tipo === 'escolha') {
     assert.equal(e.resposta.opcoes.filter(o => o.ok).length, 1, nome);
