@@ -50,7 +50,7 @@ M04A = missao(
               regra=("Mesma entrada, mesmo artefato. Fixe base, dependências e data.", "Same input, same artifact. Pin the base, the dependencies and the date.")),
         etapa([("A receita ficou igual. A Lume sugere: “então podemos montar de novo em cada ambiente, vai dar no mesmo”. O que você responde?", "The recipe is now identical. Lume suggests: “so we can rebuild in every environment, it will come out the same”. What do you say?")],
               esc(op("Montar uma vez, testar aquele pacote e levar o mesmo pacote adiante", "Build once, test that package and carry the same package forward", True, "Isso. O que foi testado é exatamente o que os moradores recebem.", "Right. What was tested is exactly what residents get."),
-                  op("Montar em cada ambiente, já que o build é reproduzível", "Build in every environment, since the build is reproducible", False, "Um dia alguém esquece uma trava, e o pacote publicado não será o testado.", "One day someone forgets a pin, and the published package will not be the tested one."),
+                  op("Montar em cada ambiente, já que o build é reproduzível e o resultado vai ser igual", "Build in every environment, since the build is reproducible and the result will match", False, "Um dia alguém esquece uma trava, e o pacote publicado não será o testado.", "One day someone forgets a pin, and the published package will not be the tested one."),
                   op("Montar direto em produção, que é mais rápido", "Build straight in production, it is faster", False, "Assim nenhum teste viu o pacote que está no ar.", "Then no test ever saw the package that is live.")),
               [("Qual pacote os testes aprovaram: a receita ou aquele arquivo?", "What did the tests approve: the recipe, or that particular file?"),
                ("Exemplo: o cozinheiro prova o molho da panela que vai para a mesa. Fazer outra panela com a mesma receita e servir sem provar joga a prova fora.", "Example: the cook tastes the sauce in the pot that goes to the table. Making another pot from the same recipe and serving it untasted throws the tasting away.")],
@@ -58,15 +58,15 @@ M04A = missao(
     ],
     etapa([("Outro serviço tem dependências travadas e imagem base fixada. Mesmo assim, o digest muda a cada montagem. Olhe a comparação: qual é a causa mais provável?", "Another service has locked dependencies and a pinned base image. Even so, the digest changes on every build. Look at the comparison: what is the most likely cause?")],
           esc(op("O arquivo de versão grava a hora em que foi montado", "The version file records the time it was built", True, "Isso. É a única linha diferente, e basta ela.", "Right. It is the only line that differs, and that is enough."),
-              op("As dependências mudaram sozinhas", "The dependencies changed by themselves", False, "Os dois lados mostram o mesmo digest das dependências.", "Both sides show the same digest for the dependencies."),
-              op("A segunda máquina é mais lenta", "The second machine is slower", False, "Velocidade não muda o conteúdo dos arquivos.", "Speed does not change what is inside the files.")),
+              op("As dependências mudaram sozinhas entre uma montagem e a outra", "The dependencies changed by themselves between one build and the next", False, "Os dois lados mostram o mesmo digest das dependências.", "Both sides show the same digest for the dependencies."),
+              op("A segunda máquina é mais lenta e corta o final do arquivo", "The second machine is slower and cuts off the end of the file", False, "Velocidade não muda o conteúdo dos arquivos.", "Speed does not change what is inside the files.")),
           [("Compare linha a linha e procure a que não bate.", "Compare line by line and look for the one that does not match."), ("Exemplo resolvido: dependências iguais, código igual, `versao.txt` diferente. Dentro dele há um horário. Trocar o relógio pela data da mudança resolve.", "Worked example: dependencies equal, code equal, `versao.txt` different. Inside it there is a timestamp. Replacing the clock with the date of the change fixes it.")],
           dados=tab(("Conteúdo dos dois pacotes", "Contents of both packages"), [("Parte", "Part"), ("Montagem 1", "Build 1"), ("Montagem 2", "Build 2")],
                     [[("código", "code"), "9c1f…", "9c1f…"], [("dependências", "dependencies"), "e07a…", "e07a…"], ["versao.txt", "2.6.1 · 10:02", "2.6.1 · 10:47"], [("imagem base", "base image"), "5f0c…", "5f0c…"]])),
     ("Se o digest muda sem o código mudar, alguma coisa entrou sem ser anotada. Monte uma vez e leve o mesmo pacote até o fim.", "If the digest changes without the code changing, something got in without being written down. Build once and carry the same package to the end."),
     [(("Por que `latest` atrapalha um build reproduzível?", "Why does `latest` get in the way of a reproducible build?"),
       op("Porque aponta para coisas diferentes com o passar do tempo", "Because it points to different things as time goes by", True, "Isso: é um alvo que anda.", "Right: it is a moving target."),
-      op("Porque é sempre uma versão com defeito", "Because it is always a faulty version", False, "Pode ser ótima. O problema é não saber qual é.", "It may be excellent. The problem is not knowing which one it is."),
+      op("Porque a mais nova é sempre uma versão com defeito, ainda sem testes", "Because the newest one is always a faulty version, not yet tested", False, "Pode ser ótima. O problema é não saber qual é.", "It may be excellent. The problem is not knowing which one it is."),
       op("Porque deixa o pacote mais pesado", "Because it makes the package heavier", False, "O tamanho não é a questão aqui.", "Size is not the issue here."))])
 
 M04B = missao(
@@ -86,7 +86,7 @@ M04B = missao(
     [("O cache da esteira foi apagado por engano. O que acontece?", "The line's cache was deleted by mistake. What happens?"),
      op("A próxima montagem demora mais e o resultado é o mesmo", "The next build takes longer and the result is the same", True, "Isso. Cache serve para acelerar, não para guardar algo único.", "Right. A cache is there to speed things up, not to hold anything unique."),
      op("A versão publicada se perde", "The published version is lost", False, "A versão é o artefato, guardado em outro lugar.", "The version is the artifact, kept elsewhere."),
-     op("Os testes passam a falhar", "The tests start failing", False, "Se falharem, é sinal de que alguém guardou no cache algo que não devia.", "If they do, someone put something in the cache that did not belong there.")],
+     op("Os testes passam a falhar, porque faltam as bibliotecas do cache", "The tests start failing, because the cached libraries are missing", False, "Se falharem, é sinal de que alguém guardou no cache algo que não devia.", "If they do, someone put something in the cache that did not belong there.")],
     [
         etapa([("Vou arrumar a prateleira! Diga o que é cache, que posso jogar fora, e o que é artefato, que preciso guardar.", "I am going to tidy the shelf! Tell me what is cache, which I can throw away, and what is an artifact, which I must keep.")],
               META,
@@ -103,7 +103,7 @@ M04B = missao(
               [("A etiqueta precisa mudar exatamente quando a lista de bibliotecas muda.", "The label must change exactly when the list of libraries changes."),
                ("Exemplo resolvido: chave com o digest do arquivo de trava. Enquanto a trava não muda, o pote serve e a montagem leva 3,5 minutos. Trava nova, pote novo. Guardar o pacote pronto no cache não ajuda: ele é artefato.", "Worked example: a key with the lockfile's digest. While the lockfile stays the same, the jar works and the build takes 3.5 minutes. New lockfile, new jar. Keeping the finished package in the cache does not help: it is an artifact.")],
               previsao=(("Com a etiqueta fixa “bibliotecas”, o que acontece quando alguém atualiza a trava?", "With the fixed label “libraries”, what happens when someone updates the lockfile?"),
-                        [("A esteira continua usando as bibliotecas velhas", "The line keeps using the old libraries"), ("O cache percebe e se atualiza", "The cache notices and updates itself"), ("A montagem falha com um aviso claro", "The build fails with a clear message")], 0,
+                        [("A esteira continua usando as bibliotecas velhas", "The line keeps using the old libraries"), ("O cache percebe e se atualiza", "The cache notices and updates itself"), ("A montagem falha e avisa que a biblioteca mudou", "The build fails and says the library has changed")], 0,
                         ("O cache só compara etiquetas. Etiqueta igual, pote igual, sem aviso nenhum.", "A cache only compares labels. Same label, same jar, and no warning at all.")),
               bancada={"tipo": "regular", "titulo": P("Prateleira do cache", "Cache shelf"), "controles": [
                   {"id": "chave", "nome": P("Etiqueta do pote", "Label on the jar"), "opcoes": [
@@ -125,13 +125,13 @@ M04B = missao(
     etapa([("A montagem da cozinha ficou estranha: na esteira passa, numa máquina limpa falha com “molho.lib não encontrado”. O que você investiga primeiro?", "The kitchen's build is behaving oddly: it passes on the line, but on a clean machine it fails with “molho.lib not found”. What do you look into first?")],
           esc(op("Se a biblioteca só existe no cache e nunca foi escrita na trava", "Whether the library only exists in the cache and was never written in the lockfile", True, "Isso. O cache está escondendo uma dependência que falta declarar.", "Right. The cache is hiding a dependency that was never declared."),
               op("Se a máquina limpa está com defeito", "Whether the clean machine is faulty", False, "Ela só tem o que está escrito. É a mais honesta das duas.", "It only has what is written down. It is the more honest of the two."),
-              op("Como copiar o cache para a máquina limpa", "How to copy the cache to the clean machine", False, "Isso espalha o problema em vez de declarar a dependência.", "That spreads the problem instead of declaring the dependency.")),
+              op("Como copiar o cache para a máquina limpa, para as duas ficarem iguais de uma vez", "How to copy the cache to the clean machine, so both end up the same once and for all", False, "Isso espalha o problema em vez de declarar a dependência.", "That spreads the problem instead of declaring the dependency.")),
           [("O que a esteira tem que a máquina limpa não tem?", "What does the line have that the clean machine does not?"), ("Exemplo resolvido: a cebola estava na geladeira de uma casa e não na lista de compras. Na outra casa, a receita falha. A correção é pôr na lista: aqui, no arquivo de trava.", "Worked example: the onion was in one house's fridge but not on the shopping list. In the other house, the recipe fails. The fix is to add it to the list: here, the lockfile.")]),
     ("O cache pode sumir sem fazer falta. Se fizer falta, ele estava escondendo alguma coisa.", "A cache can vanish without being missed. If it is missed, it was hiding something."),
     [(("Qual chave de cache serve para as bibliotecas de um projeto?", "Which cache key works for a project's libraries?"),
       op("O digest do arquivo de trava", "The digest of the lockfile", True, "Isso: muda junto com a lista de bibliotecas.", "Right: it changes together with the list of libraries."),
-      op("O nome do projeto", "The project's name", False, "O nome não muda quando as bibliotecas mudam.", "The name does not change when the libraries do."),
-      op("O número da execução", "The run number", False, "Muda sempre, e o cache nunca é aproveitado.", "It always changes, and the cache is never reused."))])
+      op("O nome do projeto e o da equipe", "The names of the project and team", False, "O nome não muda quando as bibliotecas mudam.", "The name does not change when the libraries do."),
+      op("O número da execução da esteira", "The number of the pipeline run", False, "Muda sempre, e o cache nunca é aproveitado.", "It always changes, and the cache is never reused."))])
 
 # ------------------------------------------------------------------ 05 Test
 _D = {"sintaxe": P("falta uma vírgula na linha 12", "a comma is missing on line 12"), "conta": P("o aviso saiu para 31 de fevereiro", "the alert was set for 31 February"), "sino": P("o sino recebeu o aviso duas vezes", "the bell received the alert twice")}
@@ -177,7 +177,7 @@ M05A = missao(
                ("Forma, unidade e montar não dependem entre si. Se andarem em fila, somam 1 + 3 + 4.", "Style, unit and build do not depend on each other. In a row, they add up to 1 + 3 + 4."),
                ("Exemplo resolvido: ligue Ponta a ponta esperando por Unidade e Montar. Unidade espera por Forma. Publicar espera por Ponta a ponta. O caminho mais longo é 1 + 3 + 12 + 2 = 18 minutos.", "Worked example: switch End-to-end on, waiting for Unit and Build. Unit waits for Style. Publish waits for End-to-end. The longest path is 1 + 3 + 12 + 2 = 18 minutes.")],
               previsao=(("Se os testes de ponta a ponta ficarem ligados, mas Publicar não esperar por eles, a mudança do sino é barrada?", "If the end-to-end tests are on, but Publish does not wait for them, is the bell change stopped?"),
-                        [("Não: o teste falha, mas a publicação já foi", "No: the test fails, but publishing has already happened"), ("Sim: o teste está ligado", "Yes: the test is switched on"), ("Sim, mas demora mais", "Yes, but it takes longer")], 0,
+                        [("Não: o teste falha, mas a publicação já foi", "No: the test fails, but publishing has already happened"), ("Sim: o teste está ligado, então ele barra a publicação", "Yes: the test is switched on, so it stops the publishing"), ("Sim, mas demora mais, pois o teste roda no final", "Yes, but it takes longer, since the test runs at the end")], 0,
                         ("Teste que ninguém espera só dá a notícia depois do estrago.", "A test nobody waits for only delivers the news after the damage.")),
               bancada={"tipo": "esteira", "titulo": P("A porta do Muralha", "Muralha's gate"), "destino": "publicar", "limite": 19, "pecas": [_FORMA, _UNI, _MON, _PONTA, _PUB],
                        "inicial": {"ligadas": ["forma", "unidade", "montar", "publicar"], "needs": {"unidade": ["forma"], "montar": ["unidade"], "ponta": ["montar"], "publicar": ["montar"]}},
@@ -188,7 +188,7 @@ M05A = missao(
               regra=("Teste só protege quando a publicação espera por ele.", "A test only protects when publishing waits for it.")),
         etapa([("O conselho quer a regra “100% de cobertura para passar”. Cobertura mostra quanto do código foi executado pelos testes. O que você diz?", "The council wants the rule “100% coverage to pass”. Coverage shows how much of the code was run by the tests. What do you say?")],
               esc(op("Cobertura mostra o que ninguém testou; não prova que o resto está certo", "Coverage shows what nobody tested; it does not prove the rest is right", True, "Isso. Ela serve de mapa dos buracos, não de selo de qualidade.", "Right. It is a map of the gaps, not a seal of quality."),
-                  op("Ótimo: 100% garante que não há defeito", "Great: 100% guarantees there are no defects", False, "O erro de 31 de fevereiro estava numa linha coberta. Ninguém conferiu o resultado.", "The 31 February error was on a covered line. Nobody checked the result."),
+                  op("Ótimo: com 100%, cada linha foi testada e não há mais defeito escondido", "Great: at 100%, every line was tested and there are no hidden defects left", False, "O erro de 31 de fevereiro estava numa linha coberta. Ninguém conferiu o resultado.", "The 31 February error was on a covered line. Nobody checked the result."),
                   op("Cobertura não serve para nada", "Coverage is useless", False, "Uma parte com 0% nunca foi executada por teste nenhum. É bom saber.", "A part at 0% was never run by any test. That is worth knowing.")),
               [("Um teste pode executar uma linha sem conferir se o resultado está certo?", "Can a test run a line without checking whether the result is right?"),
                ("Exemplo: um fiscal passou por todas as salas do prédio sem olhar para nada. Cobertura de 100%, inspeção nenhuma. Se ele deixou de entrar em três salas, porém, você já sabe por onde começar.", "Example: an inspector walked through every room in the building without looking at anything. 100% coverage, no inspection. But if they skipped three rooms, you know where to start.")],
@@ -196,7 +196,7 @@ M05A = missao(
     ],
     etapa([("O serviço da cozinha tem estes tempos. A conferência de segurança leva 2 minutos e quase sempre acha algo. Em que posição você a coloca?", "The kitchen service has these times. The security check takes 2 minutes and almost always finds something. Where do you put it?")],
           esc(op("Logo depois da forma do código, antes dos testes lentos", "Right after code style, before the slow tests", True, "Isso. É rápida e costuma achar problema: avisa cedo.", "Right. It is fast and tends to find problems: it warns early."),
-              op("Por último, depois da ponta a ponta", "Last, after end-to-end", False, "Você esperaria 25 minutos por algo que se sabe em 3.", "You would wait 25 minutes for something you can know in 3."),
+              op("Por último, depois da ponta a ponta, para não atrasar os outros", "Last, after end-to-end, so it does not hold up the others", False, "Você esperaria 25 minutos por algo que se sabe em 3.", "You would wait 25 minutes for something you can know in 3."),
               op("Uma vez por mês, fora da esteira", "Once a month, off the line", False, "Um mês de mudanças seguiria sem essa conferência.", "A month of changes would go through without that check.")),
           [("Compare duas coisas: quanto custa e quanto costuma achar.", "Compare two things: what it costs and how often it finds something."), ("Exemplo resolvido: custa 2 minutos e acha muito. Forma custa 1. Unidade custa 5. A ordem fica 1, 2, 5, 18.", "Worked example: it costs 2 minutes and finds a lot. Style costs 1. Unit costs 5. The order becomes 1, 2, 5, 18.")],
           dados=tab(("Conferências da cozinha", "Kitchen checks"), [("Conferência", "Check"), ("Minutos", "Minutes"), ("Acha problema em", "Finds a problem in")],
@@ -204,8 +204,8 @@ M05A = missao(
     ("Primeiro o rápido, depois o caro, e a publicação espera por todos.", "Fast first, expensive later, and publishing waits for all of them."),
     [(("Um teste importante falha, e a versão foi publicada mesmo assim. O que falta na esteira?", "An important test fails and the version was published anyway. What is missing on the line?"),
       op("A publicação esperar por esse teste", "Publishing waiting for that test", True, "Isso: sem a dependência, o teste só comenta.", "Right: without the dependency, the test is only commenting."),
-      op("Mais testes iguais a ele", "More tests like it", False, "O teste já viu o defeito. Faltou alguém ouvir.", "The test already saw the defect. Nobody listened."),
-      op("Uma máquina mais rápida", "A faster machine", False, "Velocidade não faz a publicação esperar.", "Speed does not make publishing wait."))])
+      op("Mais testes iguais a ele, em outras partes", "More tests like it, in other parts of the code", False, "O teste já viu o defeito. Faltou alguém ouvir.", "The test already saw the defect. Nobody listened."),
+      op("Uma máquina mais rápida para rodar os testes", "A faster machine to run all of the tests", False, "Velocidade não faz a publicação esperar.", "Speed does not make publishing wait."))])
 
 M05B = missao(
     "teste-que-pisca", "05", "muralha",
@@ -224,7 +224,7 @@ M05B = missao(
     [("Um teste falhou, você rodou de novo e passou, no mesmo commit. O que isso mostra?", "A test failed, you ran it again and it passed, on the same commit. What does this show?"),
      op("Que ele é instável: falta achar a causa", "That it is flaky: the cause still has to be found", True, "Isso. Mesmo código, dois resultados.", "Right. Same code, two results."),
      op("Que está tudo bem", "That everything is fine", False, "Pode ser o teste, ou um defeito que só aparece às vezes. Os dois merecem atenção.", "It may be the test, or a defect that only shows up sometimes. Both deserve attention."),
-     op("Que a mudança consertou o defeito", "That the change fixed the defect", False, "Nada mudou entre uma rodada e outra.", "Nothing changed between one run and the next.")],
+     op("Que a mudança consertou o defeito", "That the change fixed the defect in the code", False, "Nada mudou entre uma rodada e outra.", "Nothing changed between one run and the next.")],
     [
         etapa([("Este é o registro das últimas rodadas. Marque os testes **instáveis**: os que deram resultados diferentes no mesmo commit.", "This is the log of the latest runs. Tick the **flaky** tests: the ones that gave different results on the same commit.")],
               META,
@@ -263,12 +263,12 @@ M05B = missao(
     etapa([("O teste “previsão chega” só falha quando roda depois de “cadastro de morador”. Sozinho, passa sempre. Qual é a causa mais provável?", "The “forecast arrives” test only fails when it runs after “resident sign-up”. On its own, it always passes. What is the most likely cause?")],
           esc(op("Os dois usam o mesmo banco de dados, e um deixa sujeira para o outro", "Both use the same database, and one leaves a mess for the other", True, "Isso. Cada teste deve preparar e limpar os próprios dados.", "Right. Each test should prepare and clean up its own data."),
               op("A internet está lenta", "The internet is slow", False, "Lentidão não escolheria só a rodada que vem depois do cadastro.", "Slowness would not pick only the run that comes after sign-up."),
-              op("O teste espera pouco tempo", "The test does not wait long enough", False, "Então ele falharia sozinho também, de vez em quando.", "Then it would also fail on its own now and then.")),
+              op("O teste espera pouco tempo, e a máquina da esteira é mais lenta que a da equipe", "The test does not wait long enough, and the pipeline machine is slower than ours", False, "Então ele falharia sozinho também, de vez em quando.", "Then it would also fail on its own now and then.")),
           [("O que muda entre rodar sozinho e rodar depois do outro?", "What changes between running alone and running after the other?"), ("Exemplo resolvido: dois cozinheiros dividem a mesma tábua. Se o primeiro corta cebola e não lava, o morango do segundo sai com gosto. Uma tábua para cada um resolve: aqui, dados próprios por teste.", "Worked example: two cooks share the same board. If the first chops onions and does not wash it, the second one's strawberries taste of onion. One board each solves it: here, separate data per test.")]),
     ("Teste que pisca ensina a ignorar o vermelho. Ache a causa, marque prazo e não perca a guarda.", "A blinking test teaches people to ignore red. Find the cause, set a deadline and keep your guard up."),
     [(("O que falta em “desliguei o teste instável, depois eu vejo”?", "What is missing from “I switched the flaky test off, I will look at it later”?"),
       op("Um responsável e uma data para voltar", "Someone responsible and a return date", True, "Isso: sem os dois, “depois” costuma ser nunca.", "Right: without both, “later” is usually never."),
-      op("Rodar o teste mais vezes", "Running the test more times", False, "Repetir não conserta a causa.", "Repeating does not fix the cause."),
-      op("Nada, desligar já resolve", "Nothing, switching it off solves it", False, "O defeito que ele vigiava ficou sem guarda.", "The defect it was watching for is now unguarded."))])
+      op("Rodar o teste mais vezes, até ele passar", "Running the test more times, until it passes", False, "Repetir não conserta a causa.", "Repeating does not fix the cause."),
+      op("Nada: desligado, ele já não atrapalha ninguém", "Nothing: once switched off, it bothers nobody any more", False, "O defeito que ele vigiava ficou sem guarda.", "The defect it was watching for is now unguarded."))])
 
 MISSOES = [M04A, M04B, M05A, M05B]
