@@ -564,8 +564,8 @@
  },
  "mvp": {
   "texto": {
-   "pt": "O primeiro recorte traz os mundos 1 a 6, da cultura DevOps à primeira esteira completa, com bancada de montagem, editor de configuração e registro de execução.",
-   "en": "The first slice brings worlds 1 to 6, from DevOps culture to the first complete pipeline, with an assembly bench, a configuration editor and a run log."
+   "pt": "Os 14 mundos estão no ar, da cultura DevOps à fábrica completa, com bancada de montagem, editor de configuração, registro de execução e projeto final.",
+   "en": "All 14 worlds are live, from DevOps culture to the complete factory, with an assembly bench, a configuration editor, a run log and a final project."
   },
   "mundos": [
    "Culture",
@@ -573,7 +573,15 @@
    "Code",
    "Build",
    "Test",
-   "Integrate"
+   "Integrate",
+   "Package",
+   "Release",
+   "Deploy",
+   "Infrastructure",
+   "Observe",
+   "Recover",
+   "Shield",
+   "Factory"
   ]
  },
  "principios_titulo": {
