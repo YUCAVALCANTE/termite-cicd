@@ -52,5 +52,7 @@ jobs:
         run: node testes/jogo.mjs http://localhost:8765/
       - name: Conta opcional (Supabase simulado)
         run: node testes/conta.mjs http://localhost:8765/
+      - name: Progresso da conta protegido quando a leitura da nuvem falha
+        run: node testes/nuvem.mjs http://localhost:8765/
       - name: Acessibilidade
         run: node testes/acessibilidade.mjs http://localhost:8765/
