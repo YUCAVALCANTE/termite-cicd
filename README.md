@@ -49,7 +49,7 @@ python3 -m http.server 8765
 npm i --no-save playwright axe-core
 node testes/regras.test.mjs && node testes/esteira.test.mjs   # funções puras e simulador
 node testes/jogo.mjs http://localhost:8765/                   # joga as 26 missões e o projeto
-node testes/conta.mjs http://localhost:8765/                  # conta opcional, com o Supabase simulado
+node testes/conta.mjs http://localhost:8765/                  # conta, com o Supabase simulado
 node testes/acessibilidade.mjs http://localhost:8765/         # axe (WCAG 2.2 AA) em 3 larguras
 ```
 
@@ -60,5 +60,5 @@ Os geradores têm `--conferir`, usado no CI para garantir que os arquivos gerado
 - Código: [GNU AGPL-3.0](LICENSE).
 - Conteúdo, textos e arte: [CC BY-NC-SA 4.0](LICENSE-CONTEUDO).
 - Fontes Saira Stencil One, Barlow e IBM Plex Mono: SIL Open Font License (em `fontes/`).
-- supabase-js 2.119.2 (só para a conta opcional): MIT, em `js/vendor/`.
+- supabase-js 2.119.2 (só para a conta): MIT, em `js/vendor/`.
 - Nomes e logos seguem a [política de marca](https://github.com/YUCAVALCANTE/code-fauna/blob/main/MARCA.md) da Code Fauna.
