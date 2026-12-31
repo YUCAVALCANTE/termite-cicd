@@ -1,5 +1,6 @@
 // Termite.cicd: tela focada das lições, missões e do diagnóstico (o mesmo jeito do Coral.py e do Silk.web):
 // topo com "fechar", trilha e contador; barra de progresso; conteúdo no centro; botão principal fixo embaixo.
+import { oiDaTela } from './espera.js';
 import { L } from './i18n.js';
 import { h, limpar, icone } from './ui.js';
 
@@ -25,6 +26,7 @@ export function abrirFoco(raiz, { trilha, contador, fechar = '#/', mundo = null 
       mundo ? maquinaNoPiso(mundo) : null,
       corpo, pilha),
     h('footer', { class: 'foco-rodape' }, rodape)));
+  oiDaTela(raiz.firstChild, () => [...corpo.querySelectorAll('.fala-bicho')], () => {});
   const caixaBarra = barra.parentElement;
   return {
     corpo, rodape,

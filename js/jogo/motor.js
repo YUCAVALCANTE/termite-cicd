@@ -1,5 +1,6 @@
 // Termite.cicd: a lição "Antes de começar" e o fluxo de uma missão
 // (abertura → etapas com previsão, bancada e resposta → caso novo → resultado), com o caderno de palavras ao lado.
+import { nomeCurto } from './nomes.js';
 import { t, tx, L } from './i18n.js';
 import { h, anunciar, limpar, fala, retorno, escolha, rico } from './ui.js';
 import { termiteAnimado } from './mascote.js';
@@ -91,7 +92,7 @@ function cabecalhoFoco(C, id) {
   const def = C.missoes[id];
   const mundo = C.mundos.find(m => m.missoes.includes(id));
   return {
-    trilha: h('span', {}, `${t('mundo', { n: mundo.numero })} · `, h('span', { lang: 'en' }, mundo.nome)),
+    trilha: h('span', {}, `${t('mundo', { n: mundo.numero })} · `, nomeCurto(mundo.nome)),
     contador: [h('span', { class: 'ct-nome' }, L('Missão ', 'Mission ')), `${C.ordem.indexOf(id) + 1}/${C.ordem.length}`],
     mundo, def,
   };
@@ -102,7 +103,7 @@ export function mostrarLicao(C, id, raiz, { aoComecar }) {
   const L0 = def.licao;
   const jaViu = !!E.estado().licoes[id];
   const termos = L0.termos || [];
-  const passos = [{ tipo: 'ideia' }, ...termos.map((tm, k) => ({ tipo: 'termo', tm, k })), { tipo: 'exemplo' }, { tipo: 'confira' }];
+  const passos = [{ tipo: 'ideia' }, { tipo: 'confira' }, ...termos.map((tm, k) => ({ tipo: 'termo', tm, k })), { tipo: 'exemplo' }]; // a pergunta vem logo depois da ideia; as palavras novas, em seguida
   const total = totalJornadaMissao(def);
   const f = abrirFoco(raiz, { trilha, contador, mundo: mundo.numero });
   const sair = () => { E.marcarLicao(id); aoComecar(); };
@@ -112,7 +113,7 @@ export function mostrarLicao(C, id, raiz, { aoComecar }) {
     const p = passos[k];
     f.progresso(k / total);
     const seguir = h('button', { class: 'btn primario btn-largo', type: 'button', onclick: () => (k + 1 < passos.length ? passo(k + 1) : sair()) },
-      p.tipo === 'termo' ? L('Entendi', 'Got it') : p.tipo === 'confira' ? t('comecarMissao') : L('Continuar', 'Continue'));
+      k + 1 === passos.length ? t('comecarMissao') : p.tipo === 'termo' ? L('Entendi', 'Got it') : L('Continuar', 'Continue'));
     let conteudo;
     if (p.tipo === 'ideia') {
       conteudo = [h('p', { class: 'kicker-foco' }, `${t('mundo', { n: mundo.numero })} · ${t('licaoTitulo')}`),
@@ -134,8 +135,8 @@ export function mostrarLicao(C, id, raiz, { aoComecar }) {
     } else {
       const confRet = h('div', { 'aria-live': 'polite' });
       seguir.disabled = !jaViu;
-      conteudo = [h('p', { class: 'kicker-foco' }, t('confira')),
-        h('h1', { tabindex: '-1' }, L('Antes da missão', 'Before the mission')),
+      conteudo = [h('p', { class: 'kicker-foco' }, L('Primeira pergunta', 'First question')),
+        h('h1', { tabindex: '-1' }, L('O que você acha?', 'What do you think?')),
         rico(L0.confira.pergunta),
         escolha(L0.confira.opcoes, (o, i, b) => {
           b.classList.add(o.ok ? 'certa' : 'errada');

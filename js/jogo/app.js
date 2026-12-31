@@ -1,6 +1,7 @@
 // Termite.cicd: entrada do jogo. Carrega o conteúdo, aplica os ajustes e troca de tela pelo endereço:
 // #/ (início: o cupinzeiro com as 14 câmaras), #/mundo/<nn> (dentro da câmara), #/diagnostico, #/diario, #/revisao, #/certificado,
 // #/projeto (projeto final), #/licao/<missao> e #/missao/<missao> (tela focada).
+import { nomeCurto, nomeDoMundo } from './nomes.js';
 import { t, tx, L, setLang, getLang } from './i18n.js';
 import { h, anunciar, limpar, rico, retorno, fala, icone } from './ui.js';
 import { termiteAnimado, figura } from './mascote.js';
@@ -147,7 +148,7 @@ function telaInicio() {
       ? [h('h1', { id: 'jornada-t', tabindex: '-1' }, 'Termite', h('span', {}, '.cicd')),
         h('p', { class: 'jornada-lema', lang: 'en' }, 'Build. Test. Deploy. Repeat.'),
         h('p', {}, L('Neste cupinzeiro funciona uma fábrica de software, mas cada entrega ainda vai na mão. Monte a esteira que leva a mudança até os moradores.', 'Inside this termite mound runs a software factory, but every delivery is still carried by hand. Build the line that takes a change to the residents.'))]
-      : [h('p', { class: 'sobre' }, mundoAtual ? `${t('mundo', { n: mundoAtual.numero })} · ` : '', mundoAtual ? h('span', { lang: 'en' }, mundoAtual.nome) : L('Jornada concluída', 'Journey complete'), def ? ` · ${L('uns', 'about')} ${minutos(def)} min` : ''),
+      : [h('p', { class: 'sobre' }, mundoAtual ? `${t('mundo', { n: mundoAtual.numero })} · ` : '', mundoAtual ? nomeCurto(mundoAtual.nome) : L('Jornada concluída', 'Journey complete'), def ? ` · ${L('uns', 'about')} ${minutos(def)} min` : ''),
         h('h1', { id: 'jornada-t', tabindex: '-1' }, def ? tx(def.titulo) : projetoOk ? L('A fábrica está completa', 'The factory is complete') : tx(C.projeto.titulo))],
     botao,
     primeiraVez ? h('a', { class: 'btn-texto', href: '#/diagnostico' }, L('Já sei um pouco', 'I already know a bit')) : [
@@ -169,7 +170,7 @@ function telaInicio() {
     const li = h('li', { class: `camara ${feito ? 'acesa' : atual ? 'atual' : abertas ? 'aberta' : 'apagada'}` },
       h('a', { href: `#/mundo/${m.numero}`, 'aria-current': atual ? 'step' : null },
         h('img', { src: IMG(`camaras/${m.numero}.webp`), alt: '', width: 340, height: 270, loading: i > 3 ? 'lazy' : null }),
-        h('span', { class: 'plaqueta' }, h('span', { class: 'plaqueta-n', 'aria-hidden': 'true' }, m.numero), h('span', { class: 'visualmente-oculto' }, `${t('mundo', { n: m.numero })}: `), h('b', { lang: 'en' }, m.nome),
+        h('span', { class: 'plaqueta' }, h('span', { class: 'plaqueta-n', 'aria-hidden': 'true' }, m.numero), h('span', { class: 'visualmente-oculto' }, `${t('mundo', { n: m.numero })}: `), h('b', {}, nomeCurto(m.nome)),
           h('span', { class: 'lampadas', 'aria-hidden': 'true' }, Array.from({ length: n }, (_, k) => h('i', { class: k < prontas ? 'on' : '' })))),
         h('span', { class: 'visualmente-oculto' }, ` · ${tx(m.tema)} · ${L(`${prontas} de ${n}`, `${prontas} of ${n}`)} · ${estado}`)));
     li.dataset.i = i;
@@ -211,7 +212,7 @@ function telaInicio() {
 // Dentro da câmara: a máquina grande, o que se aprende ali e as missões penduradas como etiquetas de carga
 function telaMundo(m) {
   const st = E.estado(), k = C.mundos.indexOf(m), id = proxima(C, st);
-  const vizinho = (v, rot, ic) => (v ? h('a', { class: 'btn alt mini', href: `#/mundo/${v.numero}` }, ic === 'antes' ? icone('volta') : null, `${rot} · `, h('span', { lang: 'en' }, v.nome), ic === 'depois' ? icone('volta', 'vira') : null) : h('span'));
+  const vizinho = (v, rot, ic) => (v ? h('a', { class: 'btn alt mini', href: `#/mundo/${v.numero}` }, ic === 'antes' ? icone('volta') : null, `${rot} · `, nomeCurto(v.nome), ic === 'depois' ? icone('volta', 'vira') : null) : h('span'));
   const etiqueta = x => {
     const sm = statusMissao(x), atual = x === id;
     const dentro = [h('span', { class: 'et-icone' }, icone(sm.icone)), h('span', { class: 'et-texto' }, h('b', {}, tx(C.missoes[x].titulo)), h('small', {}, atual && sm.classe !== 'andamento' ? L('Próxima da jornada', 'Next on the journey') : sm.texto, ` · ${minutos(C.missoes[x])} min`))];
@@ -224,7 +225,7 @@ function telaMundo(m) {
       h('div', { class: 'mundo-guia', 'aria-hidden': 'true' }, figura(m.quem || 'termite'))),
     h('div', { class: 'mundo-texto' },
       h('p', { class: 'sobre' }, `${t('mundo', { n: m.numero })} · ${tx(C.atos.find(a => a.mundos.includes(m.numero)).sub)}`),
-      h('h1', { tabindex: '-1' }, h('span', { lang: 'en' }, m.nome)),
+      h('h1', { tabindex: '-1' }, nomeDoMundo(m.nome)),
       h('p', { class: 'lead' }, tx(m.tema)), rico(ehProjeto(m) && id ? { pt: 'Aqui a fábrica inteira trabalha junta: uma entrega de verdade, do pedido até os moradores. A câmara abre quando as treze máquinas estiverem ligadas.', en: 'Here the whole factory works together: a real delivery, from request to residents. The chamber opens once all thirteen machines are running.' } : m.historia),
       ehProjeto(m)
         ? h('ol', { class: 'etiquetas' }, h('li', {}, id ? h('span', { class: 'etiqueta travada' }, h('span', { class: 'et-icone' }, icone('cadeado')), h('span', { class: 'et-texto' }, h('b', {}, tx(C.projeto.titulo)), h('small', {}, L(`Abre com as ${C.ordem.length} missões prontas · faltam ${C.ordem.length - falta}`, `Opens with all ${C.ordem.length} missions done · ${C.ordem.length - falta} to go`))))
@@ -330,7 +331,7 @@ function telaDiario() {
     else leitura = L('Ainda poucas previsões para dizer muito. Continue registrando a sua certeza com honestidade.', 'Still too few predictions to say much. Keep recording your confidence honestly.');
   }
   const blocosRegras = C.mundos.filter(m => !ehProjeto(m)).map(m => h('section', { class: 'diario-mundo' },
-    h('h2', {}, `${t('mundo', { n: m.numero })} · `, h('span', { lang: 'en' }, m.nome)),
+    h('h2', {}, `${t('mundo', { n: m.numero })} · `, nomeDoMundo(m.nome)),
     m.missoes.map(id => {
       const def = C.missoes[id], r = st.missoes[id];
       const regras = [...def.etapas, def.transferencia].map((et, i) => (r?.etapas?.[i] || (et === def.transferencia && r?.transf)) && et.regra ? et.regra : null).filter(Boolean);
@@ -383,7 +384,7 @@ function rota() {
     });
   } else if (tela === 'mundo' && C.mundos.some(m => m.numero === id)) {
     const m = C.mundos.find(x => x.numero === id);
-    document.title = `${t('mundo', { n: m.numero })}: ${m.nome} · Termite.cicd`;
+    document.title = `${t('mundo', { n: m.numero })}: ${nomeCurto(m.nome)} · Termite.cicd`;
     telaMundo(m);
   } else if (tela === 'diagnostico') {
     document.title = `${L('Diagnóstico', 'Diagnostic')} · Termite.cicd`;

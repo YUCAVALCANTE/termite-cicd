@@ -77,11 +77,11 @@ async function jogar(p, id) {
   const def = DEF[id], prox = p.locator('.foco-rodape .btn.primario');
   await p.goto(`${BASE}#/licao/${id}`);
   await p.waitForSelector('.licao h1');
-  for (let k = 0; k < def.licao.termos.length + 2; k++) await prox.click();
+  await prox.click(); // a primeira pergunta chega logo depois da ideia
   await p.waitForSelector('.licao-confira');
-  ok(await prox.isDisabled(), `${id}: a missão só abre depois da conferência`);
+  ok(await prox.isDisabled(), `${id}: a lição só segue depois da primeira pergunta`);
   await p.locator('.licao-confira .opcao').nth(def.licao.confira.opcoes.findIndex(o => o.ok)).click();
-  await prox.click();
+  for (let k = 0; k < def.licao.termos.length + 2; k++) await prox.click(); // palavras, exemplo e começar
   await p.waitForSelector('.missao h1');
   const etapas = [...def.etapas, def.transferencia];
   for (let i = 0; i < etapas.length; i++) {

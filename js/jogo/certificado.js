@@ -1,6 +1,7 @@
 // Termite.cicd: certificado do curso (todas as missões jogáveis), com código de validação e QR pela base comum do hub
 // (docs/certificados.md da Code Fauna: sigla TRM, emissão só para quem entrou e concluiu, conferida no banco).
 // Sem conta, o certificado aparece sem código, com o aviso de que só o emitido pela conta é validável.
+import { nomeDoMundo } from './nomes.js';
 import { t, tx, L, getLang } from './i18n.js';
 import { h, anunciar, limpar, icone } from './ui.js';
 import { figura } from './mascote.js';
@@ -109,7 +110,7 @@ export function telaCertificado(C, raiz) {
     h('p', { class: 'cert-texto' }, L('Certificamos que', 'This certifies that'), ' ', nomeTxt, ' ',
       L(`concluiu as ${total} missões dos ${C.mundos.length} mundos de Termite.cicd · DevOps e CI/CD: fluxo e medidas de entrega, planejamento em lotes pequenos, integração contínua, build reproduzível, testes na esteira, artefatos e contêineres, estratégias de publicação, Kubernetes e GitOps, infraestrutura como código, observabilidade, resposta a incidentes e segurança da cadeia de software, sempre em ambientes simulados${notaProjeto != null ? `, e teve o projeto final “${tx(C.projeto.titulo)}” aprovado com ${notaProjeto} de 100 pontos` : ''}.`,
         `completed all ${total} missions across the ${C.mundos.length} worlds of Termite.cicd · DevOps and CI/CD: flow and delivery metrics, planning in small batches, continuous integration, reproducible builds, tests in the pipeline, artifacts and containers, release strategies, Kubernetes and GitOps, infrastructure as code, observability, incident response and software supply chain security, always in simulated environments${notaProjeto != null ? `, and passed the final project “${tx(C.projeto.titulo)}” with ${notaProjeto} out of 100 points` : ''}.`)),
-    h('ul', { class: 'cert-labs' }, C.mundos.map(m => h('li', {}, h('b', {}, L(`Mundo ${m.numero}`, `World ${m.numero}`)), ' · ', h('span', { lang: 'en' }, m.nome), ` · ${tx(m.tema)}`))),
+    h('ul', { class: 'cert-labs' }, C.mundos.map(m => h('li', {}, h('b', {}, L(`Mundo ${m.numero}`, `World ${m.numero}`)), ' · ', nomeDoMundo(m.nome), ` · ${tx(m.tema)}`))),
     carga,
     conquistas.length ? h('div', { class: 'cert-selos' }, conquistas.map(c => h('span', { class: 'selo' }, seloSVG(c, true), h('small', {}, L(c.nome.pt, c.nome.en))))) : null,
     h('p', { class: 'cert-data' }, dataLonga(quando)),

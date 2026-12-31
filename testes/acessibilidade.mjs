@@ -105,12 +105,12 @@ async function telasDoJogo(modo, opts) {
   const seguir = () => p.click('.foco-rodape .btn.primario');
   await abrir(`#/licao/${id0}`, '.licao-ideia', sem); await ver('lição: ideia');
   if (modo === 'computador') await focoVisivel(p, 'lição', 4);
-  await seguir(); await p.waitForSelector('.licao-termo'); await ver('lição: palavra nova');
-  for (let k = 0; k < L0.termos.length; k++) await seguir();
-  await p.waitForSelector('.licao-exemplo'); await ver('lição: exemplo resolvido');
   await seguir(); await p.waitForSelector('.licao-confira');
   await p.locator('.licao-confira .opcao').nth(L0.confira.opcoes.findIndex(o => !o.ok)).click(); await ver('lição: conferência com erro');
   await p.locator('.licao-confira .opcao').nth(L0.confira.opcoes.findIndex(o => o.ok)).click(); await ver('lição: conferência certa');
+  await seguir(); await p.waitForSelector('.licao-termo'); await ver('lição: palavra nova');
+  for (let k = 0; k < L0.termos.length; k++) await seguir();
+  await p.waitForSelector('.licao-exemplo'); await ver('lição: exemplo resolvido');
 
   const comPrev = IDS.find(id => DEF[id].etapas.some(e => e.previsao)), sp = naEtapa(comPrev, DEF[comPrev].etapas.findIndex(e => e.previsao)); sp.missoes[comPrev].previsoes = {};
   await abrir(`#/missao/${comPrev}`, '.previsao', sp); await ver('missão: previsão com grau de certeza');

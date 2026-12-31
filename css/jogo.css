@@ -662,3 +662,12 @@ body:has(.revisao, .pagina-projeto)::before { background: linear-gradient(rgba(2
 @media (min-width: 375px) and (max-width: 560px) { .topo .voltar-cf { padding: 0 8px; gap: 4px; } .topo .voltar-cf .vt { display: inline; width: min-content; white-space: normal; font-size: .82rem; line-height: 1.05; } }
 .pagina-projeto .fala-batuque .fala-bicho, .revisao .fala-batuque .fala-bicho { margin-top: -30px; }
 @media (max-width: 560px) { .pagina-projeto .fala-batuque .fala-bicho, .revisao .fala-batuque .fala-bicho { margin-top: -8px; } }
+
+/* ---------- o bicho dá um oi quando a pessoa fica parada (js/jogo/espera.js) ---------- */
+.oi { position: fixed; z-index: 40; padding: 4px 12px; border-radius: 14px 14px 14px 3px; font-weight: 700; font-size: 1rem; line-height: 1.3; white-space: nowrap; background: #F6E7C8; color: #4a220f; border: 1.5px solid currentColor; pointer-events: none; animation: oi 2.6s ease both; }
+@keyframes oi { 0% { opacity: 0; transform: translateY(8px) scale(.8); } 12%, 82% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .oi { display: none; } }
+.sem-movimento .oi { display: none; }
+.foco.acena .fala-bicho { animation: acena 1.2s ease-in-out 2; transform-origin: 50% 100%; }
+@keyframes acena { 0%, 100% { rotate: none; } 30% { rotate: -6deg; } 70% { rotate: 5deg; } }
+.nome-en { font-size: max(.68em, .75rem); font-weight: 500; margin-left: .3em; letter-spacing: 0; text-transform: none; display: inline; }
