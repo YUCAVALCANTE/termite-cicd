@@ -9,6 +9,7 @@ import * as E from './estado.js';
 import { criarBancada } from './bancadas.js';
 import { ev } from './metricas.js';
 import { som } from './som.js';
+import { vozDoBicho } from './voz.js';
 import { idsGanhas, novasDesde, avisoNovas } from './conquistas.js';
 import { conferirNumero, nivel, xp, fmt } from './logica.js';
 
@@ -297,6 +298,7 @@ export function abrirMissao(C, id, raiz, { aoTerminar, aoProxima }) {
     passo = etapas.length; atualizarPassos();
     const ave = termiteAnimado({ tamanho: 'medio', chegar: true });
     setTimeout(() => ave.reagir('feliz', 1400), 950);
+    setTimeout(() => { if (ave.el.isConnected) vozDoBicho(); }, 2000); // depois da música, o bicho comemora
     const festa = h('div', { class: 'festa', 'aria-hidden': 'true' }, Array.from({ length: 14 }, (_, n) => h('span', { class: `faisca faisca-${n % 7}` })));
     limpar(area).append(h('div', { class: 'resultado resultado-com-ave' },
       h('div', { class: 'resultado-topo' }, h('div', {},
