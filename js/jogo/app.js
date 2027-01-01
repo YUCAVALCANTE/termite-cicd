@@ -6,6 +6,8 @@ import { t, tx, L, setLang, getLang } from './i18n.js';
 import { h, anunciar, limpar, rico, retorno, fala, icone } from './ui.js';
 import { termiteAnimado, figura } from './mascote.js';
 import { configurarSom } from './som.js';
+import { vozDoBicho, ligarVoz, vozLigada } from './voz.js';
+import { andarNoMapa } from './caminho.js';
 import { abrirFoco, fecharFoco } from './foco.js';
 import { xpTotal, nivelAtual, sequencia, liberada, proxima, feita } from './jornada.js';
 import * as E from './estado.js';
@@ -32,10 +34,13 @@ async function carregarConteudo() {
   return { mundos: j.mundos, missoes, ordem: ids, atos: j.atos, mapa, projeto };
 }
 
+// clicar no bicho, em qualquer tela, faz ele falar
+document.addEventListener('click', e => { if (e.target.closest?.('.termite-vivo, .bicho-termite')) vozDoBicho(); });
 function aplicarAjustes() {
   const a = E.estado().ajustes;
   const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
   configurarSom(a.som !== false);
+  ligarVoz(a.somBicho ?? a.som !== false); // quem já jogava sem som continua sem som
   document.documentElement.classList.toggle('texto-maior', !!a.textoMaior);
   document.documentElement.classList.toggle('alto-contraste', !!a.contraste);
   document.documentElement.classList.toggle('sem-movimento', a.animacoes === false || (a.animacoes == null && reduz));
@@ -95,7 +100,8 @@ function abrirAjustes() {
     caixa(t('textoMaior'), !!a.textoMaior, v => E.ajustar('textoMaior', v)),
     caixa(t('contraste'), !!a.contraste, v => E.ajustar('contraste', v)),
     caixa(t('animacoes'), !document.documentElement.classList.contains('sem-movimento'), v => E.ajustar('animacoes', v)),
-    caixa(L('Sons', 'Sounds'), a.som !== false, v => E.ajustar('som', v)),
+    caixa(L('Sons do jogo', 'Game sounds'), a.som !== false, v => { E.ajustar('somBicho', vozLigada()); E.ajustar('som', v); }),
+    caixa(L('Som do bicho', 'Animal sounds'), vozLigada(), v => { E.ajustar('somBicho', v); ligarVoz(v); vozDoBicho(); }),
     caixa(L('Métricas anônimas', 'Anonymous metrics'), a.metricas !== false, v => E.ajustar('metricas', v)),
     h('p', { class: 'small aj-nota' }, L('Contam, sem nome nem conta, em que etapa as pessoas param e que erro mais confunde, para melhorar as missões. Nada do que você digita é enviado. Com “Não rastrear” ligado no navegador, nada sai.', 'They count, with no name or account, where people stop and which mistake confuses most, to improve the missions. Nothing you type is sent. With “Do Not Track” on in your browser, nothing is sent.')),
     h('hr'), apagar);
@@ -173,7 +179,8 @@ function telaInicio() {
         h('span', { class: 'plaqueta' }, h('span', { class: 'plaqueta-n', 'aria-hidden': 'true' }, m.numero), h('span', { class: 'visualmente-oculto' }, `${t('mundo', { n: m.numero })}: `), h('b', {}, nomeCurto(m.nome)),
           h('span', { class: 'lampadas', 'aria-hidden': 'true' }, Array.from({ length: n }, (_, k) => h('i', { class: k < prontas ? 'on' : '' })))),
         h('span', { class: 'visualmente-oculto' }, ` · ${tx(m.tema)} · ${L(`${prontas} de ${n}`, `${prontas} of ${n}`)} · ${estado}`)));
-    li.dataset.i = i;
+    li.dataset.i = i; li.dataset.mundo = m.numero;
+    if (atual) li.append(h('span', { class: 'marco-anda', 'aria-hidden': 'true' }, figura('termite'))); // quem voa pelo cupinzeiro até a câmara da vez
     return li;
   };
   const mapa = h('ol', { class: 'camaras' }, C.mundos.map(camara));
@@ -206,6 +213,7 @@ function telaInicio() {
   };
   posicionar();
   mq.addEventListener('change', posicionar);
+  andarNoMapa(raiz.querySelector('.marco-anda'), [...raiz.querySelectorAll('.camara[data-mundo]')].map(el => ({ id: el.dataset.mundo, el })), String(mundoAtual?.numero), { olha: -1 });
   encerrarTela = () => mq.removeEventListener('change', posicionar);
 }
 

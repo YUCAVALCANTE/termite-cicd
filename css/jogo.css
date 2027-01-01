@@ -671,3 +671,9 @@ body:has(.revisao, .pagina-projeto)::before { background: linear-gradient(rgba(2
 .foco.acena .fala-bicho { animation: acena 1.2s ease-in-out 2; transform-origin: 50% 100%; }
 @keyframes acena { 0%, 100% { rotate: none; } 30% { rotate: -6deg; } 70% { rotate: 5deg; } }
 .nome-en { font-size: max(.68em, .75rem); font-weight: 500; margin-left: .3em; letter-spacing: 0; text-transform: none; display: inline; }
+
+/* o Termite vai de um mundo para o outro no mapa; clicar nele faz ele falar */
+.camara:has(.marco-anda) { z-index: 4; }
+.marco-anda { position: absolute; z-index: 5; pointer-events: none; width: 46%; left: -14%; top: -12%; }
+.marco-anda .bicho { display: block; width: 100%; height: auto; filter: none; }
+.termite-vivo { cursor: pointer; }
